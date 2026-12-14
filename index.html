@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#141513" />
   <title>Gestor da Hend Drinks</title>
+  <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23141513' stroke='%2358cc02' stroke-width='3.5'/%3E%3Cpath d='M21 22L18 13L25 18L32 11L39 18L46 13L43 22C36 20.5 28 20.5 21 22Z' fill='none' stroke='%2358cc02' stroke-width='2.6' stroke-linejoin='round'/%3E%3Ctext x='32' y='47' text-anchor='middle' fill='%2358cc02' font-family='Arial Black, Inter, sans-serif' font-weight='900' font-size='25'%3EH%3C/text%3E%3C/svg%3E" />
+  <link id="appAppleTouchIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23141513' stroke='%2358cc02' stroke-width='3.5'/%3E%3Cpath d='M21 22L18 13L25 18L32 11L39 18L46 13L43 22C36 20.5 28 20.5 21 22Z' fill='none' stroke='%2358cc02' stroke-width='2.6' stroke-linejoin='round'/%3E%3Ctext x='32' y='47' text-anchor='middle' fill='%2358cc02' font-family='Arial Black, Inter, sans-serif' font-weight='900' font-size='25'%3EH%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -2914,7 +2917,7 @@
                 <path d="M52 94V112H40C38 118 52 122 60 118V94" stroke="#58cc02" stroke-width="3.2" stroke-linejoin="round"/>
                 <path d="M84 94V112H96C98 118 84 122 76 118V94" stroke="#58cc02" stroke-width="3.2" stroke-linejoin="round"/>
               </svg>
-              <span style="font-size:0.72rem; font-weight:700; line-height:1.35; color:rgba(244,244,240,0.82);">Mascote Hend pronto!<br/>Suba <code>mascote.png</code> no GitHub ou em Config.</span>
+              <span style="font-size:0.72rem; font-weight:700; line-height:1.35; color:rgba(244,244,240,0.82);">Mascote Hend pronto!<br/>Coloque em <code>imagens/mascote.png</code> no GitHub.</span>
             </div>
           </div>
 
@@ -3614,7 +3617,7 @@
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
                 <div>
                   <h2 style="font-size:1rem; font-weight:800;">Identidade Visual (Logo & Mascote)</h2>
-                  <p style="font-size:0.78rem; color:var(--text-secondary);">Informe o nome do arquivo no GitHub (ex: <code>logo.png</code> ou <code>mascote.png</code>), uma URL direta ou arraste uma imagem.</p>
+                  <p style="font-size:0.78rem; color:var(--text-secondary);">Informe o caminho na pasta do GitHub (ex: <code>imagens/logo_claro.png</code> ou <code>imagens/mascote.png</code>), uma URL direta ou arraste uma imagem.</p>
                 </div>
               </div>
 
@@ -3632,7 +3635,7 @@
                     </div>
                     <div class="form-group" style="margin-bottom:0;">
                       <label class="form-label" for="cfgLogoLight">Caminho no GitHub ou URL</label>
-                      <input type="text" id="cfgLogoLight" class="form-input" placeholder="Ex: logo-claro.png ou https://..." />
+                      <input type="text" id="cfgLogoLight" class="form-input" placeholder="Ex: imagens/logo_claro.png ou https://..." />
                     </div>
                     <div style="display:flex; gap:8px; flex-wrap:wrap;">
                       <label class="btn btn-outline btn-sm" style="cursor:pointer;">
@@ -3655,7 +3658,7 @@
                     </div>
                     <div class="form-group" style="margin-bottom:0;">
                       <label class="form-label" for="cfgLogoDark">Caminho no GitHub ou URL</label>
-                      <input type="text" id="cfgLogoDark" class="form-input" placeholder="Ex: logo-escuro.png ou https://..." />
+                      <input type="text" id="cfgLogoDark" class="form-input" placeholder="Ex: imagens/logo_escuro.png ou https://..." />
                     </div>
                     <div style="display:flex; gap:8px; flex-wrap:wrap;">
                       <label class="btn btn-outline btn-sm" style="cursor:pointer;">
@@ -3674,19 +3677,19 @@
                     </div>
                     <div style="flex:1; min-width:0;">
                       <div style="font-weight:800; font-size:0.86rem;">Mascote da Tela de Login</div>
-                      <div style="font-size:0.72rem; color:var(--text-secondary);">Arraste o PNG do mascote aqui ou use <code>mascote.png</code>.</div>
+                      <div style="font-size:0.72rem; color:var(--text-secondary);">Arraste o PNG do mascote aqui ou use <code>imagens/mascote.png</code>.</div>
                     </div>
                   </div>
                   <div class="form-group" style="margin-bottom:0;">
                     <label class="form-label" for="cfgMascotUrl">Caminho no GitHub ou URL do Mascote</label>
-                    <input type="text" id="cfgMascotUrl" class="form-input" placeholder="Ex: mascote.png ou https://..." />
+                    <input type="text" id="cfgMascotUrl" class="form-input" placeholder="Ex: imagens/mascote.png ou https://..." />
                   </div>
                   <div style="display:flex; gap:8px; flex-wrap:wrap;">
                     <label class="btn btn-outline btn-sm" style="cursor:pointer;">
                       Enviar Imagem do Mascote
                       <input type="file" accept="image/*" class="hidden" onchange="handleBrandAssetUpload(event, 'mascotUrl')" />
                     </label>
-                    <button type="button" class="btn btn-danger-soft btn-sm" onclick="clearBrandAsset('mascotUrl')">Usar mascote.png</button>
+                    <button type="button" class="btn btn-danger-soft btn-sm" onclick="clearBrandAsset('mascotUrl')">Usar imagens/mascote.png</button>
                   </div>
                 </div>
 
@@ -5284,7 +5287,7 @@ void main() {
           avatar: '',
           logoLight: '',
           logoDark: '',
-          mascotUrl: 'mascote.png'
+          mascotUrl: 'imagens/mascote.png'
         },
         products: [],
         sales: [],
@@ -5316,7 +5319,7 @@ void main() {
           if (!parsed.settings.glassIntensity) parsed.settings.glassIntensity = 'auto';
           if (parsed.settings.logoLight === undefined) parsed.settings.logoLight = '';
           if (parsed.settings.logoDark === undefined) parsed.settings.logoDark = '';
-          if (parsed.settings.mascotUrl === undefined) parsed.settings.mascotUrl = 'mascote.png';
+          if (parsed.settings.mascotUrl === undefined) parsed.settings.mascotUrl = 'imagens/mascote.png';
           parsed.products = normalizeProducts(parsed.products);
           return parsed;
         }
@@ -5725,13 +5728,78 @@ void main() {
     }
 
     /* =========================================================================
-       LOGO DINÂMICA E MASCOTE
+       LOGO DINÂMICA, MASCOTE E FAVICON REDONDO NA ABA DO NAVEGADOR
        ========================================================================= */
     function isDarkModeActive() {
       const root = document.documentElement;
       if (root.classList.contains('dark')) return true;
       if (root.classList.contains('light')) return false;
       return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+
+    function applyCircularFaviconFromImage(img) {
+      try {
+        const size = 128;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        // Fundo circular escuro elegante
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(size / 2, size / 2, size / 2 - 2, 0, Math.PI * 2);
+        ctx.closePath();
+        ctx.fillStyle = '#141513';
+        ctx.fill();
+        ctx.clip();
+
+        // Centraliza a imagem mantendo proporção dentro do círculo
+        const pad = 16;
+        const maxDraw = size - pad * 2;
+        const ratio = Math.min(maxDraw / img.width, maxDraw / img.height);
+        const drawW = img.width * ratio;
+        const drawH = img.height * ratio;
+        ctx.drawImage(img, (size - drawW) / 2, (size - drawH) / 2, drawW, drawH);
+        ctx.restore();
+
+        // Borda circular verde neon Hend
+        ctx.beginPath();
+        ctx.arc(size / 2, size / 2, size / 2 - 3, 0, Math.PI * 2);
+        ctx.strokeStyle = '#58cc02';
+        ctx.lineWidth = 6;
+        ctx.stroke();
+
+        const pngUrl = canvas.toDataURL('image/png');
+        const fav = document.getElementById('appFavicon');
+        const apple = document.getElementById('appAppleTouchIcon');
+        if (fav) {
+          fav.type = 'image/png';
+          fav.href = pngUrl;
+        }
+        if (apple) apple.href = pngUrl;
+      } catch (e) {}
+    }
+
+    function refreshDynamicFavicon() {
+      const candidates = [
+        'imagens/favicon.png',
+        'imagens/favicon.webp',
+        'favicon.png',
+        'imagens/mascote.png',
+        'imagens/logo_escuro.png'
+      ];
+
+      let idx = 0;
+      const probe = new Image();
+      probe.crossOrigin = 'anonymous';
+      probe.onload = () => applyCircularFaviconFromImage(probe);
+      probe.onerror = () => {
+        if (idx < candidates.length) {
+          probe.src = candidates[idx++];
+        }
+      };
+      probe.src = candidates[idx++];
     }
 
     function renderBrandPreviewBox(container, src, fallbackLabel, fallbackColor) {
@@ -5758,8 +5826,27 @@ void main() {
       const customDark = (state.settings.logoDark || '').trim();
 
       const candidates = dark
-        ? [customDark, customLight, 'logo-escuro.png', 'logo.png'].filter(Boolean)
-        : [customLight, 'logo-claro.png', 'logo.png'].filter(Boolean);
+        ? [
+            customDark,
+            customLight,
+            'imagens/logo_escuro.png',
+            'imagens/logo-escuro.png',
+            'imagens/logo.png',
+            'imagens/logo_escuro.PNG',
+            'logo_escuro.png',
+            'logo-escuro.png',
+            'logo.png'
+          ].filter(Boolean)
+        : [
+            customLight,
+            'imagens/logo_claro.png',
+            'imagens/logo-claro.png',
+            'imagens/logo.png',
+            'imagens/logo_claro.PNG',
+            'logo_claro.png',
+            'logo-claro.png',
+            'logo.png'
+          ].filter(Boolean);
 
       document.querySelectorAll('.logo-dynamic').forEach(img => {
         const fallbackSvg = img.parentElement.querySelector('.logo-fallback-svg');
@@ -5784,38 +5871,53 @@ void main() {
 
       renderBrandPreviewBox(
         document.getElementById('cfgLogoLightPreview'),
-        customLight || 'logo-claro.png',
+        customLight || 'imagens/logo_claro.png',
         'SVG',
         'var(--text-secondary)'
       );
       renderBrandPreviewBox(
         document.getElementById('cfgLogoDarkPreview'),
-        customDark || customLight || 'logo-escuro.png',
+        customDark || customLight || 'imagens/logo_escuro.png',
         'SVG',
         '#9c9d98'
       );
     }
 
     function refreshMascot() {
-      const src = (state.settings.mascotUrl || 'mascote.png').trim() || 'mascote.png';
+      const custom = (state.settings.mascotUrl || '').trim();
+      const candidates = [
+        custom && custom !== 'mascote.png' && custom !== 'imagens/mascote.png' ? custom : '',
+        'imagens/mascote.png',
+        'imagens/mascote.webp',
+        'imagens/mascote.PNG',
+        'mascote.png'
+      ].filter((v, i, arr) => v && arr.indexOf(v) === i);
+
       const img = document.getElementById('loginMascotImg');
       const fallback = document.getElementById('loginMascotFallback');
 
       if (img) {
+        let idx = 0;
+        const tryNext = () => {
+          if (idx >= candidates.length) {
+            img.style.display = 'none';
+            if (fallback) fallback.style.display = 'flex';
+            return;
+          }
+          img.src = candidates[idx++];
+        };
+
         img.onload = () => {
           img.style.display = 'block';
           if (fallback) fallback.style.display = 'none';
         };
-        img.onerror = () => {
-          img.style.display = 'none';
-          if (fallback) fallback.style.display = 'flex';
-        };
-        img.src = src;
+        img.onerror = tryNext;
+        tryNext();
       }
 
       renderBrandPreviewBox(
         document.getElementById('cfgMascotPreview'),
-        src,
+        candidates[0] || 'imagens/mascote.png',
         'Padrão',
         'var(--text-secondary)'
       );
@@ -5825,10 +5927,11 @@ void main() {
       e.preventDefault();
       state.settings.logoLight = document.getElementById('cfgLogoLight').value.trim();
       state.settings.logoDark = document.getElementById('cfgLogoDark').value.trim();
-      state.settings.mascotUrl = document.getElementById('cfgMascotUrl').value.trim() || 'mascote.png';
+      state.settings.mascotUrl = document.getElementById('cfgMascotUrl').value.trim() || 'imagens/mascote.png';
       saveState();
       refreshDynamicLogos();
       refreshMascot();
+      refreshDynamicFavicon();
       showSuccessCheck('Identidade Atualizada!', 'Logos e mascote aplicados em todo o site.');
     }
 
@@ -5856,6 +5959,7 @@ void main() {
         renderConfigTab();
         refreshDynamicLogos();
         refreshMascot();
+        refreshDynamicFavicon();
         showToast('Imagem atualizada com sucesso!');
       } catch (err) {
         renderConfigTab();
@@ -5871,11 +5975,12 @@ void main() {
     }
 
     function clearBrandAsset(field) {
-      state.settings[field] = field === 'mascotUrl' ? 'mascote.png' : '';
+      state.settings[field] = field === 'mascotUrl' ? 'imagens/mascote.png' : '';
       saveState();
       renderConfigTab();
       refreshDynamicLogos();
       refreshMascot();
+      refreshDynamicFavicon();
       showToast('Imagem restaurada para o padrão do repositório.');
     }
 
@@ -8080,7 +8185,7 @@ void main() {
       const elMascot = document.getElementById('cfgMascotUrl');
       if (elLogoL) elLogoL.value = s.logoLight && !s.logoLight.startsWith('data:') ? s.logoLight : '';
       if (elLogoD) elLogoD.value = s.logoDark && !s.logoDark.startsWith('data:') ? s.logoDark : '';
-      if (elMascot) elMascot.value = s.mascotUrl && !s.mascotUrl.startsWith('data:') ? s.mascotUrl : 'mascote.png';
+      if (elMascot) elMascot.value = s.mascotUrl && !s.mascotUrl.startsWith('data:') ? s.mascotUrl : 'imagens/mascote.png';
       refreshDynamicLogos();
       refreshMascot();
 
@@ -8166,6 +8271,7 @@ void main() {
       applyAppearance();
       refreshDynamicLogos();
       refreshMascot();
+      refreshDynamicFavicon();
       closeModal('modalImportBackup');
       renderAll();
       showSuccessCheck('Backup Restaurado!', 'Todos os dados foram carregados com sucesso.');
@@ -8482,6 +8588,7 @@ void main() {
           if (data?.session?.user) {
             await handleAuthenticatedUser(data.session.user);
             refreshMascot();
+            refreshDynamicFavicon();
             return;
           }
         } catch (e) {}
@@ -8489,6 +8596,7 @@ void main() {
 
       refreshDynamicLogos();
       refreshMascot();
+      refreshDynamicFavicon();
     };
   </script>
 </body>
