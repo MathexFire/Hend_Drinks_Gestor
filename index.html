@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -271,7 +270,6 @@
       z-index: 1;
     }
 
-    /* Modo PC (Desktop): Refração Óptica SVG com Aberração Cromática nas Bordas */
     .glass-surface--svg {
       background: var(--glass-tint);
       backdrop-filter: var(--filter-id) saturate(var(--glass-saturation, 1.55));
@@ -283,7 +281,6 @@
         var(--shadow-md);
     }
 
-    /* Modo Celular / WebKit / Gecko: Vidro Líquido GPU Leve (60-120fps sem aquecer) */
     .glass-surface--fallback {
       background: var(--glass-tint);
       backdrop-filter: blur(15px) saturate(1.68);
@@ -295,10 +292,9 @@
         var(--shadow-md);
     }
 
-    /* Cartão de Gráfico em Liquid Glass (GPU-Pure, sem readback de SVG) */
     .glass-chart-panel {
       position: relative;
-      border-radius: 24px;
+      border-radius: 22px;
       background: var(--glass-chart-bg);
       backdrop-filter: blur(22px) saturate(1.8);
       -webkit-backdrop-filter: blur(22px) saturate(1.8);
@@ -379,8 +375,8 @@
     }
 
     .specular-button--lg {
-      padding: 20px 38px;
-      font-size: 1.18rem;
+      padding: 18px 34px;
+      font-size: 1.12rem;
     }
 
     .specular-button__light {
@@ -403,16 +399,16 @@
       white-space: nowrap;
     }
 
-    /* Botão Flutuante do Carrinho (FAB com Specular Rim Light + Notificação) */
+    /* Botão Flutuante do Carrinho */
     .floating-cart-fab {
       position: fixed;
-      right: 20px;
-      bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+      right: 16px;
+      bottom: calc(84px + env(safe-area-inset-bottom, 0px));
       z-index: 44;
-      width: 64px;
-      height: 64px;
+      width: 60px;
+      height: 60px;
       padding: 0;
-      border-radius: 22px;
+      border-radius: 20px;
       overflow: visible;
     }
     @media (min-width: 900px) {
@@ -425,9 +421,9 @@
       }
     }
     .floating-cart-fab__icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
       background: var(--accent);
       color: var(--accent-text);
       display: inline-flex;
@@ -440,10 +436,10 @@
       top: -6px;
       right: -6px;
       z-index: 5;
-      min-width: 25px;
-      height: 25px;
-      padding: 0 7px;
-      font-size: 0.78rem;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 6px;
+      font-size: 0.74rem;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), 0 0 0 2.5px var(--bg-page);
     }
     @keyframes fabPopPulse {
@@ -519,11 +515,10 @@
       to { opacity: 1; transform: scale(1); filter: blur(0); }
     }
 
-    /* Estado de Carregamento de Imagem */
     .img-loading-card {
       width: 100%;
       aspect-ratio: 1 / 1;
-      max-width: 150px;
+      max-width: 140px;
       margin: 0 auto;
       border-radius: 14px;
       background:
@@ -540,8 +535,8 @@
       text-align: center;
     }
     .img-loading-spinner {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       border: 3px solid var(--accent-soft);
       border-top-color: var(--accent);
@@ -556,7 +551,6 @@
       animation: imgRevealPop 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    /* Palco de Rolagem Elástica (Rubber-Band) */
     .elastic-scroll-stage {
       will-change: transform;
       transform-origin: center center;
@@ -575,7 +569,7 @@
 
     .anim-stagger {
       animation: staggerIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
-      animation-delay: calc(var(--stagger-i, 0) * 35ms);
+      animation-delay: calc(var(--stagger-i, 0) * 32ms);
     }
     .pdv-tap-pop {
       animation: pdvTapPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -678,7 +672,6 @@
       animation: t-badge-bump var(--badge-dur) var(--badge-ease);
     }
 
-    /* Overlay de Confirmação com Success Check SVG */
     .success-overlay {
       position: fixed;
       inset: 0;
@@ -694,26 +687,26 @@
     }
     .success-overlay-card {
       width: 100%;
-      max-width: 300px;
+      max-width: 290px;
       animation: modalIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .success-overlay-inner {
-      padding: 28px 24px;
+      padding: 24px 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 12px;
+      gap: 10px;
       width: 100%;
     }
     .t-check {
-      width: 72px;
-      height: 72px;
+      width: 66px;
+      height: 66px;
       display: grid;
       place-items: center;
       color: var(--accent);
     }
-    .t-check svg { width: 72px; height: 72px; overflow: visible; }
+    .t-check svg { width: 66px; height: 66px; overflow: visible; }
     .t-check__circle {
       fill: var(--accent-soft);
       stroke: currentColor;
@@ -744,17 +737,17 @@
 
     /* Palco Centralizado de Iniciar Venda */
     .sales-hero-stage {
-      min-height: calc(100vh - 300px);
+      min-height: calc(100vh - 280px);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px 12px;
+      padding: 20px 12px;
       animation: tabEnter 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .sales-hero-btn-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 15px;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
       background: var(--accent);
       color: var(--accent-text);
       display: inline-flex;
@@ -768,10 +761,10 @@
        4.2. SUB-ABAS E GRÁFICOS EM VIDRO LÍQUIDO (ONDA + RODA DE PAGAMENTO)
        ========================================================================= */
     .fin-subtabs-wrap {
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       display: inline-flex;
       width: 100%;
-      max-width: 380px;
+      max-width: 360px;
     }
     .fin-subtabs {
       position: relative;
@@ -799,15 +792,15 @@
     .fin-subtab-btn {
       position: relative;
       z-index: 1;
-      padding: 9px 14px;
+      padding: 8px 12px;
       border-radius: 12px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--text-secondary);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       transition: color 0.2s ease;
     }
     .fin-subtab-btn.active {
@@ -820,8 +813,8 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 8px;
+      margin-bottom: 14px;
     }
     .period-switcher {
       position: relative;
@@ -832,17 +825,17 @@
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--glass-border);
       box-shadow: inset 0 1px 0 var(--glass-specular), var(--shadow-sm);
-      border-radius: 14px;
-      padding: 4px;
-      gap: 4px;
-      min-width: 224px;
+      border-radius: 13px;
+      padding: 3px;
+      gap: 3px;
+      min-width: 184px;
     }
     .period-pill {
       position: absolute;
-      top: 4px;
-      bottom: 4px;
-      left: 4px;
-      width: calc(50% - 6px);
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
+      width: calc(50% - 4.5px);
       border-radius: 10px;
       background: var(--accent);
       box-shadow: 0 4px 12px var(--accent-soft);
@@ -850,13 +843,13 @@
       z-index: 0;
     }
     .period-switcher[data-period="anual"] .period-pill {
-      transform: translateX(calc(100% + 4px));
+      transform: translateX(calc(100% + 3px));
     }
     .period-btn {
       position: relative;
       z-index: 1;
-      padding: 8px 18px;
-      font-size: 0.82rem;
+      padding: 7px 14px;
+      font-size: 0.78rem;
       font-weight: 800;
       color: var(--text-secondary);
       transition: color 0.18s ease;
@@ -866,19 +859,19 @@
     .period-nav {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       background: var(--glass-chart-bg);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--glass-border);
       box-shadow: inset 0 1px 0 var(--glass-specular), var(--shadow-sm);
-      border-radius: 14px;
-      padding: 4px 8px;
+      border-radius: 13px;
+      padding: 3px 6px;
     }
     .period-nav-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
+      width: 29px;
+      height: 29px;
+      border-radius: 8px;
       display: grid;
       place-items: center;
       color: var(--text-primary);
@@ -887,9 +880,9 @@
     .period-nav-btn:hover { background: var(--glass-chart-row-hover); }
     .period-nav-btn:active { transform: scale(0.92); }
     .period-nav-label {
-      font-size: 0.84rem;
+      font-size: 0.78rem;
       font-weight: 800;
-      min-width: 126px;
+      min-width: 112px;
       text-align: center;
       text-transform: capitalize;
       color: var(--text-primary);
@@ -897,59 +890,57 @@
 
     /* Corpo Interno dos Cartões de Gráfico em Vidro Líquido */
     .glass-chart-body {
-      padding: 22px 24px;
+      padding: 20px 22px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-    }
-    @media (max-width: 600px) {
-      .glass-chart-body { padding: 18px 16px; }
+      gap: 12px;
     }
 
     .glass-chart-header {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .glass-chart-eyebrow {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--text-secondary);
     }
     .glass-chart-big {
-      font-size: 2rem;
+      font-size: 1.85rem;
       font-weight: 900;
       letter-spacing: -0.03em;
       line-height: 1.12;
       color: var(--text-primary);
-      margin-top: 3px;
+      margin-top: 2px;
     }
     .glass-chart-sub {
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       color: var(--accent);
       font-weight: 700;
-      margin-top: 4px;
+      margin-top: 3px;
     }
     .glass-badge-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
+      gap: 5px;
+      padding: 5px 10px;
       border-radius: 999px;
       background: var(--accent-soft);
       border: 1px solid rgba(88, 204, 2, 0.32);
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       font-weight: 800;
       color: var(--accent);
       white-space: nowrap;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
     .live-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--accent);
       box-shadow: 0 0 8px var(--accent);
@@ -964,15 +955,15 @@
     .wave-stage {
       position: relative;
       width: 100%;
-      margin-top: 4px;
+      margin-top: 2px;
       user-select: none;
       touch-action: pan-y;
     }
     .wave-canvas-box {
       position: relative;
       width: 100%;
-      height: 190px;
-      border-radius: 16px;
+      height: 180px;
+      border-radius: 15px;
       background: var(--glass-chart-row);
       border: 1px solid var(--border);
       overflow: visible;
@@ -1016,26 +1007,26 @@
     }
     .wave-orb {
       position: absolute;
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       transform: translate(-50%, -50%);
       background: var(--surface-solid);
-      border: 2.2px solid var(--accent);
+      border: 2px solid var(--accent);
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
       transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease, box-shadow 150ms ease;
     }
     .wave-orb.is-empty {
-      width: 5px;
-      height: 5px;
+      width: 4px;
+      height: 4px;
       border-width: 1.5px;
       opacity: 0.45;
     }
     .wave-orb.is-current {
-      width: 12px;
-      height: 12px;
+      width: 11px;
+      height: 11px;
       background: var(--accent);
-      border: 2.5px solid #ffffff;
+      border: 2.2px solid #ffffff;
       box-shadow: 0 0 0 4px var(--accent-soft), 0 4px 12px rgba(88, 204, 2, 0.45);
     }
     .wave-orb.is-hovered {
@@ -1050,13 +1041,13 @@
       position: absolute;
       top: 0;
       left: 50%;
-      transform: translate(-50%, calc(-100% - 12px));
+      transform: translate(-50%, calc(-100% - 10px));
       background: var(--surface-solid);
       border: 1px solid var(--accent);
       color: var(--text-primary);
-      padding: 8px 12px;
-      border-radius: 12px;
-      font-size: 0.76rem;
+      padding: 7px 11px;
+      border-radius: 11px;
+      font-size: 0.74rem;
       font-weight: 700;
       pointer-events: none;
       opacity: 0;
@@ -1067,7 +1058,7 @@
     }
     .wave-tooltip.is-shown { opacity: 1; }
     .wave-tooltip-title {
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -1075,7 +1066,7 @@
       margin-bottom: 1px;
     }
     .wave-tooltip-val {
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 900;
       color: var(--accent);
     }
@@ -1083,14 +1074,14 @@
     .wave-axis-labels {
       position: relative;
       width: 100%;
-      height: 22px;
-      margin-top: 6px;
+      height: 20px;
+      margin-top: 5px;
     }
     .wave-axis-tick {
       position: absolute;
       top: 0;
       transform: translateX(-50%);
-      font-size: 0.68rem;
+      font-size: 0.64rem;
       font-weight: 700;
       color: var(--text-secondary);
       white-space: nowrap;
@@ -1099,17 +1090,14 @@
     /* Donut Ring Chart (Formas de Pagamento em Vidro Líquido) */
     .donut-layout {
       display: grid;
-      grid-template-columns: 184px 1fr;
+      grid-template-columns: 176px 1fr;
       align-items: center;
-      gap: 22px;
-    }
-    @media (max-width: 540px) {
-      .donut-layout { grid-template-columns: 1fr; justify-items: center; }
+      gap: 20px;
     }
     .donut-box {
       position: relative;
-      width: 184px;
-      height: 184px;
+      width: 176px;
+      height: 176px;
       display: grid;
       place-items: center;
       flex-shrink: 0;
@@ -1136,8 +1124,8 @@
     }
     .donut-medallion {
       position: absolute;
-      width: 106px;
-      height: 106px;
+      width: 102px;
+      height: 102px;
       border-radius: 50%;
       background: var(--glass-chart-bg);
       border: 1px solid var(--glass-border);
@@ -1148,21 +1136,21 @@
       justify-content: center;
       text-align: center;
       pointer-events: none;
-      padding: 8px;
+      padding: 6px;
     }
     .donut-pct {
-      font-size: 1.5rem;
+      font-size: 1.4rem;
       font-weight: 900;
       letter-spacing: -0.03em;
       line-height: 1.05;
       color: var(--text-primary);
     }
     .donut-label {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
       color: var(--text-secondary);
-      margin-top: 3px;
-      max-width: 88px;
+      margin-top: 2px;
+      max-width: 84px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -1172,14 +1160,14 @@
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
     .legend-row {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      padding: 9px 12px;
-      border-radius: 13px;
+      gap: 5px;
+      padding: 8px 10px;
+      border-radius: 12px;
       background: var(--glass-chart-row);
       border: 1px solid var(--border);
       cursor: pointer;
@@ -1195,24 +1183,25 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 6px;
     }
     .legend-left {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
+      gap: 7px;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--text-primary);
+      min-width: 0;
     }
     .legend-dot {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       flex-shrink: 0;
     }
     .legend-right {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 800;
       color: var(--text-primary);
       font-variant-numeric: tabular-nums;
@@ -1235,9 +1224,9 @@
     .rank-row {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      padding: 12px 14px;
-      border-radius: 14px;
+      gap: 7px;
+      padding: 10px 12px;
+      border-radius: 13px;
       background: var(--glass-chart-row);
       border: 1px solid var(--border);
       transition: background 150ms ease, border-color 150ms ease;
@@ -1250,22 +1239,22 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      font-size: 0.84rem;
+      gap: 8px;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--text-primary);
     }
     .rank-pos {
       display: inline-grid;
       place-items: center;
-      width: 22px;
-      height: 22px;
-      border-radius: 7px;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
       background: var(--accent-soft);
       color: var(--accent);
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 900;
-      margin-right: 6px;
+      margin-right: 5px;
       flex-shrink: 0;
     }
 
@@ -1300,12 +1289,12 @@
       width: 100%;
       max-width: 440px;
       margin: 0 auto;
-      padding: 24px 22px 32px;
+      padding: 20px 18px 28px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 20px;
+      gap: 16px;
     }
 
     .brand-logo {
@@ -1317,7 +1306,7 @@
     }
 
     .brand-logo-img {
-      height: 58px;
+      height: 52px;
       width: auto;
       object-fit: contain;
       display: none;
@@ -1326,7 +1315,7 @@
     .visual-card {
       position: relative;
       width: 100%;
-      aspect-ratio: 1 / 1.05;
+      aspect-ratio: 1 / 0.92;
       border-radius: 22px;
       overflow: hidden;
       background:
@@ -1372,7 +1361,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 36px 28px;
+      padding: 28px 22px;
       user-select: none;
     }
 
@@ -1389,8 +1378,8 @@
     .mascot-float-wrap {
       position: relative;
       z-index: 2;
-      width: 76%;
-      max-width: 310px;
+      width: 72%;
+      max-width: 290px;
       aspect-ratio: 1 / 1;
       display: flex;
       align-items: center;
@@ -1483,16 +1472,16 @@
     .card-tag-top,
     .card-tag-bottom {
       position: absolute;
-      left: 18px;
+      left: 16px;
       z-index: 3;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: rgba(244, 244, 240, 0.72);
     }
-    .card-tag-top { top: 16px; }
-    .card-tag-bottom { bottom: 16px; }
+    .card-tag-top { top: 14px; }
+    .card-tag-bottom { bottom: 14px; }
 
     .auth-section {
       width: 100%;
@@ -1505,30 +1494,30 @@
     .desktop-logo { display: none; }
 
     .auth-title {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       color: var(--text-primary);
     }
 
     .auth-subtitle {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 400;
       color: var(--text-secondary);
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .auth-actions {
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .login-btn {
       width: 100%;
-      height: 48px;
+      height: 46px;
       border-radius: 10px;
       font-family: inherit;
       font-size: 14px;
@@ -1587,17 +1576,17 @@
 
     .email-login-wrap {
       width: 100%;
-      margin-top: 14px;
+      margin-top: 12px;
       animation: tabEnter 0.24s ease;
     }
 
     .email-login-form {
       width: 100%;
-      padding: 16px;
+      padding: 15px;
       text-align: left;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
     .auth-mode-tabs {
@@ -1622,30 +1611,29 @@
       color: var(--accent-text);
     }
 
-    /* Tela de Aguardando Aprovação */
     .pending-stage {
       min-height: 100vh;
       width: 100%;
-      max-width: 460px;
+      max-width: 440px;
       margin: 0 auto;
-      padding: 24px 18px;
+      padding: 20px 16px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .pending-card-inner {
       width: 100%;
-      padding: 28px 24px;
+      padding: 24px 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 14px;
+      gap: 12px;
     }
     .pending-icon-ring {
-      width: 66px;
-      height: 66px;
-      border-radius: 20px;
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
       background: var(--warning-soft);
       color: var(--warning);
       border: 1px solid rgba(217, 119, 6, 0.35);
@@ -1695,19 +1683,19 @@
 
     .top-header-wrap {
       position: sticky;
-      top: 12px;
+      top: 10px;
       z-index: 35;
       width: 100%;
       max-width: 1240px;
-      margin: 12px auto 0;
-      padding: 0 16px;
+      margin: 10px auto 0;
+      padding: 0 14px;
     }
 
     .top-header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       padding: 8px 14px;
       width: 100%;
     }
@@ -1719,20 +1707,20 @@
     .top-brand-slot {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       min-width: 0;
     }
 
     .top-logo-slot img {
-      height: 28px;
+      height: 26px;
       width: auto;
       object-fit: contain;
       display: none;
     }
 
     .user-avatar {
-      width: 34px;
-      height: 34px;
+      width: 33px;
+      height: 33px;
       border-radius: 10px;
       background: var(--accent-soft);
       color: var(--accent);
@@ -1740,7 +1728,7 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 13px;
+      font-size: 12.5px;
       flex-shrink: 0;
       overflow: hidden;
       border: 1px solid var(--border);
@@ -1765,7 +1753,7 @@
 
     .main-content {
       flex: 1;
-      padding: 18px 16px 144px;
+      padding: 16px 14px 136px;
       max-width: 1240px;
       width: 100%;
       margin: 0 auto;
@@ -1777,11 +1765,11 @@
     /* Ilha Flutuante Inferior Estilo macOS Dock */
     .dock-wrap {
       position: fixed;
-      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      bottom: calc(10px + env(safe-area-inset-bottom, 0px));
       left: 50%;
       transform: translateX(-50%);
       z-index: 45;
-      width: calc(100% - 24px);
+      width: calc(100% - 20px);
       max-width: 440px;
     }
     @media (min-width: 900px) {
@@ -1799,8 +1787,8 @@
       grid-template-columns: repeat(5, 1fr);
       align-items: center;
       width: 100%;
-      padding: 6px;
-      gap: 4px;
+      padding: 5px;
+      gap: 3px;
     }
     .dock-grid.is-seller-dock {
       grid-template-columns: repeat(4, 1fr);
@@ -1808,10 +1796,10 @@
 
     .dock-indicator {
       position: absolute;
-      top: 6px;
-      bottom: 6px;
+      top: 5px;
+      bottom: 5px;
       left: 0;
-      border-radius: 20px;
+      border-radius: 18px;
       background: var(--accent-soft);
       border: 1px solid rgba(88, 204, 2, 0.28);
       box-shadow: 0 4px 14px var(--accent-soft);
@@ -1829,17 +1817,17 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      padding: 8px 6px;
-      font-size: 0.68rem;
+      padding: 7px 5px;
+      font-size: 0.67rem;
       font-weight: 600;
       color: var(--text-secondary);
-      border-radius: 20px;
+      border-radius: 18px;
       transition: color 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
       user-select: none;
     }
     .dock-tab svg {
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .dock-tab:active { transform: scale(0.92); }
@@ -1851,8 +1839,8 @@
 
     .dock-tab-vendas .vendas-dot {
       position: absolute;
-      top: 6px;
-      right: calc(50% - 16px);
+      top: 5px;
+      right: calc(50% - 15px);
       width: 6px;
       height: 6px;
       border-radius: 50%;
@@ -1883,23 +1871,23 @@
     }
 
     /* =========================================================================
-       7. COMPONENTES DE UI (GLASSMORPHISM + CARDS + INPUTS/SELECTS CUSTOMIZADOS)
+       7. COMPONENTES DE UI (GLASSMORPHISM + CARDS + GRIDS 2 POR LINHA NO MOBILE)
        ========================================================================= */
     .page-header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
     .page-title {
-      font-size: 1.5rem;
+      font-size: 1.42rem;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
     .page-desc {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--text-secondary);
       margin-top: 2px;
     }
@@ -1910,10 +1898,11 @@
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 18px;
+      padding: 16px;
       box-shadow: var(--shadow-sm);
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.24s ease;
       contain: layout style;
+      min-width: 0;
     }
 
     @media (min-width: 900px) {
@@ -1937,19 +1926,19 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      height: 40px;
-      padding: 0 16px;
+      gap: 6px;
+      height: 38px;
+      padding: 0 14px;
       border-radius: 11px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
       white-space: nowrap;
     }
-    .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
     .btn:active { transform: scale(0.96); }
-    .btn-sm { height: 34px; padding: 0 12px; font-size: 0.78rem; border-radius: 9px; }
-    .btn-lg { height: 48px; padding: 0 20px; font-size: 0.94rem; border-radius: 13px; }
+    .btn-sm { height: 32px; padding: 0 10px; font-size: 0.75rem; border-radius: 9px; }
+    .btn-lg { height: 46px; padding: 0 18px; font-size: 0.92rem; border-radius: 13px; }
 
     .btn-accent {
       background: var(--accent);
@@ -1990,9 +1979,9 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       white-space: nowrap;
     }
@@ -2009,14 +1998,14 @@
     .filter-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .filter-pill {
-      padding: 6px 12px;
+      padding: 5px 10px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       font-weight: 700;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
@@ -2036,22 +2025,22 @@
     /* Barra de Meta e Progresso */
     .goal-bar-inner {
       width: 100%;
-      padding: 12px 16px;
+      padding: 11px 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
     .goal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      font-size: 0.8rem;
+      gap: 8px;
+      font-size: 0.78rem;
       font-weight: 700;
     }
     .progress-track {
       width: 100%;
-      height: 8px;
+      height: 7px;
       border-radius: 999px;
       background: var(--surface-subtle);
       overflow: hidden;
@@ -2064,54 +2053,81 @@
       transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* KPI Grids */
+    /* KPI Grids (2 por linha no mobile, 3 ou 4 no PC) */
     .kpi-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin-bottom: 18px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
     }
-    @media (min-width: 600px) {
+    .kpi-grid-3 > .kpi-card:last-child {
+      grid-column: 1 / -1;
+    }
+    @media (min-width: 768px) {
       .kpi-grid-3 { grid-template-columns: repeat(3, 1fr); }
-      .kpi-grid-4 { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (min-width: 960px) {
-      .kpi-grid-4 { grid-template-columns: repeat(4, 1fr); }
+      .kpi-grid-3 > .kpi-card:last-child { grid-column: auto; }
+      .kpi-grid-4 { grid-template-columns: repeat(4, 1fr); gap: 12px; }
     }
     .kpi-card {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
     .kpi-label {
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       font-weight: 700;
       color: var(--text-secondary);
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
     .kpi-value {
-      font-size: 1.35rem;
+      font-size: 1.24rem;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
     .kpi-sub {
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       color: var(--text-secondary);
+    }
+
+    /* Resumo de Estoque/Fiado no Financeiro (2 colunas no mobile, 3 no PC) */
+    .fin-stock-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .fin-stock-summary-grid > div:last-child {
+      grid-column: 1 / -1;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    @media (min-width: 768px) {
+      .fin-stock-summary-grid {
+        grid-template-columns: repeat(3, 1fr);
+        align-items: center;
+        gap: 14px;
+      }
+      .fin-stock-summary-grid > div:last-child {
+        grid-column: auto;
+        padding-top: 0;
+        border-top: none;
+        text-align: right;
+      }
     }
 
     /* Listas */
     .list-stack {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
     .list-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
+      gap: 10px;
+      padding: 10px 12px;
       border-radius: 12px;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
@@ -2130,9 +2146,9 @@
     .fiado-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
-      margin-top: 8px;
+      margin-top: 7px;
     }
     .item-left {
       display: flex;
@@ -2142,21 +2158,22 @@
       flex: 1;
     }
     .item-title {
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       font-weight: 700;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .item-sub {
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       color: var(--text-secondary);
+      line-height: 1.35;
     }
     .item-right {
       flex-shrink: 0;
       text-align: right;
     }
     .item-amount {
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 800;
     }
 
@@ -2165,9 +2182,9 @@
       position: relative;
       width: 100%;
       aspect-ratio: 1 / 1;
-      border-radius: 12px;
+      border-radius: 11px;
       overflow: hidden;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
     }
@@ -2185,7 +2202,7 @@
       justify-content: center;
     }
     .product-cover-initial {
-      font-size: 2.2rem;
+      font-size: 1.85rem;
       font-weight: 900;
       color: rgba(255, 255, 255, 0.92);
       letter-spacing: -0.04em;
@@ -2193,8 +2210,8 @@
     }
     .product-cover-badge {
       position: absolute;
-      top: 8px;
-      right: 8px;
+      top: 6px;
+      right: 6px;
       z-index: 2;
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
@@ -2204,16 +2221,16 @@
     }
     .product-cover-brand {
       position: absolute;
-      bottom: 8px;
-      left: 8px;
+      bottom: 6px;
+      left: 6px;
       z-index: 2;
-      padding: 3px 9px;
+      padding: 2px 7px;
       border-radius: 999px;
       background: rgba(15, 16, 14, 0.68);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       color: #f4f4f0;
-      font-size: 0.66rem;
+      font-size: 0.6rem;
       font-weight: 800;
       letter-spacing: 0.03em;
     }
@@ -2222,25 +2239,25 @@
     .brand-filter-bar {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
-      padding: 6px 2px 14px;
-      margin-bottom: 4px;
+      padding: 4px 2px 12px;
+      margin-bottom: 2px;
       scrollbar-width: none;
     }
     .brand-filter-bar::-webkit-scrollbar { display: none; }
     .brand-chip {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 8px 15px;
+      gap: 5px;
+      padding: 6px 12px;
       border-radius: 999px;
       background: var(--glass-chart-bg);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--glass-border);
       box-shadow: inset 0 1px 0 var(--glass-specular), var(--shadow-sm);
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       font-weight: 700;
       color: var(--text-secondary);
       white-space: nowrap;
@@ -2261,9 +2278,9 @@
       box-shadow: 0 6px 16px var(--accent-soft);
     }
     .brand-chip-count {
-      font-size: 0.7rem;
+      font-size: 0.65rem;
       font-weight: 800;
-      padding: 1px 6px;
+      padding: 1px 5px;
       border-radius: 999px;
       background: rgba(0, 0, 0, 0.1);
     }
@@ -2271,14 +2288,14 @@
       background: rgba(0, 0, 0, 0.16);
     }
 
-    /* Grid de Produtos do PDV */
+    /* Grid de Produtos do PDV (2 por linha no mobile, 3-4 no PC) */
     .pdv-products-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
     }
-    @media (min-width: 640px) {
-      .pdv-products-grid { grid-template-columns: repeat(3, 1fr); }
+    @media (min-width: 720px) {
+      .pdv-products-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
     }
     @media (min-width: 960px) {
       .pdv-products-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
@@ -2289,12 +2306,13 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
+      border-radius: 15px;
+      padding: 10px;
       text-align: left;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-width: 0;
       transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s, box-shadow 0.2s;
     }
     .pdv-product-card:hover {
@@ -2314,12 +2332,12 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 3px;
-      gap: 4px;
+      gap: 3px;
     }
     .unit-toggle-btn {
-      padding: 7px 14px;
+      padding: 6px 11px;
       border-radius: 8px;
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       font-weight: 700;
       color: var(--text-secondary);
       transition: all 0.15s;
@@ -2332,15 +2350,15 @@
     .cart-qty-ctrl {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 2px;
     }
     .cart-qty-btn {
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       border-radius: 6px;
       display: flex;
       align-items: center;
@@ -2350,26 +2368,25 @@
     }
     .cart-qty-btn:hover { background: var(--surface-subtle); }
 
-    /* Caixa de Parcelamento no Carrinho */
     .installments-box {
-      padding: 12px;
+      padding: 11px;
       border-radius: 12px;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       margin-bottom: 12px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       animation: tabEnter 0.2s ease;
     }
     .installments-preview {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--text-secondary);
-      padding-top: 8px;
+      padding-top: 7px;
       border-top: 1px dashed var(--border-strong);
     }
     .installments-preview span:last-child {
@@ -2377,53 +2394,77 @@
       font-weight: 800;
     }
 
-    /* Estoque Grid */
+    /* Estoque Grid (2 cards por linha no mobile e tablet, 3 no PC grande) */
     .stock-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
     }
-    @media (min-width: 680px) {
-      .stock-grid { grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: 768px) {
+      .stock-grid { gap: 14px; }
+    }
+    @media (min-width: 1024px) {
+      .stock-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
+    .stock-card-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .stock-card-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .stock-card-sub {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
     .stock-metrics {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      padding: 10px 0;
+      gap: 6px;
+      padding: 9px 0;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      margin: 12px 0;
+      margin: 10px 0;
     }
     .stock-metrics span {
       display: block;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--text-secondary);
     }
-    .stock-metrics strong { font-size: 0.86rem; }
+    .stock-metrics strong { font-size: 0.84rem; }
+
+    .stock-actions-grid {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
 
     /* Forms, Inputs e Selects Estilizados */
     .form-group {
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      margin-bottom: 12px;
+      gap: 4px;
+      margin-bottom: 10px;
     }
     .form-label {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--text-secondary);
     }
     .form-input, .form-select {
       width: 100%;
-      height: 42px;
-      padding: 0 12px;
-      border-radius: 11px;
+      height: 40px;
+      padding: 0 11px;
+      border-radius: 10px;
       border: 1px solid var(--border-strong);
       background-color: var(--surface-subtle);
       color: var(--text-primary);
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 600;
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
@@ -2443,11 +2484,11 @@
     .form-select {
       appearance: none;
       -webkit-appearance: none;
-      padding-right: 36px;
+      padding-right: 34px;
       background-image: var(--select-arrow);
       background-repeat: no-repeat;
-      background-position: right 12px center;
-      background-size: 16px 16px;
+      background-position: right 10px center;
+      background-size: 15px 15px;
       cursor: pointer;
     }
     .form-select option {
@@ -2474,7 +2515,7 @@
 
     code {
       display: inline-block;
-      padding: 1px 7px;
+      padding: 1px 6px;
       border-radius: 6px;
       background: var(--accent-soft);
       color: var(--accent);
@@ -2503,18 +2544,18 @@
     }
     .custom-select-trigger {
       width: 100%;
-      min-height: 42px;
-      padding: 8px 12px;
-      border-radius: 11px;
+      min-height: 40px;
+      padding: 7px 11px;
+      border-radius: 10px;
       border: 1px solid var(--border-strong);
       background-color: var(--surface-subtle);
       color: var(--text-primary);
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 600;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       text-align: left;
       cursor: pointer;
       transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, transform 0.12s ease;
@@ -2539,8 +2580,8 @@
       white-space: nowrap;
     }
     .custom-select-chevron {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       color: var(--text-secondary);
       flex-shrink: 0;
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
@@ -2585,9 +2626,9 @@
     }
     .custom-select-option {
       width: 100%;
-      padding: 9px 11px;
-      border-radius: 10px;
-      font-size: 0.85rem;
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 0.83rem;
       font-weight: 600;
       color: var(--text-primary);
       display: flex;
@@ -2606,8 +2647,8 @@
       font-weight: 800;
     }
     .custom-select-check {
-      width: 15px;
-      height: 15px;
+      width: 14px;
+      height: 14px;
       flex-shrink: 0;
       opacity: 0;
       color: var(--accent);
@@ -2622,10 +2663,10 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
-      padding: 11px 14px;
-      margin-bottom: 14px;
-      border-radius: 14px;
+      gap: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      border-radius: 13px;
       background: var(--accent-soft);
       border: 1px solid rgba(88, 204, 2, 0.36);
       animation: tabEnter 0.24s ease;
@@ -2633,9 +2674,9 @@
 
     /* Botão Fechar Modal Padronizado */
     .modal-close-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       color: var(--text-secondary);
@@ -2654,14 +2695,15 @@
       transform: scale(0.93);
     }
 
+    /* Grid 2 Colunas Global (2 cards por linha em TODAS as abas, inclusive mobile) */
     .grid-2 {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
     }
-    @media (min-width: 720px) {
+    @media (min-width: 768px) {
       .grid-2 {
-        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
       }
     }
 
@@ -2670,16 +2712,16 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
-      padding: 14px;
-      border-radius: 14px;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 13px;
       background: var(--surface-subtle);
       border: 1.5px dashed var(--border-strong);
       text-align: center;
       transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
     .upload-preview-box .product-cover {
-      max-width: 150px;
+      max-width: 140px;
       margin: 0 auto;
     }
     .drop-zone-target {
@@ -2710,9 +2752,9 @@
     }
     .global-drop-card {
       width: 100%;
-      max-width: 460px;
-      border-radius: 26px;
-      padding: 28px 24px;
+      max-width: 440px;
+      border-radius: 24px;
+      padding: 24px 20px;
       background: var(--glass-chart-bg);
       backdrop-filter: blur(24px) saturate(1.8);
       -webkit-backdrop-filter: blur(24px) saturate(1.8);
@@ -2725,13 +2767,13 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 12px;
+      gap: 10px;
       pointer-events: none;
     }
     .global-drop-icon {
-      width: 64px;
-      height: 64px;
-      border-radius: 20px;
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
       background: var(--accent-soft);
       color: var(--accent);
       border: 1px solid rgba(88, 204, 2, 0.35);
@@ -2745,19 +2787,19 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 6px;
-      margin-top: 4px;
+      margin-top: 2px;
     }
 
     /* Swatches de Cor */
     .swatch-row {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .swatch-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
       border: 2px solid transparent;
       transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
@@ -2779,13 +2821,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
       animation: tabEnter 0.2s ease;
     }
     .modal-backdrop.is-closing { animation: backdropOut 0.18s ease forwards; }
     .modal-box {
       width: 100%;
-      max-width: 460px;
+      max-width: 450px;
       max-height: 90vh;
       overflow-y: auto;
       animation: modalIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
@@ -2793,51 +2835,51 @@
     .modal-backdrop.is-closing .modal-box { animation: modalOut 0.18s ease forwards; }
     .modal-inner {
       width: 100%;
-      padding: 20px;
+      padding: 18px;
     }
     .modal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
     .modal-title {
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       font-weight: 800;
     }
     .modal-actions {
       display: flex;
       justify-content: flex-end;
       gap: 8px;
-      margin-top: 16px;
+      margin-top: 14px;
       flex-wrap: wrap;
     }
 
     /* Toasts */
     .toast-container {
       position: fixed;
-      top: 18px;
+      top: 16px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 300;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       pointer-events: none;
-      width: calc(100% - 32px);
-      max-width: 400px;
+      width: calc(100% - 28px);
+      max-width: 390px;
     }
     .toast {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 16px;
-      border-radius: 12px;
+      padding: 9px 14px;
+      border-radius: 11px;
       background: var(--text-primary);
       color: var(--bg-page);
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
       box-shadow: var(--shadow-lg);
       animation: toastIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
@@ -2847,6 +2889,322 @@
       color: #ffffff;
     }
     .toast.is-leaving { animation: toastOut 0.22s ease forwards; }
+
+    /* =========================================================================
+       8. OTIMIZAÇÃO DE DENSIDADE MOBILE (2 CARDS POR LINHA EM TODAS AS ABAS)
+       ========================================================================= */
+    @media (max-width: 767px) {
+      .top-header-wrap {
+        top: 6px;
+        margin-top: 6px;
+        padding: 0 8px;
+      }
+      .top-header-inner {
+        padding: 6px 10px;
+        gap: 6px;
+      }
+      .top-logo-slot img {
+        height: 22px;
+      }
+      #topCompanyName {
+        font-size: 0.84rem !important;
+      }
+      .user-avatar {
+        width: 29px;
+        height: 29px;
+        font-size: 11px;
+        border-radius: 8px;
+      }
+
+      .main-content {
+        padding: 12px 10px 118px;
+      }
+      .page-header {
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .page-title {
+        font-size: 1.18rem;
+      }
+      .page-desc {
+        font-size: 0.72rem;
+      }
+
+      .card {
+        padding: 10px;
+        border-radius: 14px;
+      }
+
+      .btn {
+        height: 34px;
+        padding: 0 11px;
+        font-size: 0.76rem;
+        border-radius: 9px;
+      }
+      .btn-sm {
+        height: 28px;
+        padding: 0 8px;
+        font-size: 0.69rem;
+        border-radius: 8px;
+      }
+      .btn-lg {
+        height: 42px;
+        padding: 0 14px;
+        font-size: 0.84rem;
+      }
+      .badge {
+        font-size: 0.6rem;
+        padding: 2px 6px;
+      }
+
+      /* Aba Vendas Mobile */
+      .sales-hero-stage {
+        min-height: calc(100vh - 245px);
+      }
+      .specular-button--lg {
+        padding: 14px 24px;
+        font-size: 0.98rem;
+        border-radius: 22px;
+        gap: 10px;
+      }
+      .sales-hero-btn-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 11px;
+      }
+      .pdv-products-grid {
+        gap: 8px;
+      }
+      .pdv-product-card {
+        padding: 8px;
+        border-radius: 13px;
+      }
+      .pdv-product-card .product-cover {
+        margin-bottom: 6px;
+        border-radius: 9px;
+      }
+      .floating-cart-fab {
+        right: 12px;
+        bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+        width: 52px;
+        height: 52px;
+        border-radius: 17px;
+      }
+      .floating-cart-fab__icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+      }
+
+      /* Aba Estoque Mobile (2 cards por linha compactos) */
+      .stock-grid {
+        gap: 8px;
+      }
+      .stock-grid .product-cover {
+        margin-bottom: 6px;
+        border-radius: 9px;
+      }
+      .stock-card-title {
+        font-size: 0.78rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .stock-card-sub {
+        font-size: 0.63rem;
+        line-height: 1.25;
+      }
+      .stock-metrics {
+        gap: 3px;
+        padding: 6px 0;
+        margin: 6px 0;
+      }
+      .stock-metrics span {
+        font-size: 0.56rem;
+      }
+      .stock-metrics strong {
+        font-size: 0.68rem;
+      }
+      .stock-actions-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px;
+        width: 100%;
+      }
+      .stock-actions-grid .btn {
+        width: 100%;
+        height: 26px;
+        padding: 0 4px;
+        font-size: 0.64rem;
+        border-radius: 7px;
+      }
+
+      /* Aba Financeiro Mobile (2 cards por linha em Metas, KPIs, Resumo e Gráficos) */
+      .grid-2 {
+        gap: 8px;
+      }
+      .kpi-grid {
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .kpi-label {
+        font-size: 0.6rem;
+      }
+      .kpi-value {
+        font-size: 0.98rem;
+      }
+      .kpi-sub {
+        font-size: 0.62rem;
+      }
+      .goal-header {
+        font-size: 0.7rem;
+      }
+      #finOverviewPane .grid-2 .card > div:last-child {
+        flex-direction: column;
+        gap: 2px;
+        font-size: 0.64rem !important;
+      }
+
+      /* Gráficos Mobile (2 cards por linha na parte inferior) */
+      .glass-chart-panel {
+        border-radius: 16px;
+      }
+      .glass-chart-body {
+        padding: 11px 10px;
+        gap: 8px;
+      }
+      .glass-chart-eyebrow {
+        font-size: 0.62rem;
+      }
+      .glass-chart-big {
+        font-size: 1.38rem;
+      }
+      .glass-chart-sub {
+        font-size: 0.66rem;
+      }
+      .wave-canvas-box {
+        height: 146px;
+        border-radius: 12px;
+      }
+      .donut-layout {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 10px;
+      }
+      .donut-box {
+        width: 106px;
+        height: 106px;
+      }
+      .donut-medallion {
+        width: 60px;
+        height: 60px;
+        padding: 4px;
+      }
+      .donut-pct {
+        font-size: 0.94rem;
+      }
+      .donut-label {
+        font-size: 0.56rem;
+        max-width: 52px;
+      }
+      .donut-legend {
+        gap: 5px;
+      }
+      .legend-row {
+        padding: 5px 7px;
+        gap: 3px;
+        border-radius: 9px;
+      }
+      .legend-left {
+        font-size: 0.64rem;
+        gap: 4px;
+      }
+      .legend-dot {
+        width: 7px;
+        height: 7px;
+      }
+      .legend-right {
+        font-size: 0.6rem;
+      }
+      .rank-row {
+        padding: 7px 8px;
+        gap: 4px;
+        border-radius: 9px;
+      }
+      .rank-row-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        font-size: 0.68rem;
+      }
+
+      /* Aba Sócios Mobile (2 cards por linha) */
+      #partnersCardsGrid .list-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        padding: 7px 8px;
+      }
+      #partnersCardsGrid .item-sub {
+        font-size: 0.63rem;
+      }
+      #partnersCardsGrid strong {
+        font-size: 0.8rem !important;
+      }
+
+      /* Aba Configurações Mobile (2 cards por linha + campos internos empilhados) */
+      #tab-config .card .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      #cfgAvatarDropZone {
+        flex-direction: column;
+        text-align: center;
+        padding: 8px;
+        gap: 6px;
+      }
+      #cfgAvatarDropZone .btn {
+        width: 100%;
+      }
+      .form-label {
+        font-size: 0.66rem;
+      }
+      .form-input, .form-select, .custom-select-trigger {
+        height: 35px;
+        min-height: 35px;
+        font-size: 0.78rem;
+        padding: 0 9px;
+      }
+      .swatch-btn {
+        width: 24px;
+        height: 24px;
+        border-radius: 7px;
+      }
+
+      /* Dock Inferior Compacta Mobile */
+      .dock-wrap {
+        bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+        width: calc(100% - 16px);
+      }
+      .dock-grid {
+        padding: 4px;
+        gap: 2px;
+      }
+      .dock-tab {
+        padding: 6px 3px;
+        font-size: 0.61rem;
+        border-radius: 15px;
+      }
+      .dock-tab svg {
+        width: 17px;
+        height: 17px;
+      }
+
+      .modal-inner {
+        padding: 14px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2897,7 +3255,7 @@
           <div class="mascot-float-wrap" title="Mascote Hend Drinks">
             <img id="loginMascotImg" class="mascot-img" alt="Mascote Hend Drinks" />
             <div id="loginMascotFallback" class="mascot-fallback">
-              <svg width="116" height="116" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg width="108" height="108" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M52 28L46 12L60 20L70 8L80 20L94 12L88 28C76 26 64 26 52 28Z" stroke="#58cc02" stroke-width="3.5" stroke-linejoin="round"/>
                 <circle cx="56" cy="56" r="11" stroke="#58cc02" stroke-width="3.2"/>
                 <circle cx="58" cy="56" r="4.5" fill="#58cc02"/>
@@ -2910,7 +3268,7 @@
                 <path d="M52 94V112H40C38 118 52 122 60 118V94" stroke="#58cc02" stroke-width="3.2" stroke-linejoin="round"/>
                 <path d="M84 94V112H96C98 118 84 122 76 118V94" stroke="#58cc02" stroke-width="3.2" stroke-linejoin="round"/>
               </svg>
-              <span style="font-size:0.72rem; font-weight:700; line-height:1.35; color:rgba(244,244,240,0.82);">Mascote Hend pronto!<br/>Adicione <code>imagens/mascote.png</code> no GitHub.</span>
+              <span style="font-size:0.7rem; font-weight:700; line-height:1.35; color:rgba(244,244,240,0.82);">Mascote Hend pronto!<br/>Adicione <code>imagens/mascote.png</code> no GitHub.</span>
             </div>
           </div>
 
@@ -2997,11 +3355,11 @@
       <div class="glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="24" data-distortion-scale="-140" data-background-opacity="0.16">
         <div class="pending-card-inner">
           <div class="pending-icon-ring">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           </div>
           <span id="pendingStatusBadge" class="badge badge-yellow">Aguardando Aprovação</span>
-          <h2 style="font-size:1.35rem; font-weight:800;">Cadastro em Análise</h2>
-          <p id="pendingMessageText" style="font-size:0.86rem; color:var(--text-secondary); line-height:1.5;">
+          <h2 style="font-size:1.3rem; font-weight:800;">Cadastro em Análise</h2>
+          <p id="pendingMessageText" style="font-size:0.84rem; color:var(--text-secondary); line-height:1.5;">
             Sua conta (<strong id="pendingUserEmail">—</strong>) foi criada com sucesso! Peça para um administrador da <strong>Hend Drinks</strong> liberar seu acesso e definir seu cargo.
           </p>
           <div style="display:flex; flex-direction:column; gap:8px; width:100%; margin-top:6px;">
@@ -3017,31 +3375,30 @@
        APLICATIVO PRINCIPAL (TOP HEADER VIDRO + ROLAGEM ELÁSTICA + DOCK + FAB)
        ========================================================================= -->
   <div id="appShell" class="app-shell hidden">
-    <!-- Top Header Fino em Liquid Glass -->
     <div class="top-header-wrap">
       <header class="glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="20" data-distortion-scale="-140" data-background-opacity="0.12">
         <div class="top-header-inner">
           <div class="top-brand-slot">
             <div class="top-logo-slot">
               <img class="logo-dynamic" alt="Hend Drinks" />
-              <svg class="logo-fallback-svg" width="30" height="30" viewBox="0 0 140 86" fill="none">
+              <svg class="logo-fallback-svg" width="28" height="28" viewBox="0 0 140 86" fill="none">
                 <path d="M47 26L41 11L56 19L70 7L84 19L99 11L93 26H47Z" stroke="var(--brand-green)" stroke-width="4" stroke-linejoin="round"/>
                 <text x="70" y="64" text-anchor="middle" fill="var(--brand-green)" font-family="Inter, sans-serif" font-weight="900" font-size="36">HEND</text>
               </svg>
             </div>
             <div style="display:flex; flex-direction:column; min-width:0;">
-              <div style="display:flex; align-items:center; gap:6px;">
-                <span id="topCompanyName" style="font-weight:800; font-size:0.96rem; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Hend Drinks</span>
-                <span id="topUserRoleBadge" class="badge badge-green" style="font-size:0.64rem; padding:2px 7px;">ADM</span>
+              <div style="display:flex; align-items:center; gap:5px;">
+                <span id="topCompanyName" style="font-weight:800; font-size:0.94rem; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Hend Drinks</span>
+                <span id="topUserRoleBadge" class="badge badge-green" style="font-size:0.62rem; padding:2px 6px;">ADM</span>
               </div>
-              <span id="topCloudBadge" style="font-size:0.68rem; color:var(--text-secondary); font-weight:600;">Conectando...</span>
+              <span id="topCloudBadge" style="font-size:0.65rem; color:var(--text-secondary); font-weight:600;">Conectando...</span>
             </div>
           </div>
 
-          <div style="display:flex; align-items:center; gap:8px;">
+          <div style="display:flex; align-items:center; gap:6px;">
             <button id="btnInstallPwaTop" type="button" class="btn btn-accent btn-sm hidden" onclick="promptPwaInstall()" title="Baixar App no Celular">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span>Baixar App</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>App</span>
             </button>
             <button class="btn btn-outline btn-sm" onclick="cycleTheme()" title="Alternar tema">
               <span class="theme-icon-slot"></span>
@@ -3053,19 +3410,17 @@
       </header>
     </div>
 
-    <!-- Conteúdo Principal com Efeito Elástico (Rubber-Band) nas Extremidades -->
     <div class="main-wrap">
       <div id="elasticScrollStage" class="elastic-scroll-stage">
         <main class="main-content">
 
           <!-- ==================== ABA: VENDAS (PRINCIPAL / CENTRO) ==================== -->
           <section id="tab-vendas" class="tab-view">
-            <!-- Barra Compacta de Meta do Dia com Liquid Glass -->
-            <div id="salesDailyGoalCard" class="glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="16" data-distortion-scale="-140" data-background-opacity="0.1" style="margin-bottom:18px;">
+            <div id="salesDailyGoalCard" class="glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="16" data-distortion-scale="-140" data-background-opacity="0.1" style="margin-bottom:14px;">
               <div class="goal-bar-inner">
                 <div class="goal-header">
-                  <span style="display:inline-flex; align-items:center; gap:6px;">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                  <span style="display:inline-flex; align-items:center; gap:5px;">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
                     Meta do Dia
                   </span>
                   <span id="salesGoalText">R$ 0,00 / R$ 300,00 (0%)</span>
@@ -3076,39 +3431,36 @@
               </div>
             </div>
 
-            <!-- Faixa de Venda Ativa -->
             <div id="activeSaleBanner" class="active-sale-banner hidden">
-              <div style="display:flex; align-items:center; gap:9px; min-width:0;">
+              <div style="display:flex; align-items:center; gap:8px; min-width:0;">
                 <span class="live-dot"></span>
-                <span id="activeSaleBannerText" style="font-size:0.82rem; font-weight:800; color:var(--text-primary);">Venda em andamento</span>
+                <span id="activeSaleBannerText" style="font-size:0.78rem; font-weight:800; color:var(--text-primary);">Venda em andamento</span>
               </div>
-              <div style="display:flex; align-items:center; gap:8px;">
-                <button type="button" class="btn btn-accent btn-sm" onclick="resumeOngoingSale()">Continuar Venda</button>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <button type="button" class="btn btn-accent btn-sm" onclick="resumeOngoingSale()">Continuar</button>
                 <button type="button" class="btn btn-danger-soft btn-sm" onclick="cancelOngoingSale()">Descartar</button>
               </div>
             </div>
 
-            <!-- Tela Minimalista de Vendas: Botão SpecularButton em Vidro Verde com Carrinho -->
             <div id="salesHomeView" class="sales-hero-stage">
               <button type="button" id="startSaleSpecularBtn" class="specular-button specular-button--lg" onclick="openPdvMode()">
                 <canvas class="specular-button__light" aria-hidden="true"></canvas>
                 <span class="specular-button__label">
                   <span class="sales-hero-btn-icon" aria-hidden="true">
-                    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
                   </span>
                   <span>Iniciar Venda</span>
                 </span>
               </button>
             </div>
 
-            <!-- Modo PDV -->
             <div id="salesPdvView" class="hidden">
               <div class="page-header">
                 <div>
                   <h1 class="page-title">Nova Venda</h1>
-                  <p class="page-desc">Toque para adicionar e clique no carrinho flutuante para fechar.</p>
+                  <p class="page-desc">Toque nos produtos e clique no carrinho para fechar.</p>
                 </div>
-                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                   <div class="unit-toggle">
                     <button type="button" class="unit-toggle-btn active" id="unitBtnLata" onclick="setPdvUnit('lata')">Lata (1 un)</button>
                     <button type="button" class="unit-toggle-btn" id="unitBtnFardo" onclick="setPdvUnit('fardo')">Fardo</button>
@@ -3122,12 +3474,12 @@
             </div>
           </section>
 
-          <!-- ==================== ABA: ESTOQUE ==================== -->
+          <!-- ==================== ABA: ESTOQUE (2 CARDS POR LINHA) ==================== -->
           <section id="tab-estoque" class="tab-view hidden">
             <div class="page-header">
               <div>
                 <h1 class="page-title">Estoque</h1>
-                <p class="page-desc" id="stockPageDesc">Gerencie produtos, marcas detectadas automaticamente, fotos 1:1 e baixas.</p>
+                <p class="page-desc" id="stockPageDesc">Gerencie produtos, marcas detectadas, fotos 1:1 e baixas.</p>
               </div>
               <button id="btnNewProduct" class="btn btn-accent" onclick="openProductModal()">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -3144,8 +3496,8 @@
             <div id="sellerFinanceView" class="hidden">
               <div class="page-header">
                 <div>
-                  <h1 class="page-title">Minhas Vendas e Comissão</h1>
-                  <p class="page-desc">Acompanhe suas vendas realizadas e o valor da sua comissão.</p>
+                  <h1 class="page-title">Minhas Comissões</h1>
+                  <p class="page-desc">Acompanhe suas vendas e sua comissão acumulada.</p>
                 </div>
               </div>
 
@@ -3153,12 +3505,12 @@
                 <div class="card kpi-card">
                   <span class="kpi-label">Minhas Vendas Pagas</span>
                   <span class="kpi-value" id="sellerTotalSold">R$ 0,00</span>
-                  <span class="kpi-sub" id="sellerSalesCount">0 venda(s) confirmada(s)</span>
+                  <span class="kpi-sub" id="sellerSalesCount">0 venda(s)</span>
                 </div>
                 <div class="card kpi-card">
                   <span class="kpi-label">Minha Comissão</span>
                   <span class="kpi-value text-accent" id="sellerCommissionEarned">R$ 0,00</span>
-                  <span class="kpi-sub" id="sellerCommissionRate">Taxa atual: 0%</span>
+                  <span class="kpi-sub" id="sellerCommissionRate">Taxa: 0%</span>
                 </div>
                 <div class="card kpi-card">
                   <span class="kpi-label">Meu Fiado Pendente</span>
@@ -3168,7 +3520,7 @@
               </div>
 
               <div class="card">
-                <h2 style="font-size:1rem; font-weight:800; margin-bottom:12px;">Histórico das Minhas Vendas</h2>
+                <h2 style="font-size:0.94rem; font-weight:800; margin-bottom:10px;">Histórico das Minhas Vendas</h2>
                 <div id="sellerSalesList" class="list-stack"></div>
               </div>
             </div>
@@ -3178,27 +3530,27 @@
               <div class="page-header">
                 <div>
                   <h1 class="page-title">Financeiro</h1>
-                  <p class="page-desc">Metas, faturamento, custos, despesas, comissões, gráficos e lucro líquido.</p>
+                  <p class="page-desc">Metas, faturamento, custos, despesas e lucro líquido.</p>
                 </div>
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                  <button class="btn btn-outline btn-sm" onclick="switchTab('config')">Ajustar Metas</button>
-                  <button class="btn btn-accent" onclick="openModal('modalExpense')">
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button class="btn btn-outline btn-sm" onclick="switchTab('config')">Metas</button>
+                  <button class="btn btn-accent btn-sm" onclick="openModal('modalExpense')">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                    Lançar Despesa
+                    Despesa
                   </button>
                 </div>
               </div>
 
               <div class="fin-subtabs-wrap">
-                <div class="glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="16" data-distortion-scale="-130" data-background-opacity="0.12">
+                <div class="glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="15" data-distortion-scale="-130" data-background-opacity="0.12">
                   <div class="fin-subtabs" id="finSubtabs" data-active="overview">
                     <div class="fin-subtab-pill" aria-hidden="true"></div>
                     <button type="button" class="fin-subtab-btn active" data-fin-sub="overview" onclick="switchFinSubTab('overview')">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
                       Resumo
                     </button>
                     <button type="button" class="fin-subtab-btn" data-fin-sub="charts" onclick="switchFinSubTab('charts')">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
                       Gráficos
                     </button>
                   </div>
@@ -3207,30 +3559,30 @@
 
               <!-- Sub-aba 1: Visão Geral e Extrato -->
               <div id="finOverviewPane">
-                <div class="grid-2" style="margin-bottom:18px;">
+                <div class="grid-2" style="margin-bottom:10px;">
                   <div class="card">
-                    <div class="goal-header" style="margin-bottom:8px;">
+                    <div class="goal-header" style="margin-bottom:6px;">
                       <span>Meta Diária</span>
                       <span id="finDailyGoalPct" class="text-accent">0%</span>
                     </div>
-                    <div class="progress-track" style="margin-bottom:8px;">
+                    <div class="progress-track" style="margin-bottom:6px;">
                       <div id="finDailyGoalBar" class="progress-fill" style="width:0%"></div>
                     </div>
-                    <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-secondary);">
+                    <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:var(--text-secondary);">
                       <span id="finDailyGoalCurrent">R$ 0,00</span>
                       <span id="finDailyGoalRem">Faltam R$ 0,00</span>
                     </div>
                   </div>
 
                   <div class="card">
-                    <div class="goal-header" style="margin-bottom:8px;">
+                    <div class="goal-header" style="margin-bottom:6px;">
                       <span>Meta Mensal</span>
                       <span id="finMonthlyGoalPct" class="text-accent">0%</span>
                     </div>
-                    <div class="progress-track" style="margin-bottom:8px;">
+                    <div class="progress-track" style="margin-bottom:6px;">
                       <div id="finMonthlyGoalBar" class="progress-fill" style="width:0%"></div>
                     </div>
-                    <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-secondary);">
+                    <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:var(--text-secondary);">
                       <span id="finMonthlyGoalCurrent">R$ 0,00</span>
                       <span id="finMonthlyGoalRem">Faltam R$ 0,00</span>
                     </div>
@@ -3260,24 +3612,24 @@
                   </div>
                 </div>
 
-                <div class="card" style="margin-bottom:18px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:14px;">
+                <div class="card fin-stock-summary-grid">
                   <div>
-                    <div style="font-size:0.78rem; color:var(--text-secondary); font-weight:600;">Valor Parado em Estoque (Custo)</div>
-                    <div id="finStockCost" style="font-size:1.2rem; font-weight:800; margin-top:2px;">R$ 0,00</div>
+                    <div style="font-size:0.68rem; color:var(--text-secondary); font-weight:600;">Estoque (Custo)</div>
+                    <div id="finStockCost" style="font-size:1.02rem; font-weight:800; margin-top:2px;">R$ 0,00</div>
                   </div>
                   <div>
-                    <div style="font-size:0.78rem; color:var(--text-secondary); font-weight:600;">Fiado a Receber (Pendente)</div>
-                    <div id="finPendingFiado" class="text-warning" style="font-size:1.2rem; font-weight:800; margin-top:2px;">R$ 0,00</div>
+                    <div style="font-size:0.68rem; color:var(--text-secondary); font-weight:600;">Fiado a Receber</div>
+                    <div id="finPendingFiado" class="text-warning" style="font-size:1.02rem; font-weight:800; margin-top:2px;">R$ 0,00</div>
                   </div>
-                  <div style="text-align:right;">
-                    <div style="font-size:0.78rem; color:var(--text-secondary); font-weight:600;">Potencial de Venda do Estoque</div>
-                    <div id="finStockPotential" class="text-accent" style="font-size:1.2rem; font-weight:800; margin-top:2px;">R$ 0,00</div>
+                  <div>
+                    <div style="font-size:0.68rem; color:var(--text-secondary); font-weight:600;">Potencial de Venda do Estoque</div>
+                    <div id="finStockPotential" class="text-accent" style="font-size:1.02rem; font-weight:800; margin-top:2px;">R$ 0,00</div>
                   </div>
                 </div>
 
                 <div class="card">
-                  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-                    <h2 style="font-size:1rem; font-weight:800;">Extrato Completo</h2>
+                  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                    <h2 style="font-size:0.95rem; font-weight:800;">Extrato Completo</h2>
                     <div class="filter-row" style="margin-bottom:0;">
                       <button class="filter-pill active" data-fin-filter="all" onclick="setFinFilter('all')">Tudo</button>
                       <button class="filter-pill" data-fin-filter="sales" onclick="setFinFilter('sales')">Vendas</button>
@@ -3301,17 +3653,17 @@
 
                   <div class="period-nav">
                     <button type="button" class="period-nav-btn" onclick="shiftChartCursor(-1)" aria-label="Período anterior">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg>
                     </button>
                     <span class="period-nav-label" id="chartPeriodLabel">Dezembro 2026</span>
                     <button type="button" class="period-nav-btn" onclick="shiftChartCursor(1)" aria-label="Próximo período">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
                     </button>
                   </div>
                 </div>
 
                 <!-- 1. Gráfico de Onda Crescente -->
-                <div class="glass-chart-panel" style="margin-bottom:18px;">
+                <div class="glass-chart-panel" style="margin-bottom:12px;">
                   <div class="glass-chart-body">
                     <div class="glass-chart-header">
                       <div>
@@ -3361,14 +3713,14 @@
                   </div>
                 </div>
 
-                <!-- 2. Gráfico de Roda + Ranking -->
+                <!-- 2. Gráfico de Roda + Ranking (2 Cards por Linha) -->
                 <div class="grid-2">
                   <div class="glass-chart-panel">
                     <div class="glass-chart-body" style="height:100%;">
                       <div class="glass-chart-header">
                         <div>
-                          <div class="glass-chart-eyebrow">Vendas por Forma de Pagamento</div>
-                          <div style="font-size:0.76rem; color:var(--text-secondary); margin-top:2px;">Toque ou passe o mouse para inspecionar</div>
+                          <div class="glass-chart-eyebrow">Pagamentos</div>
+                          <div style="font-size:0.68rem; color:var(--text-secondary); margin-top:1px;">Por forma de venda</div>
                         </div>
                         <span class="glass-badge-pill" id="donutTotalBadge">R$ 0,00</span>
                       </div>
@@ -3399,8 +3751,8 @@
                     <div class="glass-chart-body" style="height:100%;">
                       <div class="glass-chart-header">
                         <div>
-                          <div class="glass-chart-eyebrow">Produtos Mais Vendidos</div>
-                          <div style="font-size:0.76rem; color:var(--text-secondary); margin-top:2px;">Ranking de faturamento no período</div>
+                          <div class="glass-chart-eyebrow">Mais Vendidos</div>
+                          <div style="font-size:0.68rem; color:var(--text-secondary); margin-top:1px;">Ranking no período</div>
                         </div>
                       </div>
                       <div id="chartTopProducts" class="list-stack"></div>
@@ -3411,85 +3763,82 @@
             </div>
           </section>
 
-          <!-- ==================== ABA: SÓCIOS & EQUIPE (APROVAÇÕES + COMISSÕES) ==================== -->
+          <!-- ==================== ABA: SÓCIOS & EQUIPE (2 CARDS POR LINHA) ==================== -->
           <section id="tab-socios" class="tab-view hidden">
             <div class="page-header">
               <div>
                 <h1 class="page-title">Sócios & Equipe</h1>
-                <p class="page-desc">Divisão de lucro dos sócios, aprovações de acesso e comissões de vendedores.</p>
+                <p class="page-desc">Divisão de lucro, aprovações de acesso e comissões.</p>
               </div>
-              <button type="button" class="btn btn-outline btn-sm" onclick="loadTeamProfiles(true)">Atualizar Equipe</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="loadTeamProfiles(true)">Atualizar</button>
             </div>
 
-            <div class="glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="18" data-distortion-scale="-140" data-background-opacity="0.1" style="margin-bottom:14px;">
-              <div style="width:100%; padding:18px 20px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+            <div class="glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="16" data-distortion-scale="-140" data-background-opacity="0.1" style="margin-bottom:10px;">
+              <div style="width:100%; padding:13px 16px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
                 <div>
-                  <div style="font-size:0.78rem; color:var(--text-secondary); font-weight:600;">Lucro Líquido Disponível (após despesas e comissões)</div>
-                  <div id="partnersTotalProfit" class="text-accent t-digit-group" style="font-size:1.7rem; font-weight:800;">R$ 0,00</div>
+                  <div style="font-size:0.7rem; color:var(--text-secondary); font-weight:600;">Lucro Líquido Disponível</div>
+                  <div id="partnersTotalProfit" class="text-accent t-digit-group" style="font-size:1.38rem; font-weight:800;">R$ 0,00</div>
                 </div>
                 <div style="text-align:right;">
-                  <div style="font-size:0.78rem; color:var(--text-secondary); font-weight:600;">Regra de Divisão Atual</div>
-                  <div id="partnersSplitLabel" style="font-size:1.1rem; font-weight:800;">50% / 50%</div>
+                  <div style="font-size:0.7rem; color:var(--text-secondary); font-weight:600;">Divisão Atual</div>
+                  <div id="partnersSplitLabel" style="font-size:0.96rem; font-weight:800;">50% / 50%</div>
                 </div>
               </div>
             </div>
 
-            <div class="card" style="margin-bottom:18px; padding:13px 16px; display:flex; align-items:flex-start; gap:10px;">
-              <span style="width:28px; height:28px; border-radius:9px; background:var(--accent-soft); color:var(--accent); display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <div id="partnersCardsGrid" class="grid-2" style="margin-bottom:12px;"></div>
+
+            <div class="card" style="margin-bottom:12px; padding:11px 13px; display:flex; align-items:flex-start; gap:8px;">
+              <span style="width:24px; height:24px; border-radius:8px; background:var(--accent-soft); color:var(--accent); display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </span>
-              <p style="font-size:0.79rem; color:var(--text-secondary); line-height:1.45;">
-                <strong style="color:var(--text-primary);">Como funciona o Reembolso:</strong> Quando um sócio paga uma despesa da empresa do próprio bolso (ex: gelo ou gasolina), o valor é descontado do lucro geral e devolvido integralmente a quem pagou antes da divisão.
+              <p style="font-size:0.74rem; color:var(--text-secondary); line-height:1.4;">
+                <strong style="color:var(--text-primary);">Reembolso:</strong> Despesas pagas do bolso de um sócio são devolvidas integralmente a ele antes da divisão do lucro.
               </p>
             </div>
 
-            <div id="partnersCardsGrid" class="grid-2" style="margin-bottom:18px;"></div>
-
-            <!-- Painel de Aprovação e Controle de Vendedores (ADM) -->
             <div id="adminTeamPanel" class="card">
-              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
-                <div>
-                  <h2 style="font-size:1rem; font-weight:800;">Controle de Acesso, Aprovações e Vendedores</h2>
-                  <p style="font-size:0.76rem; color:var(--text-secondary);">Aprove novos cadastros, defina quem é ADM ou Vendedor e configure a comissão por venda.</p>
-                </div>
+              <div style="margin-bottom:10px;">
+                <h2 style="font-size:0.95rem; font-weight:800;">Controle de Acesso, Aprovações e Vendedores</h2>
+                <p style="font-size:0.72rem; color:var(--text-secondary);">Aprove cadastros, defina ADM ou Vendedor e configure a comissão por venda.</p>
               </div>
 
-              <div id="pendingApprovalsWrap" class="hidden" style="margin-bottom:16px;">
-                <div style="font-size:0.78rem; font-weight:800; color:var(--warning); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:8px;">
-                  Solicitações Pendentes de Aprovação
+              <div id="pendingApprovalsWrap" class="hidden" style="margin-bottom:14px;">
+                <div style="font-size:0.72rem; font-weight:800; color:var(--warning); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px;">
+                  Solicitações Pendentes
                 </div>
                 <div id="pendingUsersList" class="list-stack"></div>
               </div>
 
-              <div style="font-size:0.78rem; font-weight:800; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:8px;">
+              <div style="font-size:0.72rem; font-weight:800; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px;">
                 Equipe Cadastrada & Comissões
               </div>
               <div id="teamMembersList" class="list-stack"></div>
             </div>
           </section>
 
-          <!-- ==================== ABA: CONFIGURAÇÕES ==================== -->
+          <!-- ==================== ABA: CONFIGURAÇÕES (2 CARDS POR LINHA) ==================== -->
           <section id="tab-config" class="tab-view hidden">
             <div class="page-header">
               <div>
                 <h1 class="page-title">Configurações</h1>
-                <p class="page-desc" id="configPageDesc">Aparência, Liquid Glass, Foto de Perfil, Metas e Aplicativo.</p>
+                <p class="page-desc" id="configPageDesc">Aparência, Foto de Perfil, Metas e Aplicativo.</p>
               </div>
             </div>
 
-            <div class="grid-2" style="margin-bottom:18px;">
+            <div class="grid-2" style="margin-bottom:12px;">
               <!-- Foto de Perfil + Aparência -->
               <div class="card">
-                <h2 style="font-size:1rem; font-weight:800; margin-bottom:14px;">Perfil e Aparência</h2>
+                <h2 style="font-size:0.92rem; font-weight:800; margin-bottom:10px;">Perfil e Aparência</h2>
 
-                <div id="cfgAvatarDropZone" class="drop-zone-target" style="display:flex; align-items:center; gap:14px; padding:12px; margin-bottom:14px; border-radius:14px; background:var(--surface-subtle); border:1.5px dashed var(--border-strong);">
-                  <div class="user-avatar profile-avatar-slot" id="cfgAvatarPreviewBox" style="width:56px; height:56px; font-size:1.1rem; border-radius:14px;">HD</div>
+                <div id="cfgAvatarDropZone" class="drop-zone-target" style="display:flex; align-items:center; gap:10px; padding:10px; margin-bottom:10px; border-radius:12px; background:var(--surface-subtle); border:1.5px dashed var(--border-strong);">
+                  <div class="user-avatar profile-avatar-slot" id="cfgAvatarPreviewBox" style="width:46px; height:46px; font-size:0.95rem; border-radius:12px;">HD</div>
                   <div style="flex:1; min-width:0;">
-                    <div id="cfgProfileNameLabel" style="font-weight:700; font-size:0.88rem; margin-bottom:2px;">Foto de Perfil</div>
-                    <div style="font-size:0.72rem; color:var(--text-secondary); margin-bottom:8px;">Arraste uma foto aqui ou clique para escolher (até 30MB).</div>
-                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <div id="cfgProfileNameLabel" style="font-weight:700; font-size:0.8rem; margin-bottom:2px; overflow:hidden; text-overflow:ellipsis;">Foto de Perfil</div>
+                    <div style="font-size:0.66rem; color:var(--text-secondary); margin-bottom:6px;">Foto até 30MB.</div>
+                    <div style="display:flex; gap:5px; flex-wrap:wrap; justify-content:center;">
                       <label class="btn btn-outline btn-sm" style="cursor:pointer;">
-                        Alterar Foto
+                        Alterar
                         <input type="file" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)" />
                       </label>
                       <button type="button" class="btn btn-danger-soft btn-sm" onclick="removeAvatar()">Remover</button>
@@ -3506,7 +3855,7 @@
                   </select>
                 </div>
                 <div class="form-group">
-                  <label class="form-label" for="cfgFont">Fonte do Aplicativo</label>
+                  <label class="form-label" for="cfgFont">Fonte do App</label>
                   <select id="cfgFont" class="form-select" onchange="updateAppearanceSetting('font', this.value)">
                     <option value="Inter">Inter (Padrão)</option>
                     <option value="Poppins">Poppins</option>
@@ -3515,9 +3864,9 @@
                     <option value="Roboto">Roboto</option>
                   </select>
                 </div>
-                <div class="grid-2" style="gap:10px;">
+                <div class="grid-2" style="gap:8px;">
                   <div class="form-group">
-                    <label class="form-label" for="cfgFontSize">Tamanho do Texto</label>
+                    <label class="form-label" for="cfgFontSize">Tamanho Texto</label>
                     <select id="cfgFontSize" class="form-select" onchange="updateAppearanceSetting('fontSize', this.value)">
                       <option value="0.92">Compacto</option>
                       <option value="1">Padrão</option>
@@ -3525,12 +3874,12 @@
                     </select>
                   </div>
                   <div class="form-group">
-                    <label class="form-label" for="cfgGlassIntensity">Efeito Liquid Glass</label>
+                    <label class="form-label" for="cfgGlassIntensity">Liquid Glass</label>
                     <select id="cfgGlassIntensity" class="form-select" onchange="updateAppearanceSetting('glassIntensity', this.value)">
-                      <option value="auto">Automático (Leve no Celular)</option>
-                      <option value="high">Intenso (Desktop)</option>
+                      <option value="auto">Automático</option>
+                      <option value="high">Intenso (PC)</option>
                       <option value="normal">Equilibrado</option>
-                      <option value="subtle">Sutil / Ultra Leve</option>
+                      <option value="subtle">Sutil</option>
                     </select>
                   </div>
                 </div>
@@ -3547,72 +3896,72 @@
 
               <!-- Empresa e Metas (ADM) -->
               <div id="adminBusinessCard" class="card">
-                <h2 style="font-size:1rem; font-weight:800; margin-bottom:14px;">Empresa, Sócios e Metas</h2>
+                <h2 style="font-size:0.92rem; font-weight:800; margin-bottom:10px;">Empresa e Metas</h2>
                 <form onsubmit="saveBusinessSettings(event)">
                   <div class="form-group">
-                    <label class="form-label" for="cfgCompany">Nome da Empresa</label>
+                    <label class="form-label" for="cfgCompany">Empresa</label>
                     <input type="text" id="cfgCompany" class="form-input" required />
                   </div>
-                  <div class="grid-2" style="gap:10px;">
+                  <div class="grid-2" style="gap:8px;">
                     <div class="form-group">
-                      <label class="form-label" for="cfgPartner1">Nome Sócio 1</label>
+                      <label class="form-label" for="cfgPartner1">Sócio 1</label>
                       <input type="text" id="cfgPartner1" class="form-input" required />
                     </div>
                     <div class="form-group">
-                      <label class="form-label" for="cfgPartner2">Nome Sócio 2</label>
+                      <label class="form-label" for="cfgPartner2">Sócio 2</label>
                       <input type="text" id="cfgPartner2" class="form-input" required />
                     </div>
                   </div>
                   <div class="form-group">
-                    <label class="form-label" for="cfgSplit1">Divisão Sócio 1 (%) — Sócio 2 recebe o restante</label>
+                    <label class="form-label" for="cfgSplit1">Divisão Sócio 1 (%)</label>
                     <input type="number" inputmode="numeric" id="cfgSplit1" class="form-input" min="0" max="100" required />
                   </div>
-                  <div class="grid-2" style="gap:10px;">
+                  <div class="grid-2" style="gap:8px;">
                     <div class="form-group">
-                      <label class="form-label" for="cfgDailyGoal">Meta Diária (R$)</label>
+                      <label class="form-label" for="cfgDailyGoal">Meta Dia (R$)</label>
                       <input type="number" inputmode="decimal" step="0.01" id="cfgDailyGoal" class="form-input" required />
                     </div>
                     <div class="form-group">
-                      <label class="form-label" for="cfgMonthlyGoal">Meta Mensal (R$)</label>
+                      <label class="form-label" for="cfgMonthlyGoal">Meta Mês (R$)</label>
                       <input type="number" inputmode="decimal" step="0.01" id="cfgMonthlyGoal" class="form-input" required />
                     </div>
                   </div>
-                  <button type="submit" class="btn btn-accent" style="width:100%;">Salvar Configurações</button>
+                  <button type="submit" class="btn btn-accent" style="width:100%;">Salvar</button>
                 </form>
               </div>
             </div>
 
             <!-- Dados, App Mobile e Conta -->
             <div id="cfgBackupDropZone" class="card drop-zone-target">
-              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
                 <div>
-                  <h2 style="font-size:1rem; font-weight:800;">Aplicativo, Backup e Conta</h2>
-                  <p id="cfgBackupDesc" style="font-size:0.76rem; color:var(--text-secondary);">Instale na tela inicial do celular, sincronize com a nuvem ou gerencie seus backups.</p>
+                  <h2 style="font-size:0.92rem; font-weight:800;">Aplicativo, Backup e Conta</h2>
+                  <p id="cfgBackupDesc" style="font-size:0.72rem; color:var(--text-secondary);">Instale no celular, sincronize com a nuvem ou gerencie backups.</p>
                 </div>
                 <span id="supabaseStatusBadge" class="badge badge-green">Nuvem Ativa</span>
               </div>
-              <div style="display:flex; flex-wrap:wrap; gap:10px;">
-                <button id="btnInstallPwaCfg" type="button" class="btn btn-accent" onclick="promptPwaInstall()">
+              <div style="display:flex; flex-wrap:wrap; gap:7px;">
+                <button id="btnInstallPwaCfg" type="button" class="btn btn-accent btn-sm" onclick="promptPwaInstall()">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-                  Instalar App no Celular
+                  Instalar App
                 </button>
-                <button id="btnSyncCloudCfg" type="button" class="btn btn-outline" onclick="syncToSupabase(true)">
+                <button id="btnSyncCloudCfg" type="button" class="btn btn-outline btn-sm" onclick="syncToSupabase(true)">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-                  Sincronizar Nuvem
+                  Sincronizar
                 </button>
-                <button id="btnExportBackup" class="btn btn-outline" onclick="exportBackup()">
+                <button id="btnExportBackup" class="btn btn-outline btn-sm" onclick="exportBackup()">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                  Exportar Backup (.json)
+                  Exportar (.json)
                 </button>
-                <label id="btnImportBackup" class="btn btn-outline" style="cursor:pointer;">
+                <label id="btnImportBackup" class="btn btn-outline btn-sm" style="cursor:pointer;">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                  Importar Backup (.json)
+                  Importar (.json)
                   <input type="file" accept=".json,application/json" class="hidden" onchange="handleBackupFileSelect(event)" />
                 </label>
-                <button id="btnResetZero" class="btn btn-outline" onclick="openModal('modalReset')">Zerar Sistema</button>
-                <button class="btn btn-danger-soft" onclick="logout()">
+                <button id="btnResetZero" class="btn btn-outline btn-sm" onclick="openModal('modalReset')">Zerar Sistema</button>
+                <button class="btn btn-danger-soft btn-sm" onclick="logout()">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-                  Sair da Conta
+                  Sair
                 </button>
               </div>
             </div>
@@ -3628,14 +3977,14 @@
       <span id="cartCountBadge" class="t-badge floating-cart-fab__badge" data-empty="true">0</span>
       <span class="specular-button__label">
         <span class="floating-cart-fab__icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
         </span>
       </span>
     </button>
 
     <!-- Ilha Flutuante Inferior Estilo macOS Dock em Liquid Glass -->
     <div class="dock-wrap">
-      <nav class="glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="28" data-distortion-scale="-160" data-background-opacity="0.14" aria-label="Navegação principal">
+      <nav class="glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="26" data-distortion-scale="-160" data-background-opacity="0.14" aria-label="Navegação principal">
         <div class="dock-grid" id="dockGrid">
           <div class="dock-indicator" id="dockIndicator" aria-hidden="true"></div>
 
@@ -3673,35 +4022,35 @@
        MODAIS
        ========================================================================= -->
   <div id="modalCartDrawer" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('modalCartDrawer')">
-    <div class="modal-box glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="24" data-distortion-scale="-140" data-background-opacity="0.18">
+    <div class="modal-box glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="22" data-distortion-scale="-140" data-background-opacity="0.18">
       <div class="modal-inner">
         <div class="modal-header" style="flex-wrap:wrap;">
-          <div style="display:flex; align-items:center; gap:9px;">
-            <span style="width:34px; height:34px; border-radius:10px; background:var(--accent-soft); color:var(--accent); display:inline-flex; align-items:center; justify-content:center;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="width:32px; height:32px; border-radius:9px; background:var(--accent-soft); color:var(--accent); display:inline-flex; align-items:center; justify-content:center;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
             </span>
             <div>
               <h3 class="modal-title" style="line-height:1.1;">Seu Carrinho</h3>
-              <span id="cartModalSub" style="font-size:0.74rem; color:var(--text-secondary); font-weight:600;">0 itens selecionados</span>
+              <span id="cartModalSub" style="font-size:0.7rem; color:var(--text-secondary); font-weight:600;">0 itens selecionados</span>
             </div>
           </div>
-          <div style="display:flex; align-items:center; gap:6px;">
+          <div style="display:flex; align-items:center; gap:5px;">
             <button type="button" class="btn btn-outline btn-sm" onclick="clearCart()">Limpar</button>
             <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('modalCartDrawer')" aria-label="Fechar carrinho">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
               Fechar
             </button>
           </div>
         </div>
 
-        <div id="cartItemsList" class="list-stack" style="margin-bottom:14px; max-height:220px; overflow-y:auto;"></div>
+        <div id="cartItemsList" class="list-stack" style="margin-bottom:12px; max-height:200px; overflow-y:auto;"></div>
 
-        <div style="border-top:1px solid var(--border); padding-top:12px; margin-bottom:14px; display:flex; flex-direction:column; gap:6px;">
-          <div id="cartProfitRow" style="display:flex; justify-content:space-between; font-size:0.84rem; color:var(--text-secondary);">
+        <div style="border-top:1px solid var(--border); padding-top:10px; margin-bottom:12px; display:flex; flex-direction:column; gap:5px;">
+          <div id="cartProfitRow" style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--text-secondary);">
             <span id="cartProfitLabel">Lucro estimado</span>
             <strong class="text-accent t-digit-group" id="cartProfitEst">R$ 0,00</strong>
           </div>
-          <div style="display:flex; justify-content:space-between; font-size:1.18rem; font-weight:800;">
+          <div style="display:flex; justify-content:space-between; font-size:1.1rem; font-weight:800;">
             <span>Total</span>
             <span class="t-digit-group" id="cartTotalVal">R$ 0,00</span>
           </div>
@@ -3766,18 +4115,18 @@
         <div class="modal-header">
           <h3 class="modal-title" id="modalProductTitle">Novo Produto</h3>
           <button type="button" class="modal-close-btn" onclick="closeModal('modalProduct')" aria-label="Fechar">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
         <form onsubmit="saveProduct(event)">
           <input type="hidden" id="prodEditId" />
 
           <div class="form-group">
-            <label class="form-label">Foto do Produto (opcional • máx. 30 MB • 1:1 quadrado 1080×1080)</label>
+            <label class="form-label">Foto do Produto (opcional • máx. 30 MB • 1:1 1080×1080)</label>
             <div id="prodUploadDropZone" class="upload-preview-box">
               <div id="prodImgPreview" style="width:100%;"></div>
-              <div id="prodImgMeta" style="font-size:0.72rem; color:var(--text-secondary);">Arraste e solte uma foto aqui ou clique em Escolher Imagem.</div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+              <div id="prodImgMeta" style="font-size:0.7rem; color:var(--text-secondary);">Arraste uma foto aqui ou clique em Escolher Imagem.</div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:center;">
                 <label class="btn btn-outline btn-sm" style="cursor:pointer;">
                   Escolher Imagem
                   <input type="file" id="prodImgInput" accept="image/*" class="hidden" onchange="handleProductImageSelect(event)" />
@@ -3792,24 +4141,24 @@
             <input type="text" id="prodName" class="form-input" placeholder="Ex: Monster Mango Loco 473ml, Red Bull, TNT..." required />
           </div>
           <div class="form-group">
-            <label class="form-label" for="prodBrand">Marca / Tipo de Energético (opcional — detectado automático)</label>
-            <input type="text" id="prodBrand" class="form-input" placeholder="Deixe vazio para detectar pelo nome (ex: Bali, Monster, Red Bull)" />
+            <label class="form-label" for="prodBrand">Marca / Tipo (opcional — detectado automático)</label>
+            <input type="text" id="prodBrand" class="form-input" placeholder="Deixe vazio para detectar pelo nome (ex: Bali, Monster)" />
           </div>
-          <div class="grid-2" style="gap:10px;">
+          <div class="grid-2" style="gap:8px;">
             <div class="form-group">
-              <label class="form-label" for="prodCost">Valor de Compra (R$)</label>
+              <label class="form-label" for="prodCost">Valor Compra (R$)</label>
               <input type="number" inputmode="decimal" step="0.01" min="0" id="prodCost" class="form-input" required />
             </div>
             <div class="form-group">
-              <label class="form-label" for="prodPrice">Valor de Venda (R$)</label>
+              <label class="form-label" for="prodPrice">Valor Venda (R$)</label>
               <input type="number" inputmode="decimal" step="0.01" min="0" id="prodPrice" class="form-input" required />
             </div>
             <div class="form-group">
-              <label class="form-label" for="prodStock">Qtd. em Estoque (un)</label>
+              <label class="form-label" for="prodStock">Estoque (un)</label>
               <input type="number" inputmode="numeric" min="0" id="prodStock" class="form-input" required />
             </div>
             <div class="form-group">
-              <label class="form-label" for="prodPackSize">Unidades por Fardo</label>
+              <label class="form-label" for="prodPackSize">Un. por Fardo</label>
               <input type="number" inputmode="numeric" min="1" id="prodPackSize" class="form-input" value="12" required />
             </div>
           </div>
@@ -3831,13 +4180,13 @@
         <div class="modal-header">
           <h3 class="modal-title">Repor Estoque</h3>
           <button type="button" class="modal-close-btn" onclick="closeModal('modalRestock')" aria-label="Fechar">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
         <form onsubmit="submitRestock(event)">
           <input type="hidden" id="restockProdId" />
-          <p id="restockProdLabel" style="font-size:0.9rem; font-weight:700; margin-bottom:14px;"></p>
-          <div class="grid-2" style="gap:10px;">
+          <p id="restockProdLabel" style="font-size:0.86rem; font-weight:700; margin-bottom:12px;"></p>
+          <div class="grid-2" style="gap:8px;">
             <div class="form-group">
               <label class="form-label" for="restockType">Tipo</label>
               <select id="restockType" class="form-select">
@@ -3868,13 +4217,13 @@
         <div class="modal-header">
           <h3 class="modal-title">Registrar Baixa / Consumo</h3>
           <button type="button" class="modal-close-btn" onclick="closeModal('modalWriteoff')" aria-label="Fechar">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
         <form onsubmit="submitWriteoff(event)">
           <input type="hidden" id="writeoffProdId" />
-          <p id="writeoffProdLabel" style="font-size:0.9rem; font-weight:700; margin-bottom:14px;"></p>
-          <div class="grid-2" style="gap:10px;">
+          <p id="writeoffProdLabel" style="font-size:0.86rem; font-weight:700; margin-bottom:12px;"></p>
+          <div class="grid-2" style="gap:8px;">
             <div class="form-group">
               <label class="form-label" for="writeoffReason">Motivo</label>
               <select id="writeoffReason" class="form-select">
@@ -3910,7 +4259,7 @@
         <div class="modal-header">
           <h3 class="modal-title">Lançar Despesa</h3>
           <button type="button" class="modal-close-btn" onclick="closeModal('modalExpense')" aria-label="Fechar">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
         <form onsubmit="submitExpense(event)">
@@ -3944,10 +4293,10 @@
         <div class="modal-header">
           <h3 class="modal-title">Zerar Dados do Sistema</h3>
           <button type="button" class="modal-close-btn" onclick="closeModal('modalReset')" aria-label="Fechar">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
-        <p style="font-size:0.86rem; color:var(--text-secondary); line-height:1.5;">
+        <p style="font-size:0.84rem; color:var(--text-secondary); line-height:1.5;">
           Tem certeza que deseja apagar todos os produtos, vendas e despesas e deixar o sistema 100% zerado? Recomendamos exportar um backup antes.
         </p>
         <div class="modal-actions">
@@ -3965,11 +4314,11 @@
         <div class="modal-header">
           <h3 class="modal-title">Restaurar Backup (.json)</h3>
           <button type="button" class="modal-close-btn" onclick="closeModal('modalImportBackup')" aria-label="Fechar">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
-        <p id="importBackupSummary" style="font-size:0.86rem; color:var(--text-secondary); line-height:1.5; margin-bottom:10px;"></p>
-        <p style="font-size:0.78rem; color:var(--warning); font-weight:700;">
+        <p id="importBackupSummary" style="font-size:0.84rem; color:var(--text-secondary); line-height:1.5; margin-bottom:10px;"></p>
+        <p style="font-size:0.76rem; color:var(--warning); font-weight:700;">
           Atenção: isso substituirá os dados atuais pelos dados do arquivo de backup.
         </p>
         <div class="modal-actions">
@@ -3984,14 +4333,14 @@
   <div id="globalDropOverlay" class="global-drop-overlay hidden" aria-hidden="true">
     <div class="global-drop-card">
       <div class="global-drop-icon">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
           <polyline points="17 8 12 3 7 8"/>
           <line x1="12" y1="3" x2="12" y2="15"/>
         </svg>
       </div>
-      <div id="globalDropTitle" style="font-size:1.12rem; font-weight:900; color:var(--text-primary);">Solte o arquivo aqui</div>
-      <div id="globalDropSubtitle" style="font-size:0.82rem; color:var(--text-secondary); line-height:1.45;">
+      <div id="globalDropTitle" style="font-size:1.06rem; font-weight:900; color:var(--text-primary);">Solte o arquivo aqui</div>
+      <div id="globalDropSubtitle" style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45;">
         Envie fotos de produtos (1080×1080) ou um arquivo <code>.json</code> de backup.
       </div>
       <div class="global-drop-pills">
@@ -4003,7 +4352,7 @@
 
   <!-- Overlay de Confirmação com Animação Success Check -->
   <div id="successCheckOverlay" class="success-overlay hidden" role="status" aria-live="polite">
-    <div class="success-overlay-card glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="24" data-distortion-scale="-140" data-background-opacity="0.18">
+    <div class="success-overlay-card glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="22" data-distortion-scale="-140" data-background-opacity="0.18">
       <div class="success-overlay-inner">
         <div class="t-check" id="successCheckAnim">
           <svg viewBox="0 0 52 52">
@@ -4011,8 +4360,8 @@
             <path class="t-check__tick" d="M15 27l7 7 15-15" />
           </svg>
         </div>
-        <div id="successCheckTitle" style="font-size:1.1rem; font-weight:800;">Confirmado!</div>
-        <div id="successCheckSub" style="font-size:0.82rem; color:var(--text-secondary);">Ação concluída com sucesso.</div>
+        <div id="successCheckTitle" style="font-size:1.05rem; font-weight:800;">Confirmado!</div>
+        <div id="successCheckSub" style="font-size:0.8rem; color:var(--text-secondary);">Ação concluída com sucesso.</div>
       </div>
     </div>
   </div>
@@ -4075,6 +4424,10 @@
     let currentUserProfile = null;
     let teamProfiles = [];
     let authMode = 'login';
+    let isHandlingAuth = false;
+    let lastLocalSaveAt = 0;
+    let hasPendingCloudSync = false;
+    let realtimeChannel = null;
 
     let cart = [];
     let pdvUnit = 'lata';
@@ -4225,16 +4578,19 @@
     let state = loadState();
 
     function saveState() {
+      lastLocalSaveAt = Date.now();
       try {
         localStorage.setItem(KEYS.DATA, JSON.stringify(state));
       } catch (e) {
         showToast('Memória local cheia. As imagens já estão sendo salvas na nuvem Supabase.', true);
       }
-      if (supabaseClient && currentAuthUser) syncToSupabase(false);
+      if (supabaseClient && currentAuthUser) {
+        syncToSupabase(false);
+      }
     }
 
     /* =========================================================================
-       SUPABASE: CONEXÃO DIRETA PELO CÓDIGO, AUTH, PERFIS E SINCRONIZAÇÃO
+       SUPABASE: CONEXÃO DIRETA PELO CÓDIGO, AUTH, REALTIME E SINCRONIZAÇÃO
        ========================================================================= */
     function getSupaConfig() {
       const url = normalizeSupabaseUrl(APP_CONFIG.supabaseUrl);
@@ -4275,10 +4631,28 @@
           .from('hend_state')
           .upsert({ id: 'main', payload: state, updated_at: new Date().toISOString() });
         if (error) throw error;
+        hasPendingCloudSync = false;
         if (notify) showToast('Dados sincronizados com o banco Supabase!');
       } catch (e) {
-        if (notify) showToast('Erro ao sincronizar. Verifique se o SQL foi executado no Supabase.', true);
+        hasPendingCloudSync = true;
+        if (notify) showToast('Erro ao sincronizar. Verifique a internet ou o SQL do Supabase.', true);
       }
+    }
+
+    function applyRemotePayload(payload) {
+      if (!payload || !Array.isArray(payload.products)) return;
+      state = {
+        ...getDefaultState(),
+        ...payload,
+        settings: { ...getDefaultState().settings, ...(payload.settings || {}) }
+      };
+      if (!state.writeoffs) state.writeoffs = [];
+      if (!Array.isArray(state.sales)) state.sales = [];
+      if (!Array.isArray(state.expenses)) state.expenses = [];
+      state.products = normalizeProducts(state.products);
+      try { localStorage.setItem(KEYS.DATA, JSON.stringify(state)); } catch (e) {}
+      applyAppearance();
+      renderAll();
     }
 
     async function pullFromSupabase() {
@@ -4291,21 +4665,40 @@
           .maybeSingle();
 
         if (!error && data && data.payload && Array.isArray(data.payload.products)) {
-          state = {
-            ...getDefaultState(),
-            ...data.payload,
-            settings: { ...getDefaultState().settings, ...(data.payload.settings || {}) }
-          };
-          if (!state.writeoffs) state.writeoffs = [];
-          if (!Array.isArray(state.sales)) state.sales = [];
-          if (!Array.isArray(state.expenses)) state.expenses = [];
-          state.products = normalizeProducts(state.products);
-          try { localStorage.setItem(KEYS.DATA, JSON.stringify(state)); } catch (e) {}
-          applyAppearance();
-          renderAll();
+          applyRemotePayload(data.payload);
         } else if (!error && !data && isAdminUser()) {
           await syncToSupabase(false);
         }
+      } catch (e) {}
+    }
+
+    function subscribeSupabaseRealtime() {
+      if (!supabaseClient || realtimeChannel) return;
+      try {
+        realtimeChannel = supabaseClient
+          .channel('hend-drinks-live')
+          .on(
+            'postgres_changes',
+            { event: '*', schema: 'public', table: 'hend_state', filter: 'id=eq.main' },
+            payload => {
+              if (Date.now() - lastLocalSaveAt < 1800) return;
+              if (payload?.new?.payload) {
+                applyRemotePayload(payload.new.payload);
+              }
+            }
+          )
+          .on(
+            'postgres_changes',
+            { event: '*', schema: 'public', table: 'profiles' },
+            async () => {
+              if (currentAuthUser && currentUserProfile?.approval_status !== 'approved') {
+                await recheckApprovalStatus(true);
+              } else if (isAdminUser()) {
+                await loadTeamProfiles(false);
+              }
+            }
+          )
+          .subscribe();
       } catch (e) {}
     }
 
@@ -4459,7 +4852,7 @@
         previewEl.innerHTML = `
           <div class="img-loading-card">
             <div class="img-loading-spinner"></div>
-            <span style="font-size:0.74rem; font-weight:700; color:var(--text-primary);">Processando 1080×1080...</span>
+            <span style="font-size:0.72rem; font-weight:700; color:var(--text-primary);">Processando 1080×1080...</span>
           </div>
         `;
       }
@@ -4503,7 +4896,7 @@
       const removeBtn = document.getElementById('prodImgRemoveBtn');
       const inputEl = document.getElementById('prodImgInput');
       if (previewEl) previewEl.innerHTML = '';
-      if (metaEl) metaEl.textContent = 'Arraste e solte uma foto aqui ou clique em Escolher Imagem.';
+      if (metaEl) metaEl.textContent = 'Arraste uma foto aqui ou clique em Escolher Imagem.';
       if (removeBtn) removeBtn.classList.add('hidden');
       if (inputEl) inputEl.value = '';
     }
@@ -5126,7 +5519,7 @@
           const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 2) && dy < 0;
           if (atTop || atBottom) {
             const sign = dy > 0 ? 1 : -1;
-            offset = sign * 54 * (1 - Math.exp(-Math.abs(dy) / 180));
+            offset = sign * 48 * (1 - Math.exp(-Math.abs(dy) / 180));
             stage.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
           }
         }, { passive: true });
@@ -5161,8 +5554,10 @@
         const spaceBelow = window.innerHeight - rect.bottom - 10;
         const openUp = spaceBelow < menuHeight && rect.top > menuHeight + 12;
 
-        inst.menu.style.width = `${rect.width}px`;
-        inst.menu.style.left = `${rect.left}px`;
+        inst.menu.style.width = `${Math.max(rect.width, 130)}px`;
+        const maxLeft = Math.max(8, window.innerWidth - Math.max(rect.width, 130) - 8);
+        inst.menu.style.left = `${Math.min(rect.left, maxLeft)}px`;
+
         if (openUp) {
           inst.menu.classList.add('open-up');
           inst.menu.style.top = `${Math.max(8, rect.top - menuHeight - 6)}px`;
@@ -5262,6 +5657,10 @@
         document.querySelectorAll('select.form-select').forEach(enhance);
         document.addEventListener('click', closeAll);
         window.addEventListener('resize', closeAll, { passive: true });
+        window.addEventListener('scroll', e => {
+          if (openInstance && e.target && openInstance.menu.contains(e.target)) return;
+          closeAll();
+        }, { passive: true, capture: true });
       }
 
       return { initAll, sync, closeAll };
@@ -5329,7 +5728,6 @@
       tryNext();
     }
 
-    /* Sistema de Favicon Curvado (Squircle) + Ícone Apple Touch (Puxa APENAS imagens/favicon.png) */
     let deferredInstallPrompt = null;
 
     const CurvedFaviconAndPwaEngine = (() => {
@@ -5502,9 +5900,9 @@
     const THEME_ORDER = ['auto', 'light', 'dark'];
     const THEME_LABELS = { auto: 'Auto', light: 'Claro', dark: 'Escuro' };
     const THEME_SVGS = {
-      auto: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg>',
-      light: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>',
-      dark: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+      auto: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg>',
+      light: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>',
+      dark: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
     };
 
     function setTheme(mode) {
@@ -5555,7 +5953,7 @@
 
       const topName = document.getElementById('topCompanyName');
       if (topName) topName.textContent = s.companyName;
-      GlassSurface.setIntensity(s.glassIntensity || 'normal');
+      GlassSurface.setIntensity(s.glassIntensity || 'auto');
       renderProfileAvatars();
 
       document.querySelectorAll('.swatch-btn').forEach(btn => {
@@ -5661,34 +6059,42 @@
     }
 
     async function handleAuthenticatedUser(user) {
+      if (!user || isHandlingAuth) return;
+      isHandlingAuth = true;
       currentAuthUser = user;
-      const profile = await fetchOrCreateUserProfile(user);
-      currentUserProfile = profile;
 
-      if (profile.approval_status !== 'approved') {
-        showPendingScreen(profile);
-        return;
+      try {
+        const profile = await fetchOrCreateUserProfile(user);
+        currentUserProfile = profile;
+        subscribeSupabaseRealtime();
+
+        if (profile.approval_status !== 'approved') {
+          showPendingScreen(profile);
+          return;
+        }
+
+        const session = {
+          loggedIn: true,
+          id: user.id,
+          email: user.email,
+          name: profile.full_name || user.email?.split('@')[0] || 'Usuário',
+          role: profile.role
+        };
+        try { localStorage.setItem(KEYS.SESSION, JSON.stringify(session)); } catch (e) {}
+
+        await pullFromSupabase();
+        if (isAdminUser()) {
+          await loadTeamProfiles(false);
+        }
+
+        const hashTab = window.location.hash.replace('#', '');
+        let savedTab = 'vendas';
+        try { savedTab = localStorage.getItem(KEYS.TAB) || 'vendas'; } catch (e) {}
+        const initialTab = VALID_TABS.includes(hashTab) ? hashTab : (VALID_TABS.includes(savedTab) ? savedTab : 'vendas');
+        enterApp(session, initialTab);
+      } finally {
+        isHandlingAuth = false;
       }
-
-      const session = {
-        loggedIn: true,
-        id: user.id,
-        email: user.email,
-        name: profile.full_name || user.email?.split('@')[0] || 'Usuário',
-        role: profile.role
-      };
-      try { localStorage.setItem(KEYS.SESSION, JSON.stringify(session)); } catch (e) {}
-
-      await pullFromSupabase();
-      if (isAdminUser()) {
-        await loadTeamProfiles(false);
-      }
-
-      const hashTab = window.location.hash.replace('#', '');
-      let savedTab = 'vendas';
-      try { savedTab = localStorage.getItem(KEYS.TAB) || 'vendas'; } catch (e) {}
-      const initialTab = VALID_TABS.includes(hashTab) ? hashTab : (VALID_TABS.includes(savedTab) ? savedTab : 'vendas');
-      enterApp(session, initialTab);
     }
 
     function showPendingScreen(profile) {
@@ -5715,14 +6121,14 @@
       });
     }
 
-    async function recheckApprovalStatus() {
+    async function recheckApprovalStatus(silent = false) {
       if (!supabaseClient || !currentAuthUser) return;
       const profile = await fetchOrCreateUserProfile(currentAuthUser);
       currentUserProfile = profile;
       if (profile.approval_status === 'approved') {
         showSuccessCheck('Acesso Liberado!', 'Bem-vindo à equipe Hend Drinks.');
         await handleAuthenticatedUser(currentAuthUser);
-      } else {
+      } else if (!silent) {
         showToast('Ainda aguardando aprovação de um administrador.', true);
       }
     }
@@ -5734,7 +6140,7 @@
         roleBadge.className = admin ? 'badge badge-green' : 'badge badge-blue';
         roleBadge.textContent = admin
           ? 'ADM'
-          : `Vendedor • ${Number(currentUserProfile?.commission_pct || 0)}%`;
+          : `Vend. • ${Number(currentUserProfile?.commission_pct || 0)}%`;
       }
 
       const dockGrid = document.getElementById('dockGrid');
@@ -5759,8 +6165,8 @@
       if (btnNewProd) btnNewProd.classList.toggle('hidden', !admin);
       if (stockDesc) {
         stockDesc.textContent = admin
-          ? 'Gerencie produtos, marcas detectadas automaticamente, fotos 1:1 e baixas.'
-          : 'Consulte a quantidade disponível de cada produto antes de fechar sua venda.';
+          ? 'Gerencie produtos, marcas detectadas, fotos 1:1 e baixas.'
+          : 'Consulte a quantidade disponível de cada produto.';
       }
 
       document.getElementById('adminFinanceView')?.classList.toggle('hidden', !admin);
@@ -5774,18 +6180,18 @@
       const cfgDesc = document.getElementById('configPageDesc');
       if (cfgDesc) {
         cfgDesc.textContent = admin
-          ? 'Aparência, Liquid Glass, Foto de Perfil, Metas e Aplicativo.'
-          : 'Personalize sua foto de perfil, tema, aparência e instale o app no celular.';
+          ? 'Aparência, Foto de Perfil, Metas e Aplicativo.'
+          : 'Personalize sua foto de perfil, tema, aparência e instale o app.';
       }
       const backupDesc = document.getElementById('cfgBackupDesc');
       if (backupDesc) {
         backupDesc.textContent = admin
-          ? 'Instale na tela inicial do celular, sincronize com a nuvem ou gerencie seus backups.'
+          ? 'Instale no celular, sincronize com a nuvem ou gerencie backups.'
           : 'Instale o aplicativo na tela inicial do celular ou encerre sua sessão.';
       }
       const profLabel = document.getElementById('cfgProfileNameLabel');
       if (profLabel) {
-        profLabel.textContent = `${currentUserProfile?.full_name || 'Usuário'} (${admin ? 'Sócio ADM' : 'Vendedor'})`;
+        profLabel.textContent = `${currentUserProfile?.full_name || 'Usuário'} (${admin ? 'ADM' : 'Vendedor'})`;
       }
       updateInstallButtonsUI();
     }
@@ -5815,6 +6221,8 @@
         try { await supabaseClient.auth.signOut(); } catch (e) {}
       }
       currentAuthUser = null;
+      currentUserProfile = null;
+      isHandlingAuth = false;
       try { localStorage.removeItem(KEYS.SESSION); } catch (e) {}
       document.getElementById('appShell').classList.add('hidden');
       document.getElementById('pendingApprovalScreen').classList.add('hidden');
@@ -6339,9 +6747,9 @@
 
       if (!state.products.length) {
         grid.innerHTML = `
-          <div class="card" style="grid-column:1/-1; text-align:center; padding:28px;">
-            <p style="font-size:0.9rem; font-weight:700; margin-bottom:6px;">Nenhum produto cadastrado no estoque</p>
-            <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:14px;">${isAdminUser() ? 'Cadastre seus energéticos na aba Estoque para começar a vender.' : 'Peça para um administrador cadastrar os produtos no estoque.'}</p>
+          <div class="card" style="grid-column:1/-1; text-align:center; padding:22px;">
+            <p style="font-size:0.86rem; font-weight:700; margin-bottom:5px;">Nenhum produto cadastrado no estoque</p>
+            <p style="font-size:0.76rem; color:var(--text-secondary); margin-bottom:12px;">${isAdminUser() ? 'Cadastre seus energéticos na aba Estoque para começar a vender.' : 'Peça para um administrador cadastrar os produtos no estoque.'}</p>
             ${isAdminUser() ? `<button type="button" class="btn btn-accent btn-sm" onclick="switchTab('estoque')">Ir para Estoque</button>` : ''}
           </div>
         `;
@@ -6353,7 +6761,7 @@
         : state.products.filter(p => extractProductBrand(p) === pdvBrandFilter);
 
       if (!filteredProducts.length) {
-        grid.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; padding:26px;"><p style="font-size:0.86rem; color:var(--text-secondary);">Nenhum energético encontrado nesta categoria.</p></div>`;
+        grid.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; padding:20px;"><p style="font-size:0.82rem; color:var(--text-secondary);">Nenhum energético encontrado nesta categoria.</p></div>`;
         return;
       }
 
@@ -6369,14 +6777,14 @@
         return `
           <button type="button" data-pdv-id="${p.id}" style="--stagger-i:${Math.min(idx, 8)};" class="pdv-product-card anim-stagger ${canAdd ? '' : 'out-of-stock'}" onclick="addToCart('${p.id}')">
             ${renderProductCoverHTML(p, stockBadge, true)}
-            <div style="font-weight:800; font-size:0.86rem; margin-bottom:6px;">${escapeHtml(p.name)}</div>
+            <div style="font-weight:800; font-size:0.8rem; line-height:1.25; margin-bottom:5px;">${escapeHtml(p.name)}</div>
             <div style="display:flex; justify-content:space-between; align-items:flex-end; width:100%;">
               <div>
-                <div style="font-size:0.68rem; color:var(--text-secondary);">${pdvUnit === 'fardo' ? `Fardo (${packSize} un)` : 'Unidade'}</div>
-                <div style="font-size:1.02rem; font-weight:800; color:var(--accent);">${formatBRL(displayPrice)}</div>
+                <div style="font-size:0.64rem; color:var(--text-secondary);">${pdvUnit === 'fardo' ? `Fardo (${packSize} un)` : 'Unidade'}</div>
+                <div style="font-size:0.94rem; font-weight:800; color:var(--accent);">${formatBRL(displayPrice)}</div>
               </div>
-              <span style="width:28px; height:28px; border-radius:8px; background:var(--accent-soft); color:var(--accent); display:flex; align-items:center; justify-content:center;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span style="width:25px; height:25px; border-radius:7px; background:var(--accent-soft); color:var(--accent); display:flex; align-items:center; justify-content:center;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               </span>
             </div>
           </button>
@@ -6454,7 +6862,7 @@
       updateCartBadge(bumpBadge);
 
       if (!cart.length) {
-        list.innerHTML = '<p style="font-size:0.82rem; color:var(--text-secondary); text-align:center; padding:18px 0;">Carrinho vazio. Feche esta janela e toque nos produtos para adicionar.</p>';
+        list.innerHTML = '<p style="font-size:0.8rem; color:var(--text-secondary); text-align:center; padding:16px 0;">Carrinho vazio. Feche esta janela e toque nos produtos para adicionar.</p>';
         setDigits(document.getElementById('cartTotalVal'), formatBRL(0));
         setDigits(document.getElementById('cartProfitEst'), formatBRL(0));
         updateInstallmentPreview();
@@ -6472,14 +6880,14 @@
               <span class="item-title">${escapeHtml(item.name)}</span>
               <span class="item-sub">${item.qtyUnits} un x ${formatBRL(item.unitPrice)}</span>
             </div>
-            <div style="display:flex; align-items:center; gap:8px;">
+            <div style="display:flex; align-items:center; gap:6px;">
               <div class="cart-qty-ctrl">
                 <button type="button" class="cart-qty-btn" onclick="changeCartQty('${item.productId}', -1)">-</button>
-                <span style="font-size:0.82rem; font-weight:700; min-width:20px; text-align:center;">${item.qtyUnits}</span>
+                <span style="font-size:0.8rem; font-weight:700; min-width:18px; text-align:center;">${item.qtyUnits}</span>
                 <button type="button" class="cart-qty-btn" onclick="changeCartQty('${item.productId}', 1)">+</button>
               </div>
               <button type="button" onclick="changeCartQty('${item.productId}', -${item.qtyUnits})" style="color:var(--danger);" aria-label="Remover">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
               </button>
             </div>
           </div>
@@ -6598,13 +7006,13 @@
       showToast('Venda fiado cancelada e produtos devolvidos ao estoque.');
     }
 
-    /* ==================== 2. ESTOQUE ==================== */
+    /* ==================== 2. ESTOQUE (2 CARDS POR LINHA NO MOBILE) ==================== */
     function renderStockTab() {
       const grid = document.getElementById('stockListGrid');
       const admin = isAdminUser();
 
       if (!state.products.length) {
-        grid.innerHTML = `<div class="card anim-stagger"><p style="font-size:0.86rem; color:var(--text-secondary);">${admin ? 'Nenhum produto cadastrado ainda. Clique em <strong>Novo Produto</strong> para adicionar o primeiro energético.' : 'Nenhum produto disponível no momento.'}</p></div>`;
+        grid.innerHTML = `<div class="card anim-stagger" style="grid-column:1/-1;"><p style="font-size:0.84rem; color:var(--text-secondary);">${admin ? 'Nenhum produto cadastrado ainda. Clique em <strong>Novo Produto</strong> para adicionar o primeiro energético.' : 'Nenhum produto disponível no momento.'}</p></div>`;
         return;
       }
 
@@ -6617,43 +7025,45 @@
 
         if (!admin) {
           return `
-            <div class="card anim-stagger" style="--stagger-i:${Math.min(idx, 8)};">
-              ${renderProductCoverHTML(p, stockBadge, true)}
-              <h3 style="font-size:1rem; font-weight:800;">${escapeHtml(p.name)}</h3>
-              <p style="font-size:0.76rem; color:var(--text-secondary); margin-top:2px;">
-                Disponível: <strong>${p.stock} un</strong> (${packs} fardo(s) de ${p.packSize} + ${loose} un)
-              </p>
-              <div style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
-                <span style="font-size:0.78rem; color:var(--text-secondary);">Preço de Venda</span>
-                <strong class="text-accent" style="font-size:1.05rem;">${formatBRL(p.price)} / un</strong>
+            <div class="card stock-card-item anim-stagger" style="--stagger-i:${Math.min(idx, 8)};">
+              <div>
+                ${renderProductCoverHTML(p, stockBadge, true)}
+                <h3 class="stock-card-title">${escapeHtml(p.name)}</h3>
+                <p class="stock-card-sub">
+                  ${packs} fardo(s) de ${p.packSize} + ${loose} un
+                </p>
+              </div>
+              <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:0.68rem; color:var(--text-secondary);">Venda</span>
+                <strong class="text-accent" style="font-size:0.88rem;">${formatBRL(p.price)}</strong>
               </div>
             </div>
           `;
         }
 
         return `
-          <div class="card anim-stagger" style="--stagger-i:${Math.min(idx, 8)};">
-            ${renderProductCoverHTML(p, stockBadge, true)}
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-              <div>
-                <h3 style="font-size:1rem; font-weight:800;">${escapeHtml(p.name)}</h3>
-                <p style="font-size:0.76rem; color:var(--text-secondary); margin-top:2px;">
-                  ${packs} fardo(s) de ${p.packSize} + ${loose} un avulsa(s)
-                </p>
+          <div class="card stock-card-item anim-stagger" style="--stagger-i:${Math.min(idx, 8)};">
+            <div>
+              ${renderProductCoverHTML(p, stockBadge, true)}
+              <h3 class="stock-card-title">${escapeHtml(p.name)}</h3>
+              <p class="stock-card-sub">
+                ${packs} fardo(s) de ${p.packSize} + ${loose} un
+              </p>
+            </div>
+
+            <div>
+              <div class="stock-metrics">
+                <div><span>Compra</span><strong>${formatBRL(p.cost)}</strong></div>
+                <div><span>Venda</span><strong>${formatBRL(p.price)}</strong></div>
+                <div><span>Lucro</span><strong class="text-accent">${margin}%</strong></div>
               </div>
-            </div>
 
-            <div class="stock-metrics">
-              <div><span>Compra</span><strong>${formatBRL(p.cost)}</strong></div>
-              <div><span>Venda</span><strong>${formatBRL(p.price)}</strong></div>
-              <div><span>Lucro/un</span><strong class="text-accent">${formatBRL(profitUnit)} (${margin}%)</strong></div>
-            </div>
-
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn btn-accent btn-sm" onclick="openRestockModal('${p.id}')">+ Repor</button>
-              <button class="btn btn-warning-soft btn-sm" onclick="openWriteoffModal('${p.id}')">Baixa</button>
-              <button class="btn btn-outline btn-sm" onclick="openProductModal('${p.id}')">Editar</button>
-              <button class="btn btn-danger-soft btn-sm" onclick="deleteProduct('${p.id}')">Excluir</button>
+              <div class="stock-actions-grid">
+                <button class="btn btn-accent btn-sm" onclick="openRestockModal('${p.id}')">+ Repor</button>
+                <button class="btn btn-warning-soft btn-sm" onclick="openWriteoffModal('${p.id}')">Baixa</button>
+                <button class="btn btn-outline btn-sm" onclick="openProductModal('${p.id}')">Editar</button>
+                <button class="btn btn-danger-soft btn-sm" onclick="deleteProduct('${p.id}')">Excluir</button>
+              </div>
             </div>
           </div>
         `;
@@ -6999,7 +7409,7 @@
         crosshair.style.left = `${pt.xPct.toFixed(2)}%`;
         crosshair.classList.add('is-visible');
 
-        const clampedLeft = Math.max(12, Math.min(88, pt.xPct));
+        const clampedLeft = Math.max(14, Math.min(86, pt.xPct));
         tooltip.style.left = `${clampedLeft.toFixed(2)}%`;
         tooltip.style.top = `${pt.yPct.toFixed(2)}%`;
 
@@ -7253,9 +7663,9 @@
             <div class="legend-row-top">
               <div class="legend-left">
                 <span class="legend-dot" style="background:${m.color};"></span>
-                <span>${escapeHtml(m.label)}</span>
+                <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(m.label)}</span>
               </div>
-              <div class="legend-right">${pct}% • ${formatBRL(st.rev)} <span style="color:var(--text-secondary); font-weight:600;">(${st.count}x)</span></div>
+              <div class="legend-right">${pct}% • ${formatBRL(st.rev)}</div>
             </div>
             <div class="legend-mini-track">
               <div class="legend-mini-fill" style="width:${pct}%; background:${m.color};"></div>
@@ -7297,19 +7707,18 @@
         return `
           <div class="rank-row anim-stagger" style="--stagger-i:${idx};">
             <div class="rank-row-top">
-              <span style="display:flex; align-items:center; min-width:0;">
+              <span style="display:flex; align-items:center; min-width:0; width:100%;">
                 <span class="rank-pos">#${idx + 1}</span>
                 <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(p.name)}</span>
-                <small style="color:var(--text-secondary); margin-left:6px; flex-shrink:0;">(${p.qty} un)</small>
               </span>
-              <span class="text-accent" style="font-weight:800; flex-shrink:0;">${formatBRL(p.rev)} <small style="color:var(--text-secondary);">(${sharePct}%)</small></span>
+              <span class="text-accent" style="font-weight:800;">${formatBRL(p.rev)} <small style="color:var(--text-secondary);">(${p.qty}un • ${sharePct}%)</small></span>
             </div>
             <div class="progress-track">
               <div class="progress-fill" style="width:${barPct}%"></div>
             </div>
           </div>
         `;
-      }).join('') : '<p style="font-size:0.84rem; color:var(--text-secondary); padding:12px 0;">Nenhuma venda registrada neste período.</p>';
+      }).join('') : '<p style="font-size:0.76rem; color:var(--text-secondary); padding:8px 0;">Nenhuma venda registrada neste período.</p>';
     }
 
     function renderSellerFinanceView() {
@@ -7334,14 +7743,14 @@
       });
 
       document.getElementById('sellerTotalSold').textContent = formatBRL(confirmedTotal);
-      document.getElementById('sellerSalesCount').textContent = `${confirmedCount} venda(s) confirmada(s)`;
+      document.getElementById('sellerSalesCount').textContent = `${confirmedCount} venda(s)`;
       document.getElementById('sellerCommissionEarned').textContent = formatBRL(commissionEarned);
-      document.getElementById('sellerCommissionRate').textContent = `Sua comissão atual: ${commRate}%`;
+      document.getElementById('sellerCommissionRate').textContent = `Taxa: ${commRate}%`;
       document.getElementById('sellerFiadoPending').textContent = formatBRL(pendingFiado);
 
       const listEl = document.getElementById('sellerSalesList');
       if (!mySales.length) {
-        listEl.innerHTML = '<p style="font-size:0.84rem; color:var(--text-secondary);">Você ainda não registrou nenhuma venda.</p>';
+        listEl.innerHTML = '<p style="font-size:0.8rem; color:var(--text-secondary);">Você ainda não registrou nenhuma venda.</p>';
         return;
       }
 
@@ -7358,7 +7767,7 @@
         return `
           <div class="list-item anim-stagger ${st === 'cancelada' ? 'is-cancelled' : ''}" style="--stagger-i:${Math.min(idx, 10)}; align-items:flex-start;">
             <div class="item-left">
-              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                 <span class="item-title">${s.items.map(i => `${i.qtyUnits}x ${escapeHtml(i.name)}`).join(', ')}</span>
                 ${badge}
               </div>
@@ -7372,7 +7781,7 @@
             </div>
             <div class="item-right">
               <div class="item-amount">${formatBRL(s.total)}</div>
-              <div style="font-size:0.74rem; font-weight:700;" class="text-accent">Comissão: ${formatBRL(comm)}</div>
+              <div style="font-size:0.7rem; font-weight:700;" class="text-accent">Comissão: ${formatBRL(comm)}</div>
             </div>
           </div>
         `;
@@ -7393,22 +7802,22 @@
 
       document.getElementById('finDailyGoalPct').textContent = `${dPct}%`;
       document.getElementById('finDailyGoalBar').style.width = `${dPct}%`;
-      document.getElementById('finDailyGoalCurrent').textContent = `${formatBRL(fin.todayRev)} de ${formatBRL(dGoal)}`;
+      document.getElementById('finDailyGoalCurrent').textContent = `${formatBRL(fin.todayRev)} / ${formatBRL(dGoal)}`;
       document.getElementById('finDailyGoalRem').textContent = fin.todayRev >= dGoal ? 'Meta batida' : `Faltam ${formatBRL(dGoal - fin.todayRev)}`;
 
       document.getElementById('finMonthlyGoalPct').textContent = `${mPct}%`;
       document.getElementById('finMonthlyGoalBar').style.width = `${mPct}%`;
-      document.getElementById('finMonthlyGoalCurrent').textContent = `${formatBRL(fin.monthRev)} de ${formatBRL(mGoal)}`;
+      document.getElementById('finMonthlyGoalCurrent').textContent = `${formatBRL(fin.monthRev)} / ${formatBRL(mGoal)}`;
       document.getElementById('finMonthlyGoalRem').textContent = fin.monthRev >= mGoal ? 'Meta batida' : `Faltam ${formatBRL(mGoal - fin.monthRev)}`;
 
       setDigits(document.getElementById('finSalesTotal'), formatBRL(fin.salesTotal));
       setDigits(document.getElementById('finCostTotal'), formatBRL(fin.costTotal));
       setDigits(document.getElementById('finExpensesTotal'), formatBRL(fin.expTotal + fin.commissionsTotal));
       document.getElementById('finExpensesSub').textContent = fin.commissionsTotal > 0
-        ? `Gastos: ${formatBRL(fin.expTotal)} • Comissões: ${formatBRL(fin.commissionsTotal)}`
+        ? `Gastos: ${formatBRL(fin.expTotal)} • Comiss.: ${formatBRL(fin.commissionsTotal)}`
         : 'Gastos operacionais';
       setDigits(document.getElementById('finNetProfit'), formatBRL(fin.netProfit));
-      document.getElementById('finMarginText').textContent = `Margem líquida: ${fin.margin}%`;
+      document.getElementById('finMarginText').textContent = `Margem: ${fin.margin}%`;
 
       document.getElementById('finStockCost').textContent = formatBRL(fin.stockCost);
       document.getElementById('finStockPotential').textContent = formatBRL(fin.stockPotential);
@@ -7444,11 +7853,11 @@
                 <div class="fiado-actions">
                   <button type="button" class="btn btn-accent btn-sm" onclick="confirmFiadoSale('${s.id}')">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                    Confirmar Venda
+                    Confirmar
                   </button>
                   <button type="button" class="btn btn-danger-soft btn-sm" onclick="cancelFiadoSale('${s.id}')">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                    Cancelar Venda
+                    Cancelar
                   </button>
                 </div>
               `;
@@ -7483,7 +7892,7 @@
           sub: `Despesa • Pago por: ${escapeHtml(getPayerName(e.payer))} • ${formatDate(e.date)}`,
           extraActions: `
             <div class="fiado-actions">
-              <button type="button" class="btn btn-danger-soft btn-sm" onclick="deleteExpense('${e.id}')">Excluir Despesa</button>
+              <button type="button" class="btn btn-danger-soft btn-sm" onclick="deleteExpense('${e.id}')">Excluir</button>
             </div>
           `,
           amountText: `-${formatBRL(e.amount)}`,
@@ -7509,7 +7918,7 @@
       document.getElementById('finExtractList').innerHTML = items.length ? items.map((m, idx) => `
         <div class="list-item anim-stagger ${m.isCancelled ? 'is-cancelled' : ''}" style="--stagger-i:${Math.min(idx, 10)}; align-items:flex-start;">
           <div class="item-left">
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
               <span class="item-title">${m.title}</span>
               ${m.badgeHtml || ''}
             </div>
@@ -7520,12 +7929,12 @@
             <span class="item-amount ${m.colorClass}">${m.amountText}</span>
           </div>
         </div>
-      `).join('') : '<p style="font-size:0.84rem; color:var(--text-secondary);">Nenhuma movimentação encontrada.</p>';
+      `).join('') : '<p style="font-size:0.8rem; color:var(--text-secondary);">Nenhuma movimentação encontrada.</p>';
 
       if (finSubTab === 'charts') renderFinanceCharts();
     }
 
-    /* ==================== 4. SÓCIOS & EQUIPE (APROVAÇÃO + VENDEDORES) ==================== */
+    /* ==================== 4. SÓCIOS & EQUIPE (2 CARDS POR LINHA) ==================== */
     function approveMemberFromUI(userId) {
       const roleSel = document.getElementById(`approve-role-${userId}`);
       const commInput = document.getElementById(`approve-comm-${userId}`);
@@ -7567,22 +7976,22 @@
 
       document.getElementById('partnersCardsGrid').innerHTML = list.map((p, idx) => `
         <div class="card anim-stagger" style="--stagger-i:${idx};">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-            <span style="font-size:1.1rem; font-weight:800;">${escapeHtml(p.name)}</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:10px;">
+            <span style="font-size:0.94rem; font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(p.name)}</span>
             <span class="badge badge-blue">${p.pct}%</span>
           </div>
           <div class="list-stack">
             <div class="list-item">
-              <span class="item-sub">Parte do Lucro (${p.pct}%)</span>
+              <span class="item-sub">Lucro (${p.pct}%)</span>
               <strong>${formatBRL(p.share)}</strong>
             </div>
             <div class="list-item">
-              <span class="item-sub">Reembolso de Despesas</span>
+              <span class="item-sub">Reembolso</span>
               <strong class="text-warning">+${formatBRL(p.reimb)}</strong>
             </div>
             <div class="list-item" style="background:var(--accent-soft); border-color:var(--accent);">
-              <span style="font-weight:700; font-size:0.84rem;">Total Líquido a Receber</span>
-              <strong class="text-accent" style="font-size:1.05rem;">${formatBRL(p.share + p.reimb)}</strong>
+              <span style="font-weight:700; font-size:0.74rem;">Total a Receber</span>
+              <strong class="text-accent" style="font-size:0.96rem;">${formatBRL(p.share + p.reimb)}</strong>
             </div>
           </div>
         </div>
@@ -7598,7 +8007,7 @@
       if (pendingUsers.length > 0) {
         pendingWrap.classList.remove('hidden');
         pendingList.innerHTML = pendingUsers.map(u => `
-          <div class="list-item" style="flex-direction:column; align-items:stretch; gap:10px; border-color:var(--warning);">
+          <div class="list-item" style="flex-direction:column; align-items:stretch; gap:8px; border-color:var(--warning);">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <div>
                 <div class="item-title">${escapeHtml(u.full_name || 'Novo Usuário')}</div>
@@ -7606,12 +8015,12 @@
               </div>
               <span class="badge badge-yellow">Pendente</span>
             </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-              <select id="approve-role-${u.id}" class="form-select" style="height:36px; flex:1; min-width:140px;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <select id="approve-role-${u.id}" class="form-select" style="height:34px; flex:1; min-width:120px;">
                 <option value="seller">Vendedor</option>
                 <option value="admin">Sócio (ADM)</option>
               </select>
-              <input type="number" id="approve-comm-${u.id}" class="form-input" style="height:36px; width:115px;" min="0" max="100" step="0.5" value="10" placeholder="Comissão %" title="Comissão do vendedor (%)" />
+              <input type="number" id="approve-comm-${u.id}" class="form-input" style="height:34px; width:95px;" min="0" max="100" step="0.5" value="10" placeholder="Comissão %" title="Comissão do vendedor (%)" />
               <button type="button" class="btn btn-accent btn-sm" onclick="approveMemberFromUI('${u.id}')">Aprovar</button>
               <button type="button" class="btn btn-danger-soft btn-sm" onclick="updateMemberProfile('${u.id}', { approval_status: 'rejected' }, 'Acesso recusado.')">Recusar</button>
             </div>
@@ -7625,7 +8034,7 @@
       }
 
       if (!activeOrRejectedUsers.length) {
-        teamList.innerHTML = '<p style="font-size:0.82rem; color:var(--text-secondary);">Clique em <strong>Atualizar Equipe</strong> após criar as contas no Supabase para gerenciar os membros.</p>';
+        teamList.innerHTML = '<p style="font-size:0.78rem; color:var(--text-secondary);">Clique em <strong>Atualizar</strong> após criar as contas no Supabase para gerenciar os membros.</p>';
         return;
       }
 
@@ -7644,19 +8053,19 @@
               <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                 <span class="item-title">${escapeHtml(u.full_name || 'Usuário')}${isMe ? ' (Você)' : ''}</span>
                 <span class="badge ${isRejected ? 'badge-red' : isMemberAdmin ? 'badge-green' : 'badge-blue'}">
-                  ${isRejected ? 'Bloqueado' : isMemberAdmin ? 'Sócio ADM' : `Vendedor • ${Number(u.commission_pct || 0)}%`}
+                  ${isRejected ? 'Bloqueado' : isMemberAdmin ? 'ADM' : `Vend. • ${Number(u.commission_pct || 0)}%`}
                 </span>
               </div>
               <span class="item-sub">
                 ${escapeHtml(u.email || '')}
-                ${!isMemberAdmin ? ` • Vendas pagas: ${formatBRL(totalSold)} • Comissão gerada: ${formatBRL(totalComm)}` : ''}
+                ${!isMemberAdmin ? ` • Vendas: ${formatBRL(totalSold)} • Comissão: ${formatBRL(totalComm)}` : ''}
               </span>
             </div>
 
             ${!isMe ? `
-              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
                 ${!isMemberAdmin && !isRejected ? `
-                  <input type="number" id="edit-comm-${u.id}" class="form-input" style="height:34px; width:82px; font-size:0.8rem;" min="0" max="100" step="0.5" value="${Number(u.commission_pct || 0)}" title="Porcentagem de comissão" />
+                  <input type="number" id="edit-comm-${u.id}" class="form-input" style="height:32px; width:74px; font-size:0.76rem;" min="0" max="100" step="0.5" value="${Number(u.commission_pct || 0)}" title="Porcentagem de comissão" />
                   <button type="button" class="btn btn-outline btn-sm" onclick="saveMemberCommission('${u.id}')">Salvar %</button>
                 ` : ''}
                 ${isRejected
@@ -7976,12 +8385,21 @@
     /* =========================================================================
        INICIALIZAÇÃO E RECUPERAÇÃO DE ESTADO AO SAIR/VOLTAR NO APP
        ========================================================================= */
+    window.addEventListener('online', () => {
+      if (hasPendingCloudSync && supabaseClient && currentAuthUser) {
+        syncToSupabase(false);
+      }
+    });
+
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') {
         saveActiveSaleDraft();
       } else if (document.visibilityState === 'visible') {
         isFinalizingSale = false;
         isSavingProduct = false;
+        if (hasPendingCloudSync && supabaseClient && currentAuthUser) {
+          syncToSupabase(false);
+        }
         requestAnimationFrame(() => {
           document.querySelectorAll('#appShell [data-glass]').forEach(g => g._glass?.update({}));
           updateDockIndicator(activeTabId);
@@ -8067,7 +8485,7 @@
 
         try {
           const { data } = await supabaseClient.auth.getSession();
-          if (data?.session?.user) {
+          if (data?.session?.user && !currentAuthUser) {
             await handleAuthenticatedUser(data.session.user);
             refreshMascot();
             return;
@@ -8081,4 +8499,3 @@
   </script>
 </body>
 </html>
-```
