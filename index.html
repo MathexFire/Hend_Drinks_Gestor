@@ -3,7 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#141513" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f8f7f2" media="(prefers-color-scheme: light)" />
+  <meta name="application-name" content="Hend Drinks" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Hend Drinks" />
   <title>Gestor da Hend Drinks</title>
+  <link id="dynamicFavicon" rel="icon" type="image/png" href="imagens/favicon.png" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" href="imagens/favicon.png" />
+  <link id="dynamicPwaManifest" rel="manifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -1454,25 +1464,6 @@
       to { opacity: 1; transform: scale(1); }
     }
 
-    .brand-preview-box {
-      width: 68px;
-      height: 68px;
-      border-radius: 14px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-      padding: 6px;
-    }
-    .brand-preview-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
     .card-tag-top,
     .card-tag-bottom {
       position: absolute;
@@ -2741,37 +2732,6 @@
       transform: scale(1.06);
     }
 
-    /* Guia Rápido / Tutorial */
-    .tutorial-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-    @media (min-width: 680px) {
-      .tutorial-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    .tutorial-step {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 14px;
-      border-radius: 14px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-    }
-    .tutorial-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .tutorial-icon svg { width: 19px; height: 19px; }
-
     /* Modais */
     .modal-backdrop {
       position: fixed;
@@ -2914,7 +2874,7 @@
                 <path d="M52 94V112H40C38 118 52 122 60 118V94" stroke="#58cc02" stroke-width="3.2" stroke-linejoin="round"/>
                 <path d="M84 94V112H96C98 118 84 122 76 118V94" stroke="#58cc02" stroke-width="3.2" stroke-linejoin="round"/>
               </svg>
-              <span style="font-size:0.72rem; font-weight:700; line-height:1.35; color:rgba(244,244,240,0.82);">Mascote Hend pronto!<br/>Suba <code>mascote.png</code> no GitHub ou em Config.</span>
+              <span style="font-size:0.72rem; font-weight:700; line-height:1.35; color:rgba(244,244,240,0.82);">Mascote Hend pronto!<br/>Adicione <code>imagens/mascote.png</code> no GitHub.</span>
             </div>
           </div>
 
@@ -3043,6 +3003,10 @@
           </div>
 
           <div style="display:flex; align-items:center; gap:8px;">
+            <button id="btnInstallPwaTop" type="button" class="btn btn-accent btn-sm hidden" onclick="promptPwaInstall()" title="Baixar App no Celular">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Baixar App</span>
+            </button>
             <button class="btn btn-outline btn-sm" onclick="cycleTheme()" title="Alternar tema">
               <span class="theme-icon-slot"></span>
               <span class="theme-label-slot">Auto</span>
@@ -3473,7 +3437,7 @@
             <div class="page-header">
               <div>
                 <h1 class="page-title">Configurações</h1>
-                <p class="page-desc" id="configPageDesc">Aparência, Liquid Glass, Foto de Perfil, Identidade Visual, Supabase e Metas.</p>
+                <p class="page-desc" id="configPageDesc">Aparência, Liquid Glass, Foto de Perfil, Metas e Aplicativo.</p>
               </div>
             </div>
 
@@ -3582,127 +3546,24 @@
               </div>
             </div>
 
-            <!-- Conexão Nuvem (Supabase - ADM) -->
-            <div id="adminSupabaseCard" class="card" style="margin-bottom:18px;">
-              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-                <div>
-                  <h2 style="font-size:1rem; font-weight:800;">Conexão Nuvem (Supabase)</h2>
-                  <p style="font-size:0.78rem; color:var(--text-secondary);">Banco de dados conectado para sincronizar vendas, estoque, fotos em 1080p e logins em tempo real.</p>
-                </div>
-                <span id="supabaseStatusBadge" class="badge badge-green">Conectado ao Supabase</span>
-              </div>
-              <form onsubmit="saveSupabaseConfig(event)">
-                <div class="grid-2" style="gap:10px;">
-                  <div class="form-group">
-                    <label class="form-label" for="cfgSupaUrl">Project URL</label>
-                    <input type="url" id="cfgSupaUrl" class="form-input" placeholder="https://seu-projeto.supabase.co" />
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label" for="cfgSupaKey">Publishable / Anon Key</label>
-                    <input type="password" id="cfgSupaKey" class="form-input" placeholder="sb_publishable_..." />
-                  </div>
-                </div>
-                <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                  <button type="submit" class="btn btn-accent btn-sm">Salvar e Conectar</button>
-                  <button type="button" class="btn btn-outline btn-sm" onclick="syncToSupabase(true)">Sincronizar Agora</button>
-                </div>
-              </form>
-            </div>
-
-            <!-- Identidade Visual (Logo & Mascote - ADM) -->
-            <div id="adminBrandCard" class="card" style="margin-bottom:18px;">
-              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-                <div>
-                  <h2 style="font-size:1rem; font-weight:800;">Identidade Visual (Logo & Mascote)</h2>
-                  <p style="font-size:0.78rem; color:var(--text-secondary);">Informe o nome do arquivo no GitHub (ex: <code>logo.png</code> ou <code>mascote.png</code>), uma URL direta ou arraste uma imagem.</p>
-                </div>
-              </div>
-
-              <form onsubmit="saveBrandAssets(event)">
-                <div class="grid-2" style="gap:14px; margin-bottom:14px;">
-                  <div id="cfgLogoLightDropZone" class="drop-zone-target" style="padding:14px; border-radius:14px; background:var(--surface-subtle); border:1.5px dashed var(--border-strong); display:flex; flex-direction:column; gap:10px;">
-                    <div style="display:flex; align-items:center; gap:12px;">
-                      <div class="brand-preview-box" id="cfgLogoLightPreview">
-                        <span style="font-size:0.7rem; font-weight:700; color:var(--text-secondary);">Logo</span>
-                      </div>
-                      <div style="flex:1; min-width:0;">
-                        <div style="font-weight:800; font-size:0.86rem;">Logo Principal (Claro / Geral)</div>
-                        <div style="font-size:0.72rem; color:var(--text-secondary);">Arraste a imagem aqui ou informe o arquivo.</div>
-                      </div>
-                    </div>
-                    <div class="form-group" style="margin-bottom:0;">
-                      <label class="form-label" for="cfgLogoLight">Caminho no GitHub ou URL</label>
-                      <input type="text" id="cfgLogoLight" class="form-input" placeholder="Ex: logo-claro.png ou https://..." />
-                    </div>
-                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                      <label class="btn btn-outline btn-sm" style="cursor:pointer;">
-                        Adicionar Logo (Upload)
-                        <input type="file" accept="image/*" class="hidden" onchange="handleBrandAssetUpload(event, 'logoLight')" />
-                      </label>
-                      <button type="button" class="btn btn-danger-soft btn-sm" onclick="clearBrandAsset('logoLight')">Restaurar Padrão</button>
-                    </div>
-                  </div>
-
-                  <div id="cfgLogoDarkDropZone" class="drop-zone-target" style="padding:14px; border-radius:14px; background:var(--surface-subtle); border:1.5px dashed var(--border-strong); display:flex; flex-direction:column; gap:10px;">
-                    <div style="display:flex; align-items:center; gap:12px;">
-                      <div class="brand-preview-box" id="cfgLogoDarkPreview" style="background:#141513;">
-                        <span style="font-size:0.7rem; font-weight:700; color:#9c9d98;">Escuro</span>
-                      </div>
-                      <div style="flex:1; min-width:0;">
-                        <div style="font-weight:800; font-size:0.86rem;">Logo Modo Escuro (Opcional)</div>
-                        <div style="font-size:0.72rem; color:var(--text-secondary);">Arraste a imagem aqui ou deixe vazio para padrão.</div>
-                      </div>
-                    </div>
-                    <div class="form-group" style="margin-bottom:0;">
-                      <label class="form-label" for="cfgLogoDark">Caminho no GitHub ou URL</label>
-                      <input type="text" id="cfgLogoDark" class="form-input" placeholder="Ex: logo-escuro.png ou https://..." />
-                    </div>
-                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                      <label class="btn btn-outline btn-sm" style="cursor:pointer;">
-                        Adicionar Logo Escura
-                        <input type="file" accept="image/*" class="hidden" onchange="handleBrandAssetUpload(event, 'logoDark')" />
-                      </label>
-                      <button type="button" class="btn btn-danger-soft btn-sm" onclick="clearBrandAsset('logoDark')">Restaurar Padrão</button>
-                    </div>
-                  </div>
-                </div>
-
-                <div id="cfgMascotDropZone" class="drop-zone-target" style="padding:14px; border-radius:14px; background:var(--surface-subtle); border:1.5px dashed var(--border-strong); display:flex; flex-direction:column; gap:10px; margin-bottom:14px;">
-                  <div style="display:flex; align-items:center; gap:12px;">
-                    <div class="brand-preview-box" id="cfgMascotPreview">
-                      <span style="font-size:0.7rem; font-weight:700; color:var(--text-secondary);">Mascote</span>
-                    </div>
-                    <div style="flex:1; min-width:0;">
-                      <div style="font-weight:800; font-size:0.86rem;">Mascote da Tela de Login</div>
-                      <div style="font-size:0.72rem; color:var(--text-secondary);">Arraste o PNG do mascote aqui ou use <code>mascote.png</code>.</div>
-                    </div>
-                  </div>
-                  <div class="form-group" style="margin-bottom:0;">
-                    <label class="form-label" for="cfgMascotUrl">Caminho no GitHub ou URL do Mascote</label>
-                    <input type="text" id="cfgMascotUrl" class="form-input" placeholder="Ex: mascote.png ou https://..." />
-                  </div>
-                  <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                    <label class="btn btn-outline btn-sm" style="cursor:pointer;">
-                      Enviar Imagem do Mascote
-                      <input type="file" accept="image/*" class="hidden" onchange="handleBrandAssetUpload(event, 'mascotUrl')" />
-                    </label>
-                    <button type="button" class="btn btn-danger-soft btn-sm" onclick="clearBrandAsset('mascotUrl')">Usar mascote.png</button>
-                  </div>
-                </div>
-
-                <button type="submit" class="btn btn-accent btn-sm">Salvar Identidade Visual</button>
-              </form>
-            </div>
-
-            <!-- Dados e Conta -->
+            <!-- Dados, App Mobile e Conta -->
             <div id="cfgBackupDropZone" class="card drop-zone-target">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
                 <div>
-                  <h2 style="font-size:1rem; font-weight:800;">Conta e Backup</h2>
-                  <p id="cfgBackupDesc" style="font-size:0.76rem; color:var(--text-secondary);">Exporte ou arraste um arquivo <code>.json</code> de backup para restaurar seus dados.</p>
+                  <h2 style="font-size:1rem; font-weight:800;">Aplicativo, Backup e Conta</h2>
+                  <p id="cfgBackupDesc" style="font-size:0.76rem; color:var(--text-secondary);">Instale na tela inicial do celular, sincronize com a nuvem ou gerencie seus backups.</p>
                 </div>
+                <span id="supabaseStatusBadge" class="badge badge-green">Nuvem Ativa</span>
               </div>
               <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                <button id="btnInstallPwaCfg" type="button" class="btn btn-accent" onclick="promptPwaInstall()">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                  Instalar App no Celular
+                </button>
+                <button id="btnSyncCloudCfg" type="button" class="btn btn-outline" onclick="syncToSupabase(true)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                  Sincronizar Nuvem
+                </button>
                 <button id="btnExportBackup" class="btn btn-outline" onclick="exportBackup()">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                   Exportar Backup (.json)
@@ -4095,7 +3956,7 @@
       </div>
       <div id="globalDropTitle" style="font-size:1.12rem; font-weight:900; color:var(--text-primary);">Solte o arquivo aqui</div>
       <div id="globalDropSubtitle" style="font-size:0.82rem; color:var(--text-secondary); line-height:1.45;">
-        Envie fotos de produtos (1080×1080), logos, mascote ou um arquivo <code>.json</code> de backup.
+        Envie fotos de produtos (1080×1080) ou um arquivo <code>.json</code> de backup.
       </div>
       <div class="global-drop-pills">
         <span class="badge badge-green">JPG / PNG / WebP (até 30MB)</span>
@@ -4125,939 +3986,60 @@
 
   <script>
     /* =========================================================================
-       MOTOR DE ROLAGEM ELÁSTICA (RUBBER-BAND OVERSCROLL PARA TOUCH E MOUSE WHEEL)
+       CHAVES, CONFIGURAÇÃO DO REPOSITÓRIO / SUPABASE E VARIÁVEIS GLOBAIS
        ========================================================================= */
-    const ElasticScrollEngine = (() => {
-      let stage = null;
-      let offset = 0;
-      let velocity = 0;
-      let springRaf = 0;
-      let wheelResetTimer = 0;
-      let touchStartY = 0;
-      let touchLastY = 0;
-      let isPullingTouch = false;
-
-      const MAX_STRETCH = 92;
-      const RESISTANCE = 175;
-      const STIFFNESS = 0.16;
-      const DAMPING = 0.74;
-
-      function isBlocked() {
-        const shell = document.getElementById('appShell');
-        if (!shell || shell.classList.contains('hidden')) return true;
-        return !!document.querySelector('.modal-backdrop:not(.hidden)');
+    const APP_CONFIG = {
+      supabaseUrl: 'https://npoklkhlpzfzsmrzqoaw.supabase.co',
+      supabaseAnonKey: 'sb_publishable_2K1zuA8XHnoFDTifcrZvkQ_u7RDMa2r',
+      assets: {
+        logoLight: 'imagens/logo_claro.png',
+        logoDark: 'imagens/logo_escuro.png',
+        mascot: 'imagens/mascote.png',
+        favicon: 'imagens/favicon.png'
       }
+    };
 
-      function applyTransform() {
-        if (!stage) return;
-        if (Math.abs(offset) < 0.08) {
-          offset = 0;
-          stage.style.transform = '';
-          return;
-        }
-        const stretchScale = 1 + Math.min(0.018, Math.abs(offset) / 4800);
-        stage.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0) scaleY(${stretchScale.toFixed(4)})`;
-      }
-
-      function startSpringReturn() {
-        if (springRaf) return;
-        const step = () => {
-          const force = -STIFFNESS * offset;
-          velocity = (velocity + force) * DAMPING;
-          offset += velocity;
-          applyTransform();
-
-          if (Math.abs(offset) < 0.12 && Math.abs(velocity) < 0.12) {
-            offset = 0;
-            velocity = 0;
-            applyTransform();
-            springRaf = 0;
-            return;
-          }
-          springRaf = requestAnimationFrame(step);
-        };
-        springRaf = requestAnimationFrame(step);
-      }
-
-      function stopSpring() {
-        if (springRaf) {
-          cancelAnimationFrame(springRaf);
-          springRaf = 0;
-        }
-      }
-
-      function dampPull(rawDelta) {
-        const sign = rawDelta >= 0 ? 1 : -1;
-        return sign * MAX_STRETCH * (1 - Math.exp(-Math.abs(rawDelta) / RESISTANCE));
-      }
-
-      function isAtTop() {
-        return window.scrollY <= 1;
-      }
-
-      function isAtBottom() {
-        const doc = document.documentElement;
-        return window.scrollY + window.innerHeight >= doc.scrollHeight - 2;
-      }
-
-      function init() {
-        stage = document.getElementById('elasticScrollStage');
-        if (!stage) return;
-
-        window.addEventListener('touchstart', e => {
-          if (isBlocked() || e.touches.length !== 1) return;
-          touchStartY = e.touches[0].clientY;
-          touchLastY = touchStartY;
-          isPullingTouch = false;
-        }, { passive: true });
-
-        window.addEventListener('touchmove', e => {
-          if (isBlocked() || e.touches.length !== 1) return;
-          const y = e.touches[0].clientY;
-          const totalDelta = y - touchStartY;
-          const stepDelta = y - touchLastY;
-          touchLastY = y;
-
-          if ((isAtTop() && totalDelta > 6) || (isAtBottom() && totalDelta < -6) || isPullingTouch) {
-            stopSpring();
-            isPullingTouch = true;
-            const accumulated = (offset !== 0 ? offset * 1.45 : 0) + stepDelta * 0.65;
-            offset = dampPull(accumulated);
-            velocity = 0;
-            applyTransform();
-          }
-        }, { passive: true });
-
-        window.addEventListener('touchend', () => {
-          if (isPullingTouch || Math.abs(offset) > 0.1) {
-            isPullingTouch = false;
-            startSpringReturn();
-          }
-        }, { passive: true });
-
-        window.addEventListener('wheel', e => {
-          if (isBlocked()) return;
-          const dy = e.deltaY;
-          if ((isAtTop() && dy < 0) || (isAtBottom() && dy > 0) || Math.abs(offset) > 0.2) {
-            stopSpring();
-            const currentVirtual = -Math.log(Math.max(0.02, 1 - Math.min(0.98, Math.abs(offset) / MAX_STRETCH))) * RESISTANCE * Math.sign(offset || -dy);
-            const nextVirtual = currentVirtual - dy * 0.55;
-            offset = dampPull(nextVirtual);
-            velocity = 0;
-            applyTransform();
-
-            clearTimeout(wheelResetTimer);
-            wheelResetTimer = setTimeout(() => {
-              startSpringReturn();
-            }, 95);
-          }
-        }, { passive: true });
-      }
-
-      return { init };
-    })();
-
-    /* =========================================================================
-       MOTOR SPECULAR BUTTON (WEBGL2 RIM LIGHT + MOUSE/TOUCH TRACKING)
-       ========================================================================= */
-    const SpecularButtonEngine = (() => {
-      const PAD = 24;
-      const TAU = Math.PI * 2;
-
-      const VERTEX = `#version 300 es
-in vec2 aPosition;
-void main() {
-  gl_Position = vec4(aPosition, 0.0, 1.0);
-}`;
-
-      const FRAGMENT = `#version 300 es
-precision highp float;
-uniform vec2 uCenter;
-uniform vec2 uHalf;
-uniform float uRadius;
-uniform float uPx;
-uniform float uSpot;
-uniform vec2 uEntry;
-uniform vec3 uLineColor;
-uniform vec3 uBaseColor;
-uniform float uIntensity;
-uniform vec2 uWindow;
-uniform float uThickness;
-uniform float uGlow;
-out vec4 outColor;
-
-float roundedBox(vec2 p, vec2 b, float r) {
-  vec2 q = abs(p) - b + r;
-  return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
-}
-
-float loopPosition(vec2 p, vec2 b, float r) {
-  vec2 inner = b - r;
-  float arc = 1.5707963 * r;
-  float quarter = inner.x + inner.y + arc;
-  vec2 a = abs(p);
-  vec2 q = a - inner;
-  float s = q.x > 0.0 && q.y > 0.0
-    ? inner.y + atan(q.y, q.x) * r
-    : (q.x > q.y ? min(a.y, inner.y) : inner.y + arc + inner.x - min(a.x, inner.x));
-  if (p.x < 0.0) s = p.y >= 0.0 ? 2.0 * quarter - s : 2.0 * quarter + s;
-  else if (p.y < 0.0) s = 4.0 * quarter - s;
-  return s / max(4.0 * quarter, 0.0001);
-}
-
-float lobe(float position, float center) {
-  float gap = abs(fract(position - center + 0.5) - 0.5);
-  return 1.0 - smoothstep(uWindow.x, uWindow.x + uWindow.y, gap);
-}
-
-void main() {
-  vec2 p = gl_FragCoord.xy - uCenter;
-  float d = roundedBox(p, uHalf, uRadius);
-  float position = loopPosition(p, uHalf, uRadius);
-  float key = lobe(position, uSpot);
-  float back = lobe(position, uSpot + 0.5);
-  float streak = key + back * 0.45;
-  float width = max(uThickness * uPx * mix(1.0, max(key, back), 0.6), 0.35);
-  float band = smoothstep(-width - 0.6, -width + 0.6, d) * (1.0 - smoothstep(-0.6, 0.6, d));
-  float hair = smoothstep(-uPx - 0.6, -uPx + 0.6, d) * (1.0 - smoothstep(-0.6, 0.6, d));
-  float inside = 1.0 - smoothstep(-0.6, 0.6, d);
-  vec2 pool = (p - uEntry) / (uHalf.y * vec2(1.6, 1.1));
-  float glow = streak * 0.2 * exp(-abs(d + width * 0.5) / (5.0 * uPx)) + inside * 0.08 * exp(-dot(pool, pool));
-  float light = clamp((band * streak + glow * uGlow) * uIntensity, 0.0, 1.0);
-  vec4 base = vec4(uBaseColor, 1.0) * hair * 0.6;
-  outColor = vec4(uLineColor, 1.0) * light + base * (1.0 - light);
-}`;
-
-      const UNIFORMS = [
-        'uCenter', 'uHalf', 'uRadius', 'uPx', 'uSpot', 'uEntry',
-        'uLineColor', 'uBaseColor', 'uIntensity', 'uWindow', 'uThickness', 'uGlow'
-      ];
-
-      const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
-      const wrap = v => v - Math.floor(v);
-
-      const loopPosition = (x, y, halfX, halfY, r) => {
-        const innerX = halfX - r;
-        const innerY = halfY - r;
-        const arc = (Math.PI / 2) * r;
-        const quarter = innerX + innerY + arc;
-        const ax = Math.abs(x);
-        const ay = Math.abs(y);
-        const qx = ax - innerX;
-        const qy = ay - innerY;
-        let s;
-        if (qx > 0 && qy > 0) s = innerY + Math.atan2(qy, qx) * r;
-        else if (qx > qy) s = Math.min(ay, innerY);
-        else s = innerY + arc + innerX - Math.min(ax, innerX);
-        if (x < 0) s = y >= 0 ? 2 * quarter - s : 2 * quarter + s;
-        else if (y < 0) s = 4 * quarter - s;
-        return wrap(s / Math.max(4 * quarter, 0.0001));
-      };
-
-      const rimPoint = (position, halfX, halfY, r) => {
-        const innerX = halfX - r;
-        const innerY = halfY - r;
-        const arc = (Math.PI / 2) * r;
-        const quarter = innerX + innerY + arc;
-        let s = wrap(position) * 4 * quarter;
-        let signX = 1;
-        let signY = 1;
-        if (s > 3 * quarter) {
-          s = 4 * quarter - s;
-          signY = -1;
-        } else if (s > 2 * quarter) {
-          s -= 2 * quarter;
-          signX = -1;
-          signY = -1;
-        } else if (s > quarter) {
-          s = 2 * quarter - s;
-          signX = -1;
-        }
-        let x = innerX - (s - innerY - arc);
-        let y = halfY;
-        if (s <= innerY) {
-          x = halfX;
-          y = s;
-        } else if (s <= innerY + arc) {
-          const angle = (s - innerY) / Math.max(r, 0.0001);
-          x = innerX + Math.cos(angle) * r;
-          y = innerY + Math.sin(angle) * r;
-        }
-        return [x * signX, y * signY];
-      };
-
-      const compile = (gl, type, source) => {
-        const shader = gl.createShader(type);
-        if (!shader) return null;
-        gl.shaderSource(shader, source);
-        gl.compileShader(shader);
-        if (gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return shader;
-        gl.deleteShader(shader);
-        return null;
-      };
-
-      const link = gl => {
-        const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX);
-        const fragment = compile(gl, gl.FRAGMENT_SHADER, FRAGMENT);
-        const program = gl.createProgram();
-        if (!vertex || !fragment || !program) return null;
-        gl.attachShader(program, vertex);
-        gl.attachShader(program, fragment);
-        gl.bindAttribLocation(program, 0, 'aPosition');
-        gl.linkProgram(program);
-        gl.deleteShader(vertex);
-        gl.deleteShader(fragment);
-        if (gl.getProgramParameter(program, gl.LINK_STATUS)) return program;
-        gl.deleteProgram(program);
-        return null;
-      };
-
-      function mount(button, opts = {}) {
-        if (!button || button._specular) return button?._specular;
-        const canvas = button.querySelector('.specular-button__light');
-        const gl = canvas?.getContext('webgl2', {
-          alpha: true,
-          premultipliedAlpha: true,
-          antialias: false,
-          depth: false,
-          stencil: false
-        });
-        if (!canvas || !gl) return null;
-        const program = link(gl);
-        if (!program) return null;
-
-        const s = {
-          radius: Math.max(0, opts.radius ?? 28),
-          lineColor: String(opts.lineColor ?? '#c4ff8a'),
-          baseColor: String(opts.baseColor ?? '#3d9900'),
-          intensity: Math.max(0, opts.intensity ?? 1.15),
-          idleIntensity: clamp(opts.idleIntensity ?? 0.55, 0, 1),
-          shineSize: Math.max(0, opts.shineSize ?? 14),
-          shineFade: Math.max(0, opts.shineFade ?? 38),
-          thickness: Math.max(0, opts.thickness ?? 1.45),
-          glow: Math.max(0, opts.glow ?? 1.25),
-          speed: opts.speed ?? 0.42,
-          followMouse: opts.followMouse ?? true,
-          proximity: Math.max(1, opts.proximity ?? 260),
-          autoAnimate: opts.autoAnimate ?? true
-        };
-
-        button.style.setProperty('--sb-radius', `${s.radius}px`);
-        if (opts.tint) button.style.setProperty('--sb-tint', opts.tint);
-        if (opts.tintOpacity != null) button.style.setProperty('--sb-tint-opacity', opts.tintOpacity);
-        if (opts.blur != null) button.style.setProperty('--sb-blur', `${opts.blur}px`);
-
-        const uniforms = {};
-        for (const name of UNIFORMS) uniforms[name] = gl.getUniformLocation(program, name);
-        const buffer = gl.createBuffer();
-        const vao = gl.createVertexArray();
-        gl.bindVertexArray(vao);
-        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-        gl.enableVertexAttribArray(0);
-        gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-        gl.bindVertexArray(null);
-
-        const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-        const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-        const colors = new Map();
-        const view = { width: 1, height: 1, ratio: 1 };
-        const pointer = { x: 0, y: 0, known: false };
-        const state = { spot: 0, level: 0, press: 0, ready: false };
-        let raf = 0;
-        let last = 0;
-        let visible = true;
-
-        const toRgb = value => {
-          if (colors.has(value)) return colors.get(value);
-          let rgb = [1, 1, 1];
-          if (probe) {
-            probe.clearRect(0, 0, 1, 1);
-            probe.fillStyle = '#000000';
-            probe.fillStyle = value;
-            probe.fillRect(0, 0, 1, 1);
-            const [r, g, b] = probe.getImageData(0, 0, 1, 1).data;
-            rgb = [r / 255, g / 255, b / 255];
-          }
-          colors.set(value, rgb);
-          return rgb;
-        };
-
-        const cornerRadius = () => Math.min(s.radius, view.width / 2, view.height / 2);
-
-        const restSpot = () => {
-          const r = cornerRadius();
-          const inset = r * (1 - Math.SQRT1_2);
-          return loopPosition(inset - view.width / 2, view.height / 2 - inset, view.width / 2, view.height / 2, r);
-        };
-
-        const aim = () => {
-          if (!s.followMouse || button.disabled || !pointer.known) return null;
-          const rect = button.getBoundingClientRect();
-          if (rect.width <= 0 || rect.height <= 0) return null;
-          const scale = rect.width / view.width || 1;
-          const halfX = view.width / 2;
-          const halfY = view.height / 2;
-          const x = (pointer.x - rect.left - rect.width / 2) / scale;
-          const y = (rect.top + rect.height / 2 - pointer.y) / scale;
-          const distance = Math.hypot(Math.max(Math.abs(x) - halfX, 0), Math.max(Math.abs(y) - halfY, 0));
-          const t = clamp(1 - distance / s.proximity, 0, 1);
-          const near = t * t * (3 - 2 * t);
-          const nearest = loopPosition(x, y, halfX, halfY, cornerRadius());
-          if (distance > 0) return { spot: nearest, near };
-          const depth = clamp(Math.min(halfX - Math.abs(x), halfY - Math.abs(y)) / (halfY * 0.8), 0, 1);
-          const sway = restSpot() - (x / halfX) * 0.06 - (y / halfY) * 0.02;
-          const offset = sway - nearest - Math.round(sway - nearest);
-          return { spot: wrap(nearest + offset * depth * depth * (3 - 2 * depth)), near };
-        };
-
-        const draw = () => {
-          const { width, height } = view;
-          if (width <= 1 || height <= 1) return;
-          const scaleX = canvas.width / (width + PAD * 2);
-          const scaleY = canvas.height / (height + PAD * 2);
-          gl.viewport(0, 0, canvas.width, canvas.height);
-          gl.clearColor(0, 0, 0, 0);
-          gl.clear(gl.COLOR_BUFFER_BIT);
-          gl.useProgram(program);
-          gl.uniform2f(uniforms.uCenter, (PAD + width / 2) * scaleX, (PAD + height / 2) * scaleY);
-          gl.uniform2f(uniforms.uHalf, (width / 2) * scaleX, (height / 2) * scaleY);
-          gl.uniform1f(uniforms.uRadius, Math.min(s.radius, width / 2, height / 2) * scaleX);
-          gl.uniform1f(uniforms.uPx, view.ratio);
-          const r = Math.min(s.radius, width / 2, height / 2);
-          const [rimX, rimY] = rimPoint(state.spot, width / 2, height / 2, r);
-          const pull = 1 - Math.min(0.35 * (height / 2), Math.hypot(rimX, rimY)) / Math.max(Math.hypot(rimX, rimY), 0.0001);
-          gl.uniform1f(uniforms.uSpot, state.spot);
-          gl.uniform2f(uniforms.uEntry, rimX * pull * scaleX, rimY * pull * scaleY);
-          gl.uniform3fv(uniforms.uLineColor, toRgb(s.lineColor));
-          gl.uniform3fv(uniforms.uBaseColor, toRgb(s.baseColor));
-          gl.uniform1f(uniforms.uIntensity, s.intensity * (state.level + state.press * 0.8));
-          gl.uniform2f(uniforms.uWindow, s.shineSize / 360 + state.press * 0.06, s.shineFade / 360 + 0.0001);
-          gl.uniform1f(uniforms.uThickness, s.thickness);
-          gl.uniform1f(uniforms.uGlow, s.glow);
-          gl.bindVertexArray(vao);
-          gl.drawArrays(gl.TRIANGLES, 0, 3);
-          gl.bindVertexArray(null);
-        };
-
-        const frame = now => {
-          raf = 0;
-          if (!visible) return;
-          const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
-          last = now;
-          const target = aim();
-          const spinning = s.autoAnimate && !reduce;
-          const steering = !!target && target.near > 0;
-          if (!state.ready) {
-            state.spot = restSpot();
-            state.level = s.autoAnimate ? 0.85 : s.idleIntensity;
-            state.ready = true;
-          }
-          let diff = 0;
-          if (spinning && !steering) {
-            state.spot = wrap(state.spot + (s.speed / TAU) * dt);
-          } else {
-            diff = (steering ? target.spot : restSpot()) - state.spot;
-            diff -= Math.round(diff);
-            state.spot = wrap(state.spot + diff * (1 - Math.exp(-dt * 8)));
-          }
-          const level = s.autoAnimate
-            ? 0.82 + 0.18 * (target ? target.near : 0)
-            : s.idleIntensity + (1 - s.idleIntensity) * (target ? target.near : 0);
-          state.level += (level - state.level) * (1 - Math.exp(-dt * 7));
-          state.press *= Math.exp(-dt * 5);
-          draw();
-          const settling = Math.abs(diff) > 0.0002 || Math.abs(level - state.level) > 0.001 || state.press > 0.002;
-          if (settling || (spinning && !steering)) raf = requestAnimationFrame(frame);
-          else last = 0;
-        };
-
-        const wake = () => {
-          if (!raf && visible) raf = requestAnimationFrame(frame);
-        };
-
-        const measure = entry => {
-          const box = entry?.borderBoxSize?.[0];
-          const w = box ? box.inlineSize : button.offsetWidth;
-          const h = box ? box.blockSize : button.offsetHeight;
-          if (w <= 0 || h <= 0) return;
-          view.width = Math.max(1, w);
-          view.height = Math.max(1, h);
-          view.ratio = Math.min(window.devicePixelRatio || 1, 2.5);
-          canvas.width = Math.max(1, Math.round((view.width + PAD * 2) * view.ratio));
-          canvas.height = Math.max(1, Math.round((view.height + PAD * 2) * view.ratio));
-          if (state.ready) draw();
-          wake();
-        };
-
-        window.addEventListener('pointermove', e => {
-          pointer.x = e.clientX;
-          pointer.y = e.clientY;
-          pointer.known = true;
-          wake();
-        }, { passive: true });
-
-        button.addEventListener('pointerdown', e => {
-          pointer.x = e.clientX;
-          pointer.y = e.clientY;
-          pointer.known = true;
-          if (!button.disabled) state.press = 1;
-          wake();
-        });
-
-        window.addEventListener('pointerup', e => {
-          if (e.pointerType === 'mouse') return;
-          pointer.known = false;
-          wake();
-        }, { passive: true });
-
-        document.documentElement.addEventListener('pointerleave', () => {
-          pointer.known = false;
-          wake();
-        });
-
-        canvas.addEventListener('webglcontextlost', e => {
-          e.preventDefault();
-          if (raf) {
-            cancelAnimationFrame(raf);
-            raf = 0;
-          }
-        });
-
-        canvas.addEventListener('webglcontextrestored', () => {
-          last = 0;
-          measure();
-          wake();
-        });
-
-        const ro = new ResizeObserver(entries => measure(entries[entries.length - 1]));
-        ro.observe(button);
-
-        const io = new IntersectionObserver(entries => {
-          visible = entries.some(entry => entry.isIntersecting);
-          if (visible) {
-            last = 0;
-            measure();
-            wake();
-          }
-        });
-        io.observe(button);
-
-        measure();
-        const api = { measure, wake };
-        button._specular = api;
-        return api;
-      }
-
-      return { mount };
-    })();
-
-    /* =========================================================================
-       MOTOR LIQUID GLASS OTIMIZADO (SINGLE-PASS GPU NO DESKTOP + FALLBACK LEVE)
-       ========================================================================= */
-    const GlassSurface = (() => {
-      let idCounter = 0;
-      const instances = [];
-
-      const isMobileDevice =
-        window.matchMedia('(max-width: 899px)').matches ||
-        /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-
-      function supportsSvgBackdropFilter() {
-        if (isMobileDevice) return false;
-        const ua = navigator.userAgent;
-        const isWebkit = /Safari/.test(ua) && !/Chrome|Chromium|Edg/.test(ua);
-        const isFirefox = /Firefox/.test(ua);
-        if (isWebkit || isFirefox) return false;
-        const div = document.createElement('div');
-        div.style.backdropFilter = 'url(#glass-probe)';
-        return div.style.backdropFilter !== '';
-      }
-
-      const canUseSvgFilter = supportsSvgBackdropFilter();
-      let currentMode = 'auto';
-
-      function buildDisplacementMap(w, h, opts) {
-        const edgeSize = Math.min(w, h) * (opts.borderWidth * 0.5);
-        const redGradId = `rg-${opts.id}`;
-        const greenGradId = `gg-${opts.id}`;
-
-        const svg = `
-          <svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="${redGradId}" x1="100%" y1="0%" x2="0%" y2="0%">
-                <stop offset="0%" stop-color="#0000"/>
-                <stop offset="100%" stop-color="red"/>
-              </linearGradient>
-              <linearGradient id="${greenGradId}" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#0000"/>
-                <stop offset="100%" stop-color="lime"/>
-              </linearGradient>
-            </defs>
-            <rect x="0" y="0" width="${w}" height="${h}" fill="black"></rect>
-            <rect x="0" y="0" width="${w}" height="${h}" rx="${opts.borderRadius}" fill="url(#${redGradId})" />
-            <rect x="0" y="0" width="${w}" height="${h}" rx="${opts.borderRadius}" fill="url(#${greenGradId})" style="mix-blend-mode: ${opts.mixBlendMode}" />
-            <rect
-              x="${edgeSize}"
-              y="${edgeSize}"
-              width="${Math.max(0, w - edgeSize * 2)}"
-              height="${Math.max(0, h - edgeSize * 2)}"
-              rx="${opts.borderRadius}"
-              fill="hsl(0 0% ${opts.brightness}% / ${opts.opacity})"
-              style="filter: blur(${opts.blur}px)"
-            />
-          </svg>
-        `;
-        return `data:image/svg+xml,${encodeURIComponent(svg)}`;
-      }
-
-      function initElement(el, customOpts = {}) {
-        if (el._glass) return el._glass;
-        const id = ++idCounter;
-        const filterId = `glass-filter-${id}`;
-        const ds = el.dataset;
-
-        const opts = {
-          id,
-          width: customOpts.width ?? ds.width ?? 'auto',
-          height: customOpts.height ?? ds.height ?? 'auto',
-          borderRadius: Number(customOpts.borderRadius ?? ds.borderRadius ?? 20),
-          borderWidth: Number(customOpts.borderWidth ?? ds.borderWidth ?? 0.07),
-          brightness: Number(customOpts.brightness ?? ds.brightness ?? 50),
-          opacity: Number(customOpts.opacity ?? ds.opacity ?? 0.93),
-          blur: Number(customOpts.blur ?? ds.blur ?? 11),
-          displace: Number(customOpts.displace ?? ds.displace ?? 0.35),
-          backgroundOpacity: Number(customOpts.backgroundOpacity ?? ds.backgroundOpacity ?? 0.1),
-          saturation: Number(customOpts.saturation ?? ds.saturation ?? 1.5),
-          distortionScale: Number(customOpts.distortionScale ?? ds.distortionScale ?? -130),
-          xChannel: customOpts.xChannel ?? ds.xChannel ?? 'R',
-          yChannel: customOpts.yChannel ?? ds.yChannel ?? 'G',
-          mixBlendMode: customOpts.mixBlendMode ?? ds.mixBlendMode ?? 'difference'
-        };
-
-        const contentWrap = document.createElement('div');
-        contentWrap.className = 'glass-surface__content';
-        while (el.firstChild) contentWrap.appendChild(el.firstChild);
-
-        let feImage = null, dispMap = null, gaussBlur = null;
-
-        if (canUseSvgFilter) {
-          const svgNS = 'http://www.w3.org/2000/svg';
-          const svg = document.createElementNS(svgNS, 'svg');
-          svg.setAttribute('class', 'glass-surface__filter');
-          svg.innerHTML = `
-            <defs>
-              <filter id="${filterId}" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
-                <feImage class="gs-map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map" />
-                <feDisplacementMap in="SourceGraphic" in2="map" class="gs-disp" xChannelSelector="${opts.xChannel}" yChannelSelector="${opts.yChannel}" result="displaced" />
-                <feGaussianBlur class="gs-blur" in="displaced" stdDeviation="${opts.displace}" />
-              </filter>
-            </defs>
-          `;
-          el.appendChild(svg);
-          feImage = svg.querySelector('.gs-map');
-          dispMap = svg.querySelector('.gs-disp');
-          gaussBlur = svg.querySelector('.gs-blur');
-        }
-
-        el.appendChild(contentWrap);
-        el.classList.add(canUseSvgFilter ? 'glass-surface--svg' : 'glass-surface--fallback');
-
-        function applyStyles() {
-          if (opts.width !== 'auto') el.style.width = /^\d+$/.test(opts.width) ? `${opts.width}px` : opts.width;
-          if (opts.height !== 'auto') el.style.height = /^\d+$/.test(opts.height) ? `${opts.height}px` : opts.height;
-          el.style.setProperty('--glass-radius', `${opts.borderRadius}px`);
-          el.style.setProperty('--glass-frost', opts.backgroundOpacity);
-          el.style.setProperty('--glass-saturation', opts.saturation);
-          if (canUseSvgFilter) {
-            el.style.setProperty('--filter-id', `url(#${filterId})`);
-          }
-        }
-
-        let resizeTimer = null;
-        let lastW = 0, lastH = 0;
-
-        function updateMap(force = false) {
-          if (!canUseSvgFilter || !feImage) return;
-          const rect = el.getBoundingClientRect();
-          const w = Math.round(rect.width);
-          const h = Math.round(rect.height);
-          if (w <= 0 || h <= 0) return;
-          if (!force && Math.abs(w - lastW) < 6 && Math.abs(h - lastH) < 6) return;
-          lastW = w;
-          lastH = h;
-          feImage.setAttribute('href', buildDisplacementMap(w, h, opts));
-          dispMap.setAttribute('scale', opts.distortionScale);
-          gaussBlur.setAttribute('stdDeviation', opts.displace);
-        }
-
-        applyStyles();
-        if (canUseSvgFilter) {
-          updateMap(true);
-          const ro = new ResizeObserver(() => {
-            clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(() => updateMap(false), 140);
-          });
-          ro.observe(el);
-        }
-
-        const instance = {
-          el,
-          update(newOpts) {
-            Object.assign(opts, newOpts);
-            const useLightFallback = !canUseSvgFilter || currentMode === 'subtle';
-            el.classList.toggle('glass-surface--svg', !useLightFallback);
-            el.classList.toggle('glass-surface--fallback', useLightFallback);
-            applyStyles();
-            if (!useLightFallback) updateMap(true);
-          }
-        };
-        el._glass = instance;
-        instances.push(instance);
-        return instance;
-      }
-
-      function initAll() {
-        document.querySelectorAll('[data-glass]').forEach(el => initElement(el));
-      }
-
-      function setIntensity(level) {
-        currentMode = level || 'auto';
-        const map = {
-          auto: { distortionScale: -130, displace: 0.35, saturation: 1.5 },
-          high: { distortionScale: -175, displace: 0.5, saturation: 1.65 },
-          normal: { distortionScale: -130, displace: 0.35, saturation: 1.5 },
-          subtle: { distortionScale: -50, displace: 0.1, saturation: 1.3 }
-        };
-        const cfg = map[currentMode] || map.auto;
-        instances.forEach(inst => inst.update(cfg));
-      }
-
-      return { initElement, initAll, setIntensity };
-    })();
-
-    /* =========================================================================
-       MOTOR DE SELECT CUSTOMIZADO EM LIQUID GLASS
-       ========================================================================= */
-    const CustomSelectEngine = (() => {
-      const instances = new Map();
-      let activeInst = null;
-      let globalBound = false;
-
-      function closeAll(exceptInst = null) {
-        instances.forEach(inst => {
-          if (inst !== exceptInst) {
-            inst.wrap.classList.remove('is-open');
-            inst.menu.classList.remove('is-open', 'open-up');
-            inst.trigger.setAttribute('aria-expanded', 'false');
-          }
-        });
-        if (!exceptInst) activeInst = null;
-      }
-
-      function positionMenu(inst) {
-        if (!inst) return;
-        const { trigger, menu } = inst;
-        const rect = trigger.getBoundingClientRect();
-        if (rect.width <= 0 || rect.height <= 0 || rect.bottom < 0 || rect.top > window.innerHeight) {
-          closeAll();
-          return;
-        }
-
-        const margin = 10;
-        const maxDesired = 230;
-        const spaceBelow = window.innerHeight - rect.bottom - margin;
-        const spaceAbove = rect.top - margin;
-        const naturalHeight = Math.min(maxDesired, menu.scrollHeight || 190);
-        const openUp = spaceBelow < naturalHeight && spaceAbove > spaceBelow;
-
-        menu.style.left = `${Math.max(8, Math.min(window.innerWidth - rect.width - 8, rect.left))}px`;
-        menu.style.width = `${rect.width}px`;
-
-        if (openUp) {
-          menu.style.top = 'auto';
-          menu.style.bottom = `${Math.max(margin, window.innerHeight - rect.top + 6)}px`;
-          menu.style.maxHeight = `${Math.max(110, Math.min(maxDesired, spaceAbove))}px`;
-          menu.classList.add('open-up');
-        } else {
-          menu.style.bottom = 'auto';
-          menu.style.top = `${rect.bottom + 6}px`;
-          menu.style.maxHeight = `${Math.max(110, Math.min(maxDesired, spaceBelow))}px`;
-          menu.classList.remove('open-up');
-        }
-      }
-
-      function rebuildOptions(selectEl) {
-        const inst = instances.get(selectEl);
-        if (!inst) return;
-        const { menu, valueSpan } = inst;
-        const options = Array.from(selectEl.options);
-        const selectedOpt = options.find(o => o.selected) || options[0];
-        valueSpan.textContent = selectedOpt ? selectedOpt.textContent : '';
-
-        menu.innerHTML = options.map((opt, idx) => {
-          const isSelected = opt.value === selectEl.value;
-          return `
-            <button type="button" class="custom-select-option ${isSelected ? 'is-selected' : ''}" data-opt-idx="${idx}" role="option" aria-selected="${isSelected}">
-              <span>${escapeHtml(opt.textContent)}</span>
-              <svg class="custom-select-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
-            </button>
-          `;
-        }).join('');
-
-        menu.querySelectorAll('.custom-select-option').forEach(btn => {
-          btn.addEventListener('click', e => {
-            e.stopPropagation();
-            const idx = Number(btn.dataset.optIdx);
-            const opt = selectEl.options[idx];
-            if (opt) {
-              selectEl.value = opt.value;
-              selectEl.dispatchEvent(new Event('change', { bubbles: true }));
-              rebuildOptions(selectEl);
-            }
-            closeAll();
-          });
-        });
-      }
-
-      function enhance(selectEl) {
-        if (!selectEl || instances.has(selectEl)) {
-          if (selectEl) rebuildOptions(selectEl);
-          return;
-        }
-
-        const wrap = document.createElement('div');
-        wrap.className = 'custom-select-wrap';
-        selectEl.parentNode.insertBefore(wrap, selectEl);
-        wrap.appendChild(selectEl);
-        selectEl.classList.add('custom-select-native');
-
-        const trigger = document.createElement('button');
-        trigger.type = 'button';
-        trigger.className = 'custom-select-trigger';
-        trigger.setAttribute('aria-haspopup', 'listbox');
-        trigger.setAttribute('aria-expanded', 'false');
-
-        const valueSpan = document.createElement('span');
-        valueSpan.className = 'custom-select-value';
-
-        const chevron = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        chevron.setAttribute('class', 'custom-select-chevron');
-        chevron.setAttribute('viewBox', '0 0 24 24');
-        chevron.setAttribute('fill', 'none');
-        chevron.setAttribute('stroke', 'currentColor');
-        chevron.setAttribute('stroke-width', '2.4');
-        chevron.innerHTML = '<polyline points="6 9 12 15 18 9"/>';
-
-        trigger.appendChild(valueSpan);
-        trigger.appendChild(chevron);
-
-        const menu = document.createElement('div');
-        menu.className = 'custom-select-menu';
-        menu.setAttribute('role', 'listbox');
-
-        wrap.appendChild(trigger);
-        document.body.appendChild(menu);
-
-        const inst = { wrap, trigger, valueSpan, menu };
-
-        trigger.addEventListener('click', e => {
-          e.stopPropagation();
-          const willOpen = !wrap.classList.contains('is-open');
-          closeAll(inst);
-          if (willOpen) {
-            activeInst = inst;
-            wrap.classList.add('is-open');
-            trigger.setAttribute('aria-expanded', 'true');
-            positionMenu(inst);
-            menu.classList.add('is-open');
-          } else {
-            closeAll();
-          }
-        });
-
-        selectEl.addEventListener('change', () => rebuildOptions(selectEl));
-
-        const mo = new MutationObserver(() => rebuildOptions(selectEl));
-        mo.observe(selectEl, { childList: true, subtree: true, attributes: true });
-
-        instances.set(selectEl, inst);
-        rebuildOptions(selectEl);
-      }
-
-      function initAll() {
-        document.querySelectorAll('select.form-select').forEach(enhance);
-        if (!globalBound) {
-          globalBound = true;
-          document.addEventListener('click', e => {
-            if (activeInst && (activeInst.wrap.contains(e.target) || activeInst.menu.contains(e.target))) return;
-            closeAll();
-          });
-          document.addEventListener('keydown', e => {
-            if (e.key === 'Escape') closeAll();
-          });
-          window.addEventListener('scroll', e => {
-            if (!activeInst) return;
-            if (activeInst.menu.contains(e.target)) return;
-            positionMenu(activeInst);
-          }, { passive: true, capture: true });
-          window.addEventListener('resize', () => {
-            if (activeInst) positionMenu(activeInst);
-          }, { passive: true });
-        }
-      }
-
-      function sync(selectEl) {
-        if (!selectEl) return;
-        if (!instances.has(selectEl)) enhance(selectEl);
-        else rebuildOptions(selectEl);
-      }
-
-      return { initAll, sync, closeAll };
-    })();
-
-    /* =========================================================================
-       CHAVES, CREDENCIAIS DO BANCO SUPABASE E ESTADO INICIAL (100% ZERADO)
-       ========================================================================= */
     const KEYS = {
       DATA: 'hend_drinks_prod_data_v1',
       SESSION: 'hend_drinks_session_v4',
       TAB: 'hend_drinks_active_tab_v4',
       THEME: 'hend_drinks_theme_v4',
-      SUPA: 'hend_drinks_supa_cfg_v2',
       ACTIVE_SALE: 'hend_drinks_active_sale_v2'
     };
 
-    // Credenciais do Projeto Hend Drinks no Supabase
-    const DEFAULT_SUPABASE_URL = 'https://npoklkhlpzfzsmrzqoaw.supabase.co';
-    const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_2K1zuA8XHnoFDTifcrZvkQ_u7RDMa2r';
     const MAX_IMAGE_BYTES = 30 * 1024 * 1024; // 30 MB
     const VALID_TABS = ['estoque', 'financeiro', 'vendas', 'socios', 'config'];
 
     const PAYMENT_METHODS_META = [
       { key: 'Pix', label: 'Pix', color: '#58cc02' },
       { key: 'Pix Parcelado', label: 'Pix Parcelado', color: '#10b981' },
-      { key: 'Cartão de Crédito', label: 'Crédito', color: '#3b82f6' },
-      { key: 'Cartão de Débito', label: 'Débito', color: '#06b6d4' },
+      { key: 'Cartão de Crédito', label: 'Cartão Crédito', color: '#3b82f6' },
+      { key: 'Cartão de Débito', label: 'Cartão Débito', color: '#06b6d4' },
       { key: 'Dinheiro', label: 'Dinheiro', color: '#f59e0b' },
-      { key: 'Fiado', label: 'Fiado (Pago)', color: '#a855f7' }
+      { key: 'Fiado', label: 'Fiado', color: '#a855f7' }
     ];
 
+    const KNOWN_BRANDS = [
+      'Monster', 'Red Bull', 'Bali', 'TNT', 'Baly', 'Fusion',
+      'Vibe', 'Reign', 'Furioso', 'Flying Horse', 'Hend', 'Gatorade', 'Red Horse'
+    ];
+
+    const COVER_GRADIENTS = [
+      'linear-gradient(135deg, #22c55e 0%, #15803d 100%)',
+      'linear-gradient(135deg, #0ea5e9 0%, #1d4ed8 100%)',
+      'linear-gradient(135deg, #f97316 0%, #b91c1c 100%)',
+      'linear-gradient(135deg, #a855f7 0%, #6d28d9 100%)',
+      'linear-gradient(135deg, #eab308 0%, #a16207 100%)',
+      'linear-gradient(135deg, #14b8a6 0%, #0f766e 100%)'
+    ];
+
+    let activeTabId = 'vendas';
     let supabaseClient = null;
     let currentAuthUser = null;
-    let currentUserProfile = {
-      id: null,
-      email: '',
-      full_name: 'Sócio',
-      role: 'admin',
-      approval_status: 'approved',
-      commission_pct: 0
-    };
+    let currentUserProfile = null;
     let teamProfiles = [];
     let authMode = 'login';
 
-    let pendingProductImageDataUrl = null;
-    let pendingBackupImportData = null;
     let cart = [];
     let pdvUnit = 'lata';
     let pdvBrandFilter = 'all';
@@ -5065,25 +4047,19 @@ void main() {
     let finSubTab = 'overview';
     let chartPeriod = 'mensal';
     let chartCursorDate = new Date();
-    let activeDonutPayment = 'Pix';
     let currentWaveCoords = [];
-    let activeTabId = 'vendas';
-    let isSavingProduct = false;
+    let activeDonutPayment = 'Pix';
+
     let isFinalizingSale = false;
+    let isSavingProduct = false;
+    let pendingProductImageDataUrl = '';
+    let pendingBackupImportData = null;
 
-    function normalizeSupabaseUrl(raw) {
-      return String(raw || '')
-        .trim()
-        .replace(/\/rest\/v1\/?$/i, '')
-        .replace(/\/+$/, '');
-    }
-
-    function isAdminUser() {
-      return (currentUserProfile?.role || 'admin') === 'admin';
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? '')
+    /* =========================================================================
+       UTILITÁRIOS DE SEGURANÇA, MARCAS E PERMISSÕES
+       ========================================================================= */
+    function escapeHtml(value) {
+      return String(value ?? '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -5091,68 +4067,41 @@ void main() {
         .replace(/'/g, '&#39;');
     }
 
-    /* =========================================================================
-       DETECÇÃO AUTOMÁTICA DE MARCA / TIPO DE ENERGÉTICO + CAPA DE PRODUTO
-       ========================================================================= */
-    const KNOWN_ENERGY_BRANDS = [
-      { pattern: /\bred\s*bull\b/i, label: 'Red Bull' },
-      { pattern: /\bextra\s*power\b/i, label: 'Extra Power' },
-      { pattern: /\bflying\s*horse\b/i, label: 'Flying Horse' },
-      { pattern: /\bnight\s*power\b/i, label: 'Night Power' },
-      { pattern: /\bbad\s*boy\b/i, label: 'Bad Boy' },
-      { pattern: /\bmonster\b/i, label: 'Monster' },
-      { pattern: /\bbali\b/i, label: 'Bali' },
-      { pattern: /\bbaly\b/i, label: 'Baly' },
-      { pattern: /\btnt\b/i, label: 'TNT' },
-      { pattern: /\bhend\b/i, label: 'Hend' },
-      { pattern: /\bvibe\b/i, label: 'Vibe' },
-      { pattern: /\bfurioso\b/i, label: 'Furioso' },
-      { pattern: /\bfusion\b/i, label: 'Fusion' },
-      { pattern: /\bburn\b/i, label: 'Burn' },
-      { pattern: /\breign\b/i, label: 'Reign' },
-      { pattern: /\bvolt\b/i, label: 'Volt' },
-      { pattern: /\bdopamina\b/i, label: 'Dopamina' }
-    ];
-
-    const COVER_GRADIENTS = [
-      'linear-gradient(135deg, #166534 0%, #58cc02 100%)',
-      'linear-gradient(135deg, #0f766e 0%, #14b8a6 100%)',
-      'linear-gradient(135deg, #1d4ed8 0%, #38bdf8 100%)',
-      'linear-gradient(135deg, #b45309 0%, #f59e0b 100%)',
-      'linear-gradient(135deg, #6d28d9 0%, #a855f7 100%)',
-      'linear-gradient(135deg, #be123c 0%, #fb7185 100%)'
-    ];
-
-    function extractProductBrand(product) {
-      if (product && typeof product.brand === 'string' && product.brand.trim()) {
-        return product.brand.trim();
-      }
-      const rawName = (typeof product === 'string' ? product : (product?.name || '')).trim();
-      if (!rawName) return 'Outros';
-
-      for (const item of KNOWN_ENERGY_BRANDS) {
-        if (item.pattern.test(rawName)) return item.label;
-      }
-
-      const cleaned = rawName
-        .replace(/^(energ[eé]tico|bebida|lata|fardo|pack|cx|caixa)\s+/i, '')
-        .trim();
-      const firstToken = cleaned.split(/[\s\-–—/]+/)[0] || '';
-      if (!firstToken || /^\d+(ml|l|g|un)?$/i.test(firstToken)) return 'Outros';
-      return firstToken.charAt(0).toUpperCase() + firstToken.slice(1).toLowerCase();
+    function normalizeSupabaseUrl(url) {
+      const clean = String(url || '').trim().replace(/\/+$/, '');
+      if (!clean) return '';
+      return /^https?:\/\//i.test(clean) ? clean : `https://${clean}`;
     }
 
-    function getProductInitials(name) {
-      const words = String(name || 'HD').trim().split(/\s+/).filter(Boolean);
-      if (words.length >= 2) {
-        return (words[0][0] + words[1][0]).toUpperCase();
-      }
-      return String(name || 'HD').slice(0, 2).toUpperCase();
+    function isAdminUser() {
+      if (!currentUserProfile) return true;
+      return currentUserProfile.role === 'admin' && currentUserProfile.approval_status === 'approved';
     }
 
-    function getProductGradient(seedText) {
+    function extractProductBrand(prodOrName) {
+      if (prodOrName && typeof prodOrName === 'object') {
+        const savedBrand = String(prodOrName.brand || '').trim();
+        if (savedBrand) return savedBrand;
+      }
+      const rawName = typeof prodOrName === 'string'
+        ? prodOrName
+        : String(prodOrName?.name || '');
+      const clean = rawName.trim();
+      if (!clean) return 'Outros';
+
+      const lower = clean.toLowerCase();
+      for (const brand of KNOWN_BRANDS) {
+        if (lower.includes(brand.toLowerCase())) {
+          return brand === 'Baly' ? 'Bali' : brand;
+        }
+      }
+      const firstWord = clean.split(/[\s\-–/]+/)[0] || 'Outros';
+      return firstWord.charAt(0).toUpperCase() + firstWord.slice(1);
+    }
+
+    function getCoverGradientForName(name) {
       let hash = 0;
-      const str = String(seedText || 'Hend');
+      const str = String(name || 'HD');
       for (let i = 0; i < str.length; i++) {
         hash = ((hash << 5) - hash) + str.charCodeAt(i);
         hash |= 0;
@@ -5161,14 +4110,18 @@ void main() {
     }
 
     function renderProductCoverHTML(product, badgeHtml = '', showBrand = true) {
+      const name = String(product?.name || 'Produto');
       const brand = extractProductBrand(product);
-      const initials = getProductInitials(product?.name);
-      const gradient = getProductGradient(product?.name || brand);
-      const hasImage = product && typeof product.image === 'string' && product.image.trim().length > 0;
+      const initials = name
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(w => w[0].toUpperCase())
+        .join('') || 'HD';
 
-      const mediaHtml = hasImage
-        ? `<img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy" />`
-        : `<div class="product-cover-generic" style="background:${gradient};"><span class="product-cover-initial">${escapeHtml(initials)}</span></div>`;
+      const mediaHtml = product?.image
+        ? `<img src="${escapeHtml(product.image)}" alt="${escapeHtml(name)}" loading="lazy" />`
+        : `<div class="product-cover-generic" style="background:${getCoverGradientForName(name)};"><span class="product-cover-initial">${escapeHtml(initials)}</span></div>`;
 
       return `
         <div class="product-cover">
@@ -5177,92 +4130,6 @@ void main() {
           ${showBrand ? `<span class="product-cover-brand">${escapeHtml(brand)}</span>` : ''}
         </div>
       `;
-    }
-
-    /* =========================================================================
-       HELPERS DE MICRO-ANIMAÇÕES (TEXT SWAP, NUMBER POP-IN, SUCCESS CHECK)
-       ========================================================================= */
-    function swapText(el, next) {
-      if (!el) return;
-      const target = el.dataset.next || el.textContent;
-      if (target === next) return;
-      el.dataset.next = next;
-      clearTimeout(el._swapTimer);
-      el.classList.remove('is-enter-start');
-      el.classList.add('is-exit');
-      el._swapTimer = setTimeout(() => {
-        el.textContent = next;
-        el.classList.remove('is-exit');
-        el.classList.add('is-enter-start');
-        void el.offsetHeight;
-        el.classList.remove('is-enter-start');
-      }, 160);
-    }
-
-    function setDigits(group, str) {
-      if (!group) return;
-      const prev = group.textContent.replace(/\s+/g, ' ').trim();
-      if (prev === str) return;
-      let same = 0;
-      while (same < prev.length && same < str.length && prev[same] === str[same]) same++;
-      group.classList.remove('is-animating');
-      group.replaceChildren();
-      const chars = str.split('');
-      chars.forEach((ch, i) => {
-        const span = document.createElement('span');
-        span.className = 't-digit';
-        span.textContent = ch === ' ' ? '\u00A0' : ch;
-        if (i < same) span.dataset.same = '';
-        if (i === chars.length - 2) span.dataset.stagger = '1';
-        else if (i === chars.length - 1) span.dataset.stagger = '2';
-        group.appendChild(span);
-      });
-      void group.offsetHeight;
-      group.classList.add('is-animating');
-    }
-
-    let successOverlayTimer = null;
-    function showSuccessCheck(title, subtitle = '') {
-      const overlay = document.getElementById('successCheckOverlay');
-      const anim = document.getElementById('successCheckAnim');
-      document.getElementById('successCheckTitle').textContent = title;
-      document.getElementById('successCheckSub').textContent = subtitle;
-      overlay.classList.remove('hidden');
-      overlay.querySelectorAll('[data-glass]').forEach(g => g._glass?.update({}));
-      anim.classList.remove('is-active');
-      void anim.offsetWidth;
-      anim.classList.add('is-active');
-      clearTimeout(successOverlayTimer);
-      successOverlayTimer = setTimeout(() => {
-        overlay.classList.add('hidden');
-      }, 1350);
-    }
-
-    function updateCartBadge(bump = false) {
-      const badge = document.getElementById('cartCountBadge');
-      const fab = document.getElementById('floatingCartBtn');
-      const sub = document.getElementById('cartModalSub');
-      const totalItems = cart.reduce((sum, item) => sum + item.qtyUnits, 0);
-
-      if (sub) {
-        sub.textContent = totalItems === 1 ? '1 unidade selecionada' : `${totalItems} unidades selecionadas`;
-      }
-
-      if (!badge) return;
-      badge.dataset.empty = totalItems <= 0 ? 'true' : 'false';
-      if (totalItems > 0) {
-        badge.textContent = totalItems > 99 ? '99+' : String(totalItems);
-        if (bump) {
-          badge.classList.remove('is-bumping');
-          void badge.offsetWidth;
-          badge.classList.add('is-bumping');
-          if (fab) {
-            fab.classList.remove('is-popping');
-            void fab.offsetWidth;
-            fab.classList.add('is-popping');
-          }
-        }
-      }
     }
 
     /* =========================================================================
@@ -5281,10 +4148,7 @@ void main() {
           fontSize: '1',
           accent: '#58cc02',
           glassIntensity: 'auto',
-          avatar: '',
-          logoLight: '',
-          logoDark: '',
-          mascotUrl: 'mascote.png'
+          avatar: ''
         },
         products: [],
         sales: [],
@@ -5292,8 +4156,6 @@ void main() {
         writeoffs: []
       };
     }
-
-    let state = loadState();
 
     function normalizeProducts(products) {
       if (!Array.isArray(products)) return [];
@@ -5312,17 +4174,19 @@ void main() {
         const raw = localStorage.getItem(KEYS.DATA);
         if (raw) {
           const parsed = JSON.parse(raw);
+          if (!parsed.settings) parsed.settings = getDefaultState().settings;
           if (!parsed.writeoffs) parsed.writeoffs = [];
+          if (!Array.isArray(parsed.sales)) parsed.sales = [];
+          if (!Array.isArray(parsed.expenses)) parsed.expenses = [];
           if (!parsed.settings.glassIntensity) parsed.settings.glassIntensity = 'auto';
-          if (parsed.settings.logoLight === undefined) parsed.settings.logoLight = '';
-          if (parsed.settings.logoDark === undefined) parsed.settings.logoDark = '';
-          if (parsed.settings.mascotUrl === undefined) parsed.settings.mascotUrl = 'mascote.png';
           parsed.products = normalizeProducts(parsed.products);
           return parsed;
         }
       } catch (e) {}
       return getDefaultState();
     }
+
+    let state = loadState();
 
     function saveState() {
       try {
@@ -5334,17 +4198,13 @@ void main() {
     }
 
     /* =========================================================================
-       SUPABASE: CONEXÃO, AUTH (GOOGLE + CADASTRO/LOGIN), PERFIS E SINCRONIZAÇÃO
+       SUPABASE: CONEXÃO DIRETA PELO CÓDIGO, AUTH, PERFIS E SINCRONIZAÇÃO
        ========================================================================= */
     function getSupaConfig() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(KEYS.SUPA) || 'null');
-        if (saved && saved.url && saved.key) {
-          return { url: normalizeSupabaseUrl(saved.url), key: saved.key.trim() };
-        }
-      } catch (e) {}
-      if (DEFAULT_SUPABASE_URL && DEFAULT_SUPABASE_ANON_KEY) {
-        return { url: normalizeSupabaseUrl(DEFAULT_SUPABASE_URL), key: DEFAULT_SUPABASE_ANON_KEY.trim() };
+      const url = normalizeSupabaseUrl(APP_CONFIG.supabaseUrl);
+      const key = String(APP_CONFIG.supabaseAnonKey || '').trim();
+      if (url && key && !key.includes('COLE_SUA')) {
+        return { url, key };
       }
       return null;
     }
@@ -5357,7 +4217,7 @@ void main() {
       if (cfg && window.supabase && typeof window.supabase.createClient === 'function') {
         try {
           supabaseClient = window.supabase.createClient(cfg.url, cfg.key);
-          if (badge) { badge.className = 'badge badge-green'; badge.textContent = 'Conectado ao Supabase'; }
+          if (badge) { badge.className = 'badge badge-green'; badge.textContent = 'Supabase Conectado'; }
           if (topBadge) { topBadge.textContent = 'Banco Supabase Ativo'; topBadge.style.color = 'var(--accent)'; }
           return true;
         } catch (e) {
@@ -5369,26 +4229,9 @@ void main() {
       return false;
     }
 
-    async function saveSupabaseConfig(e) {
-      e.preventDefault();
-      const url = normalizeSupabaseUrl(document.getElementById('cfgSupaUrl').value);
-      const key = document.getElementById('cfgSupaKey').value.trim();
-      if (!url || !key) {
-        showToast('Preencha a Project URL e a Publishable Key.', true);
-        return;
-      }
-      try { localStorage.setItem(KEYS.SUPA, JSON.stringify({ url, key })); } catch (err) {}
-      if (initSupabase()) {
-        showToast('Conectado ao Supabase.');
-        await pullFromSupabase();
-      } else {
-        showToast('Não foi possível inicializar o Supabase.', true);
-      }
-    }
-
     async function syncToSupabase(notify = false) {
       if (!supabaseClient) {
-        if (notify) showToast('Configure o Supabase primeiro.', true);
+        if (notify) showToast('Configure a chave do Supabase no arquivo index.html no GitHub.', true);
         return;
       }
       try {
@@ -5398,7 +4241,7 @@ void main() {
         if (error) throw error;
         if (notify) showToast('Dados sincronizados com o banco Supabase!');
       } catch (e) {
-        if (notify) showToast('Erro ao sincronizar. Rode o script SQL no Supabase.', true);
+        if (notify) showToast('Erro ao sincronizar. Verifique se o SQL foi executado no Supabase.', true);
       }
     }
 
@@ -5412,8 +4255,14 @@ void main() {
           .maybeSingle();
 
         if (!error && data && data.payload && Array.isArray(data.payload.products)) {
-          state = data.payload;
+          state = {
+            ...getDefaultState(),
+            ...data.payload,
+            settings: { ...getDefaultState().settings, ...(data.payload.settings || {}) }
+          };
           if (!state.writeoffs) state.writeoffs = [];
+          if (!Array.isArray(state.sales)) state.sales = [];
+          if (!Array.isArray(state.expenses)) state.expenses = [];
           state.products = normalizeProducts(state.products);
           try { localStorage.setItem(KEYS.DATA, JSON.stringify(state)); } catch (e) {}
           applyAppearance();
@@ -5452,7 +4301,12 @@ void main() {
       }
 
       try {
-        let { data: profile, error } = await supabaseClient
+        const { data: rpcProfile, error: rpcErr } = await supabaseClient.rpc('ensure_my_profile');
+        if (!rpcErr && rpcProfile) return rpcProfile;
+      } catch (e) {}
+
+      try {
+        let { data: profile } = await supabaseClient
           .from('profiles')
           .select('*')
           .eq('id', user.id)
@@ -5518,55 +4372,31 @@ void main() {
     }
 
     /* =========================================================================
-       OTIMIZAÇÃO DE IMAGENS COM ANIMAÇÃO DE CARREGAMENTO FLUIDA
+       PROCESSAMENTO DE IMAGENS (1080×1080 PRODUTOS + AVATAR DE PERFIL)
        ========================================================================= */
-    function formatFileSize(bytes) {
-      if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
-      return Math.round(bytes / 1024) + ' KB';
-    }
-
-    function waitNextPaint(minDelayMs = 420) {
-      return new Promise(resolve => {
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => setTimeout(resolve, minDelayMs));
-        });
-      });
-    }
-
-    function optimizeImageFile(file, targetSize = 1080, quality = 0.85) {
+    function cropImageSquareToBlob(file, targetSize = 1080, quality = 0.85) {
       return new Promise((resolve, reject) => {
-        if (!file.type.startsWith('image/')) return reject('Selecione um arquivo de imagem válido.');
-        if (file.size > MAX_IMAGE_BYTES) return reject('Imagem maior que 30 MB. Escolha um arquivo de até 30 MB.');
-
         const reader = new FileReader();
-        reader.onerror = () => reject('Erro ao ler a imagem.');
+        reader.onerror = () => reject(new Error('Falha ao ler arquivo'));
         reader.onload = ev => {
           const img = new Image();
-          img.onerror = () => reject('Não foi possível processar esta imagem.');
+          img.onerror = () => reject(new Error('Imagem inválida'));
           img.onload = () => {
-            const minSide = Math.min(img.width, img.height);
-            const sx = Math.floor((img.width - minSide) / 2);
-            const sy = Math.floor((img.height - minSide) / 2);
+            const side = Math.min(img.naturalWidth || img.width, img.naturalHeight || img.height);
+            const sx = Math.floor(((img.naturalWidth || img.width) - side) / 2);
+            const sy = Math.floor(((img.naturalHeight || img.height) - side) / 2);
+            const finalSize = Math.min(targetSize, Math.max(256, side));
 
             const canvas = document.createElement('canvas');
-            canvas.width = targetSize;
-            canvas.height = targetSize;
+            canvas.width = finalSize;
+            canvas.height = finalSize;
             const ctx = canvas.getContext('2d');
             ctx.imageSmoothingEnabled = true;
             ctx.imageSmoothingQuality = 'high';
-            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, targetSize, targetSize);
+            ctx.drawImage(img, sx, sy, side, side, 0, 0, finalSize, finalSize);
 
             const dataUrl = canvas.toDataURL('image/jpeg', quality);
-            canvas.toBlob(blob => {
-              resolve({
-                dataUrl,
-                blob,
-                width: targetSize,
-                height: targetSize,
-                originalSize: file.size,
-                optimizedSize: blob ? blob.size : dataUrl.length * 0.75
-              });
-            }, 'image/jpeg', quality);
+            canvas.toBlob(blob => resolve({ blob, dataUrl }), 'image/jpeg', quality);
           };
           img.src = ev.target.result;
         };
@@ -5576,156 +4406,678 @@ void main() {
 
     async function processProductImageFile(file) {
       if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('Selecione uma imagem válida (JPG, PNG ou WebP).', true);
+        return;
+      }
+      if (file.size > MAX_IMAGE_BYTES) {
+        showToast('A imagem excede o limite de 30 MB.', true);
+        return;
+      }
 
       const previewEl = document.getElementById('prodImgPreview');
       const metaEl = document.getElementById('prodImgMeta');
-      const saveBtn = document.getElementById('prodSaveBtn');
+      const removeBtn = document.getElementById('prodImgRemoveBtn');
 
-      previewEl.innerHTML = `
-        <div class="img-loading-card">
-          <div class="img-loading-spinner"></div>
-          <span style="font-size:0.74rem; font-weight:800; color:var(--accent);">Carregando imagem...</span>
-        </div>
-      `;
-      metaEl.textContent = `Otimizando "${file.name || 'imagem'}" para 1:1 (1080×1080)...`;
-      if (saveBtn) saveBtn.disabled = true;
+      if (previewEl) {
+        previewEl.innerHTML = `
+          <div class="img-loading-card">
+            <div class="img-loading-spinner"></div>
+            <span style="font-size:0.74rem; font-weight:700; color:var(--text-primary);">Processando 1080×1080...</span>
+          </div>
+        `;
+      }
+      if (metaEl) metaEl.textContent = 'Recortando e otimizando imagem...';
+
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
 
       try {
-        await waitNextPaint(440);
-        const res = await optimizeImageFile(file, 1080, 0.85);
-        let finalSrc = res.dataUrl;
-        if (supabaseClient && res.blob) {
-          metaEl.textContent = 'Enviando foto para nuvem...';
-          const cloudUrl = await uploadBlobToSupabase(res.blob, 'products');
-          if (cloudUrl) finalSrc = cloudUrl;
+        const { blob, dataUrl } = await cropImageSquareToBlob(file, 1080, 0.85);
+        let finalUrl = dataUrl;
+        if (blob && supabaseClient) {
+          const uploadedUrl = await uploadBlobToSupabase(blob, 'products');
+          if (uploadedUrl) finalUrl = uploadedUrl;
         }
-        pendingProductImageDataUrl = finalSrc;
-        previewEl.innerHTML = `<div class="product-cover img-reveal-pop" style="margin-bottom:0;"><img src="${finalSrc}" alt="Pré-visualização 1:1" /></div>`;
-        metaEl.textContent = `Imagem pronta (${res.width}×${res.height}): ${formatFileSize(res.originalSize)} → ${formatFileSize(res.optimizedSize)}`;
-        document.getElementById('prodImgRemoveBtn').classList.remove('hidden');
+        pendingProductImageDataUrl = finalUrl;
+        if (previewEl) {
+          previewEl.innerHTML = `<div class="product-cover img-reveal-pop" style="margin-bottom:0;"><img src="${finalUrl}" alt="Prévia do produto" /></div>`;
+        }
+        if (metaEl) {
+          metaEl.textContent = finalUrl.startsWith('http')
+            ? 'Foto salva na nuvem Supabase (1080×1080).'
+            : 'Foto recortada em 1:1 (1080×1080) pronta.';
+        }
+        if (removeBtn) removeBtn.classList.remove('hidden');
       } catch (err) {
         clearProductImagePreview();
-        showToast(typeof err === 'string' ? err : 'Erro ao processar imagem.', true);
-      } finally {
-        if (saveBtn) saveBtn.disabled = false;
+        showToast('Não foi possível processar esta imagem.', true);
       }
     }
 
     async function handleProductImageSelect(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      await processProductImageFile(file);
+      const file = e.target.files?.[0];
+      if (file) await processProductImageFile(file);
       e.target.value = '';
     }
 
     function clearProductImagePreview() {
       pendingProductImageDataUrl = '';
-      document.getElementById('prodImgPreview').innerHTML = '';
-      document.getElementById('prodImgMeta').textContent = 'Arraste e solte uma foto aqui ou clique em Escolher Imagem.';
-      document.getElementById('prodImgRemoveBtn').classList.add('hidden');
+      const previewEl = document.getElementById('prodImgPreview');
+      const metaEl = document.getElementById('prodImgMeta');
+      const removeBtn = document.getElementById('prodImgRemoveBtn');
+      const inputEl = document.getElementById('prodImgInput');
+      if (previewEl) previewEl.innerHTML = '';
+      if (metaEl) metaEl.textContent = 'Arraste e solte uma foto aqui ou clique em Escolher Imagem.';
+      if (removeBtn) removeBtn.classList.add('hidden');
+      if (inputEl) inputEl.value = '';
     }
 
     function renderProfileAvatars() {
-      const avatar = currentUserProfile?.avatar_url || state.settings.avatar;
-      const baseName = currentUserProfile?.full_name || state.settings.partner1 || 'HD';
-      const initials = baseName.slice(0, 2).toUpperCase();
-      document.querySelectorAll('.profile-avatar-slot').forEach(el => {
-        if (avatar) {
-          el.innerHTML = `<img src="${escapeHtml(avatar)}" alt="Perfil" class="img-reveal-pop" />`;
+      const avatarUrl = currentUserProfile?.avatar_url || state.settings.avatar || '';
+      const displayName = currentUserProfile?.full_name || state.settings.companyName || 'HD';
+      const initials = displayName
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(w => w[0].toUpperCase())
+        .join('') || 'HD';
+
+      document.querySelectorAll('.profile-avatar-slot').forEach(slot => {
+        if (avatarUrl) {
+          slot.innerHTML = `<img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(displayName)}" />`;
         } else {
-          el.textContent = initials;
+          slot.textContent = initials;
         }
       });
     }
 
     async function processAvatarFile(file) {
       if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('Selecione uma imagem válida.', true);
+        return;
+      }
+      if (file.size > MAX_IMAGE_BYTES) {
+        showToast('A foto excede o limite de 30 MB.', true);
+        return;
+      }
 
-      document.querySelectorAll('.profile-avatar-slot').forEach(el => {
-        el.innerHTML = `<div class="img-loading-spinner img-loading-spinner--sm"></div>`;
-      });
+      const previewBox = document.getElementById('cfgAvatarPreviewBox');
+      if (previewBox) {
+        previewBox.innerHTML = `<div class="img-loading-spinner img-loading-spinner--sm"></div>`;
+      }
+
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
 
       try {
-        await waitNextPaint(420);
-        const res = await optimizeImageFile(file, 512, 0.86);
-        let finalSrc = res.dataUrl;
-        if (supabaseClient && res.blob) {
-          const cloudUrl = await uploadBlobToSupabase(res.blob, 'avatars');
-          if (cloudUrl) finalSrc = cloudUrl;
+        const { blob, dataUrl } = await cropImageSquareToBlob(file, 512, 0.86);
+        let finalUrl = dataUrl;
+        if (blob && supabaseClient) {
+          const uploadedUrl = await uploadBlobToSupabase(blob, 'avatars');
+          if (uploadedUrl) finalUrl = uploadedUrl;
         }
-        currentUserProfile.avatar_url = finalSrc;
-        if (isAdminUser()) {
-          state.settings.avatar = finalSrc;
-          saveState();
+
+        state.settings.avatar = finalUrl;
+        if (currentUserProfile) {
+          currentUserProfile.avatar_url = finalUrl;
+          if (supabaseClient && currentUserProfile.id && currentUserProfile.id !== 'local-admin') {
+            await supabaseClient.from('profiles').update({ avatar_url: finalUrl }).eq('id', currentUserProfile.id);
+          }
         }
-        if (supabaseClient && currentAuthUser) {
-          await supabaseClient.from('profiles').update({ avatar_url: finalSrc }).eq('id', currentAuthUser.id);
-        }
+        if (isAdminUser()) saveState();
         renderProfileAvatars();
-        showToast('Foto de perfil atualizada.');
+        showToast('Foto de perfil atualizada!');
       } catch (err) {
         renderProfileAvatars();
-        showToast(typeof err === 'string' ? err : 'Erro ao atualizar foto.', true);
+        showToast('Não foi possível atualizar a foto de perfil.', true);
       }
     }
 
     async function handleAvatarUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      await processAvatarFile(file);
+      const file = e.target.files?.[0];
+      if (file) await processAvatarFile(file);
       e.target.value = '';
     }
 
     async function removeAvatar() {
-      currentUserProfile.avatar_url = '';
-      if (isAdminUser()) {
-        state.settings.avatar = '';
-        saveState();
+      state.settings.avatar = '';
+      if (currentUserProfile) {
+        currentUserProfile.avatar_url = '';
+        if (supabaseClient && currentUserProfile.id && currentUserProfile.id !== 'local-admin') {
+          await supabaseClient.from('profiles').update({ avatar_url: null }).eq('id', currentUserProfile.id);
+        }
       }
-      if (supabaseClient && currentAuthUser) {
-        await supabaseClient.from('profiles').update({ avatar_url: null }).eq('id', currentAuthUser.id);
-      }
+      if (isAdminUser()) saveState();
       renderProfileAvatars();
       showToast('Foto de perfil removida.');
     }
 
-    function optimizeTransparentImageFile(file, maxSide = 1080) {
-      return new Promise((resolve, reject) => {
-        if (!file.type.startsWith('image/')) return reject('Selecione um arquivo de imagem válido.');
-        if (file.size > MAX_IMAGE_BYTES) return reject('Imagem maior que 30 MB.');
+    /* =========================================================================
+       MICRO-INTERAÇÕES (TEXT SWAP, NUMBER POP-IN, BADGE, SUCCESS CHECK)
+       ========================================================================= */
+    function swapText(el, newText) {
+      if (!el || el.textContent === newText) return;
+      el.classList.add('is-exit');
+      setTimeout(() => {
+        el.textContent = newText;
+        el.classList.remove('is-exit');
+        el.classList.add('is-enter-start');
+        void el.offsetWidth;
+        el.classList.remove('is-enter-start');
+      }, 150);
+    }
 
-        const reader = new FileReader();
-        reader.onerror = () => reject('Erro ao ler a imagem.');
-        reader.onload = ev => {
-          const img = new Image();
-          img.onerror = () => reject('Não foi possível processar esta imagem.');
-          img.onload = () => {
-            let w = img.width;
-            let h = img.height;
-            if (w > maxSide || h > maxSide) {
-              const ratio = Math.min(maxSide / w, maxSide / h);
-              w = Math.round(w * ratio);
-              h = Math.round(h * ratio);
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.imageSmoothingEnabled = true;
-            ctx.imageSmoothingQuality = 'high';
-            ctx.drawImage(img, 0, 0, w, h);
+    function setDigits(el, newStr) {
+      if (!el) return;
+      const prev = el.dataset.prevDigits || '';
+      if (prev === newStr && el.children.length > 0) return;
 
-            const dataUrl = canvas.toDataURL('image/png');
-            canvas.toBlob(blob => resolve({ dataUrl, blob, width: w, height: h }), 'image/png');
-          };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
+      el.dataset.prevDigits = newStr;
+      el.classList.remove('is-animating');
+      const chars = Array.from(newStr);
+      let staggerCount = 0;
+
+      el.innerHTML = chars.map((ch, i) => {
+        const isSame = prev[i] === ch;
+        const staggerAttr = !isSame ? ` data-stagger="${Math.min(2, staggerCount++)}"` : ' data-same="1"';
+        const safeCh = ch === ' ' ? '&nbsp;' : escapeHtml(ch);
+        return `<span class="t-digit"${staggerAttr}>${safeCh}</span>`;
+      }).join('');
+
+      void el.offsetWidth;
+      el.classList.add('is-animating');
+    }
+
+    function updateCartBadge(bump = false) {
+      const badge = document.getElementById('cartCountBadge');
+      const sub = document.getElementById('cartModalSub');
+      const fab = document.getElementById('floatingCartBtn');
+      const totalUnits = cart.reduce((sum, item) => sum + item.qtyUnits, 0);
+
+      if (badge) {
+        badge.textContent = String(totalUnits);
+        badge.dataset.empty = totalUnits <= 0 ? 'true' : 'false';
+        if (bump && totalUnits > 0) {
+          badge.classList.remove('is-bumping');
+          void badge.offsetWidth;
+          badge.classList.add('is-bumping');
+        }
+      }
+      if (fab && bump && totalUnits > 0) {
+        fab.classList.remove('is-popping');
+        void fab.offsetWidth;
+        fab.classList.add('is-popping');
+      }
+      if (sub) {
+        sub.textContent = totalUnits === 1 ? '1 unidade selecionada' : `${totalUnits} unidades selecionadas`;
+      }
+    }
+
+    let successCheckTimer = null;
+    function showSuccessCheck(title = 'Confirmado!', sub = 'Ação concluída com sucesso.') {
+      const overlay = document.getElementById('successCheckOverlay');
+      const anim = document.getElementById('successCheckAnim');
+      const titleEl = document.getElementById('successCheckTitle');
+      const subEl = document.getElementById('successCheckSub');
+      if (!overlay || !anim) return;
+
+      if (titleEl) titleEl.textContent = title;
+      if (subEl) subEl.textContent = sub;
+
+      anim.classList.remove('is-active');
+      overlay.classList.remove('hidden');
+      void anim.offsetWidth;
+      anim.classList.add('is-active');
+      overlay.querySelectorAll('[data-glass]').forEach(g => g._glass?.update({}));
+
+      clearTimeout(successCheckTimer);
+      successCheckTimer = setTimeout(() => {
+        overlay.classList.add('hidden');
+        anim.classList.remove('is-active');
+      }, 1550);
     }
 
     /* =========================================================================
-       LOGO DINÂMICA E MASCOTE
+       MOTOR LIQUID GLASS (GlassSurface)
+       ========================================================================= */
+    const GlassSurface = (() => {
+      const instances = new Set();
+
+      function isMobileOrFallbackOnly() {
+        const ua = navigator.userAgent || '';
+        const isSafari = /Safari/.test(ua) && !/Chrome|Chromium|Edg/.test(ua);
+        const isFirefox = /Firefox/.test(ua);
+        const isMobile = window.innerWidth < 900 || /Android|iPhone|iPad|iPod/i.test(ua);
+        return isSafari || isFirefox || isMobile;
+      }
+
+      class SurfaceInstance {
+        constructor(el) {
+          this.el = el;
+          this.radius = Number(el.dataset.borderRadius || 22);
+          this.init();
+          instances.add(this);
+        }
+
+        init() {
+          this.el.style.setProperty('--glass-radius', `${this.radius}px`);
+          if (!this.el.querySelector('.glass-surface__content')) {
+            const content = document.createElement('div');
+            content.className = 'glass-surface__content';
+            while (this.el.firstChild) {
+              content.appendChild(this.el.firstChild);
+            }
+            this.el.appendChild(content);
+          }
+          this.update({});
+        }
+
+        update() {
+          this.el.classList.remove('glass-surface--svg');
+          this.el.classList.add('glass-surface--fallback');
+        }
+      }
+
+      function setIntensity(mode) {
+        const root = document.documentElement;
+        if (mode === 'subtle') {
+          root.style.setProperty('--glass-saturation', '1.25');
+        } else if (mode === 'high' && !isMobileOrFallbackOnly()) {
+          root.style.setProperty('--glass-saturation', '1.95');
+        } else {
+          root.style.setProperty('--glass-saturation', '1.65');
+        }
+      }
+
+      function initAll() {
+        document.querySelectorAll('[data-glass]').forEach(el => {
+          if (!el._glass) el._glass = new SurfaceInstance(el);
+        });
+      }
+
+      return { initAll, setIntensity };
+    })();
+
+    /* =========================================================================
+       MOTOR SPECULAR BUTTON (WEBGL2 RIM LIGHT + FALLBACK SEGURO)
+       ========================================================================= */
+    const SpecularButtonEngine = (() => {
+      const VS = `#version 300 es
+        in vec2 aPos;
+        out vec2 vUv;
+        void main() {
+          vUv = aPos * 0.5 + 0.5;
+          gl_Position = vec4(aPos, 0.0, 1.0);
+        }
+      `;
+
+      const FS = `#version 300 es
+        precision highp float;
+        in vec2 vUv;
+        out vec4 fragColor;
+
+        uniform vec2 uRes;
+        uniform vec2 uBoxSize;
+        uniform float uRadius;
+        uniform vec2 uPointer;
+        uniform float uHover;
+        uniform float uTime;
+        uniform vec3 uLineColor;
+        uniform vec3 uBaseColor;
+        uniform float uIntensity;
+
+        float roundedBoxSDF(vec2 p, vec2 b, float r) {
+          vec2 q = abs(p) - b + r;
+          return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+        }
+
+        void main() {
+          vec2 p = (vUv - 0.5) * uRes;
+          vec2 halfBox = uBoxSize * 0.5;
+          float d = roundedBoxSDF(p, halfBox, uRadius);
+
+          float borderMask = exp(-abs(d) * 0.65);
+          float outerGlow = exp(-max(d, 0.0) * 0.14) * 0.45;
+
+          vec2 pointerDir = normalize(uPointer + vec2(0.0001));
+          vec2 autoDir = vec2(cos(uTime * 1.3), sin(uTime * 1.3));
+          vec2 dir = normalize(mix(autoDir, pointerDir, uHover));
+
+          vec2 surfDir = normalize(p + vec2(0.0001));
+          float spec = pow(max(dot(surfDir, dir), 0.0), 3.0);
+
+          vec3 col = mix(uBaseColor, uLineColor, spec) * (borderMask * uIntensity + outerGlow * (0.4 + 0.6 * spec));
+          float alpha = clamp(borderMask * (0.45 + 0.55 * spec) + outerGlow * 0.5, 0.0, 1.0);
+          fragColor = vec4(col, alpha);
+        }
+      `;
+
+      function mount(btn, opts = {}) {
+        const canvas = btn.querySelector('.specular-button__light');
+        if (!canvas || btn._specular) return;
+
+        let gl = null;
+        try {
+          gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: false, antialias: true });
+        } catch (e) {}
+
+        if (!gl) {
+          canvas.style.display = 'none';
+          btn._specular = { measure() {} };
+          return;
+        }
+
+        const compile = (type, src) => {
+          const sh = gl.createShader(type);
+          gl.shaderSource(sh, src);
+          gl.compileShader(sh);
+          if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+            gl.deleteShader(sh);
+            return null;
+          }
+          return sh;
+        };
+
+        const vs = compile(gl.VERTEX_SHADER, VS);
+        const fs = compile(gl.FRAGMENT_SHADER, FS);
+        if (!vs || !fs) {
+          canvas.style.display = 'none';
+          btn._specular = { measure() {} };
+          return;
+        }
+
+        const prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+          canvas.style.display = 'none';
+          btn._specular = { measure() {} };
+          return;
+        }
+
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        const locPos = gl.getAttribLocation(prog, 'aPos');
+        gl.enableVertexAttribArray(locPos);
+        gl.vertexAttribPointer(locPos, 2, gl.FLOAT, false, 0, 0);
+
+        const uRes = gl.getUniformLocation(prog, 'uRes');
+        const uBoxSize = gl.getUniformLocation(prog, 'uBoxSize');
+        const uRadius = gl.getUniformLocation(prog, 'uRadius');
+        const uPointer = gl.getUniformLocation(prog, 'uPointer');
+        const uHover = gl.getUniformLocation(prog, 'uHover');
+        const uTime = gl.getUniformLocation(prog, 'uTime');
+        const uLineColor = gl.getUniformLocation(prog, 'uLineColor');
+        const uBaseColor = gl.getUniformLocation(prog, 'uBaseColor');
+        const uIntensity = gl.getUniformLocation(prog, 'uIntensity');
+
+        const stateSpec = {
+          w: 220,
+          h: 64,
+          px: 0,
+          py: 0,
+          hover: 0,
+          targetHover: 0,
+          visible: false,
+          rafId: 0
+        };
+
+        function measure() {
+          const rect = btn.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0) return;
+          stateSpec.w = rect.width;
+          stateSpec.h = rect.height;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.round((rect.width + 48) * dpr);
+          canvas.height = Math.round((rect.height + 48) * dpr);
+          gl.viewport(0, 0, canvas.width, canvas.height);
+        }
+
+        window.addEventListener('pointermove', e => {
+          if (!stateSpec.visible) return;
+          const rect = btn.getBoundingClientRect();
+          if (rect.width <= 0) return;
+          const cx = rect.left + rect.width * 0.5;
+          const cy = rect.top + rect.height * 0.5;
+          const dx = e.clientX - cx;
+          const dy = -(e.clientY - cy);
+          const dist = Math.hypot(dx, dy);
+          const prox = opts.proximity || 240;
+          stateSpec.px = dx;
+          stateSpec.py = dy;
+          stateSpec.targetHover = dist < prox ? Math.max(0.25, 1 - dist / prox) : 0;
+        }, { passive: true });
+
+        function frame(now) {
+          if (!stateSpec.visible) {
+            stateSpec.rafId = 0;
+            return;
+          }
+          stateSpec.hover += (stateSpec.targetHover - stateSpec.hover) * 0.1;
+          gl.clearColor(0, 0, 0, 0);
+          gl.clear(gl.COLOR_BUFFER_BIT);
+          gl.useProgram(prog);
+          gl.uniform2f(uRes, stateSpec.w + 48, stateSpec.h + 48);
+          gl.uniform2f(uBoxSize, stateSpec.w, stateSpec.h);
+          gl.uniform1f(uRadius, opts.radius || 28);
+          gl.uniform2f(uPointer, stateSpec.px, stateSpec.py);
+          gl.uniform1f(uHover, stateSpec.hover);
+          gl.uniform1f(uTime, now * 0.001 * (opts.speed || 0.45));
+          gl.uniform3f(uLineColor, 0.78, 1.0, 0.55);
+          gl.uniform3f(uBaseColor, 0.25, 0.6, 0.0);
+          gl.uniform1f(uIntensity, opts.intensity || 1.1);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+          stateSpec.rafId = requestAnimationFrame(frame);
+        }
+
+        const io = new IntersectionObserver(entries => {
+          stateSpec.visible = entries[0]?.isIntersecting || false;
+          if (stateSpec.visible) {
+            measure();
+            if (!stateSpec.rafId) stateSpec.rafId = requestAnimationFrame(frame);
+          }
+        });
+        io.observe(btn);
+
+        measure();
+        btn._specular = { measure };
+      }
+
+      return { mount };
+    })();
+
+    /* =========================================================================
+       MOTOR DE ROLAGEM ELÁSTICA (RUBBER-BAND)
+       ========================================================================= */
+    const ElasticScrollEngine = (() => {
+      function init() {
+        const stage = document.getElementById('elasticScrollStage');
+        if (!stage) return;
+
+        let startY = 0;
+        let offset = 0;
+        let velocity = 0;
+        let pulling = false;
+        let rafId = 0;
+
+        const hasOpenModal = () => !!document.querySelector('.modal-backdrop:not(.hidden)');
+
+        function springBack() {
+          velocity = (velocity - 0.18 * offset) * 0.72;
+          offset += velocity;
+          if (Math.abs(offset) < 0.25 && Math.abs(velocity) < 0.25) {
+            offset = 0;
+            velocity = 0;
+            stage.style.transform = '';
+            rafId = 0;
+            return;
+          }
+          stage.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
+          rafId = requestAnimationFrame(springBack);
+        }
+
+        window.addEventListener('touchstart', e => {
+          if (hasOpenModal() || e.touches.length !== 1) return;
+          startY = e.touches[0].clientY;
+          pulling = true;
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        }, { passive: true });
+
+        window.addEventListener('touchmove', e => {
+          if (!pulling || hasOpenModal() || e.touches.length !== 1) return;
+          const dy = e.touches[0].clientY - startY;
+          const atTop = window.scrollY <= 1 && dy > 0;
+          const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 2) && dy < 0;
+          if (atTop || atBottom) {
+            const sign = dy > 0 ? 1 : -1;
+            offset = sign * 54 * (1 - Math.exp(-Math.abs(dy) / 180));
+            stage.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
+          }
+        }, { passive: true });
+
+        window.addEventListener('touchend', () => {
+          if (!pulling) return;
+          pulling = false;
+          if (offset !== 0 && !rafId) rafId = requestAnimationFrame(springBack);
+        }, { passive: true });
+      }
+
+      return { init };
+    })();
+
+    /* =========================================================================
+       DROPDOWN CUSTOMIZADO EM LIQUID GLASS (CustomSelectEngine)
+       ========================================================================= */
+    const CustomSelectEngine = (() => {
+      const registry = new Map();
+      let openInstance = null;
+
+      function closeAll() {
+        if (!openInstance) return;
+        openInstance.wrap.classList.remove('is-open');
+        openInstance.menu.classList.remove('is-open');
+        openInstance = null;
+      }
+
+      function positionMenu(inst) {
+        const rect = inst.trigger.getBoundingClientRect();
+        const menuHeight = Math.min(230, inst.menu.scrollHeight || 180);
+        const spaceBelow = window.innerHeight - rect.bottom - 10;
+        const openUp = spaceBelow < menuHeight && rect.top > menuHeight + 12;
+
+        inst.menu.style.width = `${rect.width}px`;
+        inst.menu.style.left = `${rect.left}px`;
+        if (openUp) {
+          inst.menu.classList.add('open-up');
+          inst.menu.style.top = `${Math.max(8, rect.top - menuHeight - 6)}px`;
+        } else {
+          inst.menu.classList.remove('open-up');
+          inst.menu.style.top = `${rect.bottom + 6}px`;
+        }
+      }
+
+      function rebuildOptions(inst) {
+        const sel = inst.select;
+        const selectedOpt = sel.options[sel.selectedIndex] || sel.options[0];
+        inst.valueEl.textContent = selectedOpt ? selectedOpt.textContent : '';
+
+        inst.menu.innerHTML = Array.from(sel.options).map((opt, idx) => {
+          const isSelected = idx === sel.selectedIndex;
+          return `
+            <button type="button" class="custom-select-option ${isSelected ? 'is-selected' : ''}" data-idx="${idx}">
+              <span>${escapeHtml(opt.textContent)}</span>
+              <svg class="custom-select-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+          `;
+        }).join('');
+
+        inst.menu.querySelectorAll('.custom-select-option').forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            const idx = Number(btn.dataset.idx);
+            if (sel.selectedIndex !== idx) {
+              sel.selectedIndex = idx;
+              sel.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+            rebuildOptions(inst);
+            closeAll();
+          });
+        });
+      }
+
+      function enhance(selectEl) {
+        if (!selectEl) return;
+        if (registry.has(selectEl)) {
+          rebuildOptions(registry.get(selectEl));
+          return;
+        }
+
+        const wrap = document.createElement('div');
+        wrap.className = 'custom-select-wrap';
+        selectEl.parentNode.insertBefore(wrap, selectEl);
+        wrap.appendChild(selectEl);
+        selectEl.classList.add('custom-select-native');
+
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'custom-select-trigger';
+        trigger.innerHTML = `
+          <span class="custom-select-value"></span>
+          <svg class="custom-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+        `;
+        wrap.appendChild(trigger);
+
+        const menu = document.createElement('div');
+        menu.className = 'custom-select-menu';
+        document.body.appendChild(menu);
+
+        const inst = {
+          select: selectEl,
+          wrap,
+          trigger,
+          valueEl: trigger.querySelector('.custom-select-value'),
+          menu
+        };
+
+        trigger.addEventListener('click', e => {
+          e.stopPropagation();
+          const wasOpen = openInstance === inst;
+          closeAll();
+          if (!wasOpen) {
+            rebuildOptions(inst);
+            positionMenu(inst);
+            wrap.classList.add('is-open');
+            menu.classList.add('is-open');
+            openInstance = inst;
+          }
+        });
+
+        registry.set(selectEl, inst);
+        rebuildOptions(inst);
+      }
+
+      function sync(selectEl) {
+        if (!selectEl) return;
+        if (!registry.has(selectEl)) enhance(selectEl);
+        else rebuildOptions(registry.get(selectEl));
+      }
+
+      function initAll() {
+        document.querySelectorAll('select.form-select').forEach(enhance);
+        document.addEventListener('click', closeAll);
+        window.addEventListener('resize', closeAll, { passive: true });
+      }
+
+      return { initAll, sync, closeAll };
+    })();
+
+    /* =========================================================================
+       LOGO DINÂMICA, MASCOTE (GITHUB: imagens/) E FAVICON CURVADO + PWA MOBILE
        ========================================================================= */
     function isDarkModeActive() {
       const root = document.documentElement;
@@ -5734,32 +5086,11 @@ void main() {
       return window.matchMedia('(prefers-color-scheme: dark)').matches;
     }
 
-    function renderBrandPreviewBox(container, src, fallbackLabel, fallbackColor) {
-      if (!container) return;
-      container.replaceChildren();
-      const img = document.createElement('img');
-      img.alt = fallbackLabel;
-      img.className = 'img-reveal-pop';
-      img.onerror = () => {
-        const span = document.createElement('span');
-        span.style.fontSize = '0.68rem';
-        span.style.fontWeight = '700';
-        span.style.color = fallbackColor;
-        span.textContent = fallbackLabel;
-        container.replaceChildren(span);
-      };
-      img.src = src;
-      container.appendChild(img);
-    }
-
     function refreshDynamicLogos() {
       const dark = isDarkModeActive();
-      const customLight = (state.settings.logoLight || '').trim();
-      const customDark = (state.settings.logoDark || '').trim();
-
       const candidates = dark
-        ? [customDark, customLight, 'logo-escuro.png', 'logo.png'].filter(Boolean)
-        : [customLight, 'logo-claro.png', 'logo.png'].filter(Boolean);
+        ? [APP_CONFIG.assets.logoDark, APP_CONFIG.assets.logoLight, 'logo-escuro.png', 'logo-claro.png', 'logo.png']
+        : [APP_CONFIG.assets.logoLight, 'logo-claro.png', 'logo.png'];
 
       document.querySelectorAll('.logo-dynamic').forEach(img => {
         const fallbackSvg = img.parentElement.querySelector('.logo-fallback-svg');
@@ -5781,102 +5112,214 @@ void main() {
         img.onerror = tryNext;
         tryNext();
       });
-
-      renderBrandPreviewBox(
-        document.getElementById('cfgLogoLightPreview'),
-        customLight || 'logo-claro.png',
-        'SVG',
-        'var(--text-secondary)'
-      );
-      renderBrandPreviewBox(
-        document.getElementById('cfgLogoDarkPreview'),
-        customDark || customLight || 'logo-escuro.png',
-        'SVG',
-        '#9c9d98'
-      );
     }
 
     function refreshMascot() {
-      const src = (state.settings.mascotUrl || 'mascote.png').trim() || 'mascote.png';
+      const candidates = [APP_CONFIG.assets.mascot, 'mascote.png'];
       const img = document.getElementById('loginMascotImg');
       const fallback = document.getElementById('loginMascotFallback');
+      if (!img) return;
 
-      if (img) {
-        img.onload = () => {
-          img.style.display = 'block';
-          if (fallback) fallback.style.display = 'none';
-        };
-        img.onerror = () => {
+      let idx = 0;
+      const tryNext = () => {
+        if (idx >= candidates.length) {
           img.style.display = 'none';
           if (fallback) fallback.style.display = 'flex';
-        };
-        img.src = src;
-      }
-
-      renderBrandPreviewBox(
-        document.getElementById('cfgMascotPreview'),
-        src,
-        'Padrão',
-        'var(--text-secondary)'
-      );
-    }
-
-    function saveBrandAssets(e) {
-      e.preventDefault();
-      state.settings.logoLight = document.getElementById('cfgLogoLight').value.trim();
-      state.settings.logoDark = document.getElementById('cfgLogoDark').value.trim();
-      state.settings.mascotUrl = document.getElementById('cfgMascotUrl').value.trim() || 'mascote.png';
-      saveState();
-      refreshDynamicLogos();
-      refreshMascot();
-      showSuccessCheck('Identidade Atualizada!', 'Logos e mascote aplicados em todo o site.');
-    }
-
-    async function processBrandAssetFile(file, field) {
-      if (!file) return;
-
-      const boxId = field === 'logoLight'
-        ? 'cfgLogoLightPreview'
-        : field === 'logoDark'
-          ? 'cfgLogoDarkPreview'
-          : 'cfgMascotPreview';
-      const box = document.getElementById(boxId);
-      if (box) box.innerHTML = `<div class="img-loading-spinner img-loading-spinner--sm"></div>`;
-
-      try {
-        await waitNextPaint(420);
-        const res = await optimizeTransparentImageFile(file, 1080);
-        let finalSrc = res.dataUrl;
-        if (supabaseClient && res.blob) {
-          const cloudUrl = await uploadBlobToSupabase(res.blob, 'brand');
-          if (cloudUrl) finalSrc = cloudUrl;
+          return;
         }
-        state.settings[field] = finalSrc;
-        saveState();
-        renderConfigTab();
-        refreshDynamicLogos();
-        refreshMascot();
-        showToast('Imagem atualizada com sucesso!');
-      } catch (err) {
-        renderConfigTab();
-        showToast(typeof err === 'string' ? err : 'Erro ao carregar imagem.', true);
+        img.src = candidates[idx++];
+      };
+
+      img.onload = () => {
+        img.style.display = 'block';
+        if (fallback) fallback.style.display = 'none';
+      };
+      img.onerror = tryNext;
+      tryNext();
+    }
+
+    /* Sistema Simples de Favicon com Recorte Curvado (Squircle) + Instalação PWA */
+    let deferredInstallPrompt = null;
+
+    const CurvedFaviconAndPwaEngine = (() => {
+      function drawRoundedClip(ctx, size, radius) {
+        const r = Math.min(radius, size / 2);
+        ctx.beginPath();
+        ctx.moveTo(r, 0);
+        ctx.lineTo(size - r, 0);
+        ctx.quadraticCurveTo(size, 0, size, r);
+        ctx.lineTo(size, size - r);
+        ctx.quadraticCurveTo(size, size, size - r, size);
+        ctx.lineTo(r, size);
+        ctx.quadraticCurveTo(0, size, 0, size - r);
+        ctx.lineTo(0, r);
+        ctx.quadraticCurveTo(0, 0, r, 0);
+        ctx.closePath();
+      }
+
+      function renderCurvedIconDataUrl(sourceImg, size) {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        const cornerRadius = Math.round(size * 0.24);
+        ctx.save();
+        drawRoundedClip(ctx, size, cornerRadius);
+        ctx.clip();
+
+        ctx.fillStyle = '#141513';
+        ctx.fillRect(0, 0, size, size);
+
+        if (sourceImg && sourceImg.naturalWidth > 0) {
+          const minSide = Math.min(sourceImg.naturalWidth, sourceImg.naturalHeight);
+          const sx = Math.floor((sourceImg.naturalWidth - minSide) / 2);
+          const sy = Math.floor((sourceImg.naturalHeight - minSide) / 2);
+          ctx.drawImage(sourceImg, sx, sy, minSide, minSide, 0, 0, size, size);
+        } else {
+          const grad = ctx.createRadialGradient(size * 0.5, size * 0.45, size * 0.05, size * 0.5, size * 0.5, size * 0.52);
+          grad.addColorStop(0, 'rgba(88, 204, 2, 0.28)');
+          grad.addColorStop(1, '#141513');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, size, size);
+
+          ctx.strokeStyle = '#58cc02';
+          ctx.lineWidth = Math.max(2, size * 0.032);
+          ctx.strokeRect(size * 0.04, size * 0.04, size * 0.92, size * 0.92);
+
+          ctx.fillStyle = '#58cc02';
+          ctx.font = `900 ${Math.round(size * 0.52)}px Inter, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('H', size * 0.5, size * 0.54);
+        }
+        ctx.restore();
+
+        return canvas.toDataURL('image/png');
+      }
+
+      function loadFirstAvailableImage(paths) {
+        return new Promise(resolve => {
+          let i = 0;
+          const next = () => {
+            if (i >= paths.length) {
+              resolve(null);
+              return;
+            }
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            img.onload = () => resolve(img);
+            img.onerror = next;
+            img.src = paths[i++];
+          };
+          next();
+        });
+      }
+
+      function injectManifest(icon192, icon512) {
+        if (window.location.protocol === 'file:') return;
+        const startUrl = window.location.href.split('#')[0];
+        const scopeUrl = startUrl.substring(0, startUrl.lastIndexOf('/') + 1) || './';
+        const manifest = {
+          name: 'Gestor da Hend Drinks',
+          short_name: 'Hend Drinks',
+          description: 'Gestão de Vendas, Estoque e Financeiro da Hend Drinks',
+          start_url: startUrl,
+          scope: scopeUrl,
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#141513',
+          theme_color: '#141513',
+          icons: [
+            { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+            { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ]
+        };
+
+        try {
+          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+          const manifestUrl = URL.createObjectURL(blob);
+          const link = document.getElementById('dynamicPwaManifest');
+          if (link) link.href = manifestUrl;
+        } catch (e) {}
+      }
+
+      async function init() {
+        const img = await loadFirstAvailableImage([
+          APP_CONFIG.assets.favicon,
+          APP_CONFIG.assets.mascot,
+          'favicon.png',
+          'mascote.png'
+        ]);
+
+        const fav64 = renderCurvedIconDataUrl(img, 64);
+        const apple180 = renderCurvedIconDataUrl(img, 180);
+        const pwa192 = renderCurvedIconDataUrl(img, 192);
+        const pwa512 = renderCurvedIconDataUrl(img, 512);
+
+        const favEl = document.getElementById('dynamicFavicon');
+        const appleEl = document.getElementById('dynamicAppleIcon');
+        if (favEl) favEl.href = fav64;
+        if (appleEl) appleEl.href = apple180;
+
+        injectManifest(pwa192, pwa512);
+      }
+
+      return { init };
+    })();
+
+    function isAppInstalledStandalone() {
+      return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    }
+
+    function updateInstallButtonsUI() {
+      const topBtn = document.getElementById('btnInstallPwaTop');
+      const cfgBtn = document.getElementById('btnInstallPwaCfg');
+      const installed = isAppInstalledStandalone();
+
+      if (topBtn) {
+        topBtn.classList.toggle('hidden', installed || !deferredInstallPrompt);
+      }
+      if (cfgBtn) {
+        cfgBtn.classList.toggle('hidden', installed);
       }
     }
 
-    async function handleBrandAssetUpload(e, field) {
-      const file = e.target.files[0];
-      if (!file) return;
-      await processBrandAssetFile(file, field);
-      e.target.value = '';
-    }
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      updateInstallButtonsUI();
+    });
 
-    function clearBrandAsset(field) {
-      state.settings[field] = field === 'mascotUrl' ? 'mascote.png' : '';
-      saveState();
-      renderConfigTab();
-      refreshDynamicLogos();
-      refreshMascot();
-      showToast('Imagem restaurada para o padrão do repositório.');
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      updateInstallButtonsUI();
+      showSuccessCheck('App Instalado!', 'O Hend Drinks foi adicionado à tela inicial.');
+    });
+
+    async function promptPwaInstall() {
+      if (isAppInstalledStandalone()) {
+        showToast('O aplicativo já está instalado no seu celular!');
+        return;
+      }
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          deferredInstallPrompt = null;
+          updateInstallButtonsUI();
+        }
+        return;
+      }
+
+      const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      if (isIos) {
+        showToast('No iPhone/Safari: toque em Compartilhar (⬆️) e depois em "Adicionar à Tela de Início".');
+      } else {
+        showToast('No menu do navegador (⋮), toque em "Instalar aplicativo" ou "Adicionar à tela inicial".');
+      }
     }
 
     /* =========================================================================
@@ -6117,10 +5560,9 @@ void main() {
         roleBadge.className = admin ? 'badge badge-green' : 'badge badge-blue';
         roleBadge.textContent = admin
           ? 'ADM'
-          : `Vendedor • ${Number(currentUserProfile.commission_pct || 0)}%`;
+          : `Vendedor • ${Number(currentUserProfile?.commission_pct || 0)}%`;
       }
 
-      // Dock inferior
       const dockGrid = document.getElementById('dockGrid');
       const dockSocios = document.getElementById('dockTabSocios');
       const dockFinLabel = document.getElementById('dockFinLabel');
@@ -6128,18 +5570,16 @@ void main() {
       if (dockGrid) dockGrid.classList.toggle('is-seller-dock', !admin);
       if (dockFinLabel) dockFinLabel.textContent = admin ? 'Financeiro' : 'Comissões';
 
-      // Aba Vendas
       const goalCard = document.getElementById('salesDailyGoalCard');
       if (goalCard) goalCard.classList.toggle('hidden', !admin);
       const cartProfitRow = document.getElementById('cartProfitRow');
       if (cartProfitRow) {
-        const commPct = Number(currentUserProfile.commission_pct || 0);
+        const commPct = Number(currentUserProfile?.commission_pct || 0);
         cartProfitRow.classList.toggle('hidden', !admin && commPct <= 0);
         const lbl = document.getElementById('cartProfitLabel');
         if (lbl) lbl.textContent = admin ? 'Lucro estimado' : `Sua comissão (${commPct}%)`;
       }
 
-      // Aba Estoque
       const btnNewProd = document.getElementById('btnNewProduct');
       const stockDesc = document.getElementById('stockPageDesc');
       if (btnNewProd) btnNewProd.classList.toggle('hidden', !admin);
@@ -6149,33 +5589,31 @@ void main() {
           : 'Consulte a quantidade disponível de cada produto antes de fechar sua venda.';
       }
 
-      // Aba Financeiro
       document.getElementById('adminFinanceView')?.classList.toggle('hidden', !admin);
       document.getElementById('sellerFinanceView')?.classList.toggle('hidden', admin);
 
-      // Aba Configurações
       document.getElementById('adminBusinessCard')?.classList.toggle('hidden', !admin);
-      document.getElementById('adminSupabaseCard')?.classList.toggle('hidden', !admin);
-      document.getElementById('adminBrandCard')?.classList.toggle('hidden', !admin);
+      document.getElementById('btnSyncCloudCfg')?.classList.toggle('hidden', !admin);
       document.getElementById('btnExportBackup')?.classList.toggle('hidden', !admin);
       document.getElementById('btnImportBackup')?.classList.toggle('hidden', !admin);
       document.getElementById('btnResetZero')?.classList.toggle('hidden', !admin);
       const cfgDesc = document.getElementById('configPageDesc');
       if (cfgDesc) {
         cfgDesc.textContent = admin
-          ? 'Aparência, Liquid Glass, Foto de Perfil, Identidade Visual, Supabase e Metas.'
-          : 'Personalize sua foto de perfil, tema e aparência do aplicativo.';
+          ? 'Aparência, Liquid Glass, Foto de Perfil, Metas e Aplicativo.'
+          : 'Personalize sua foto de perfil, tema, aparência e instale o app no celular.';
       }
       const backupDesc = document.getElementById('cfgBackupDesc');
       if (backupDesc) {
         backupDesc.textContent = admin
-          ? 'Exporte ou arraste um arquivo .json de backup para restaurar seus dados.'
-          : 'Encerre sua sessão neste dispositivo com segurança.';
+          ? 'Instale na tela inicial do celular, sincronize com a nuvem ou gerencie seus backups.'
+          : 'Instale o aplicativo na tela inicial do celular ou encerre sua sessão.';
       }
       const profLabel = document.getElementById('cfgProfileNameLabel');
       if (profLabel) {
-        profLabel.textContent = `${currentUserProfile.full_name || 'Usuário'} (${admin ? 'Sócio ADM' : 'Vendedor'})`;
+        profLabel.textContent = `${currentUserProfile?.full_name || 'Usuário'} (${admin ? 'Sócio ADM' : 'Vendedor'})`;
       }
+      updateInstallButtonsUI();
     }
 
     function enterApp(session, targetTab) {
@@ -7063,7 +6501,7 @@ void main() {
         document.getElementById('prodPackSize').value = p.packSize;
         pendingProductImageDataUrl = p.image || '';
         if (p.image) {
-          document.getElementById('prodImgPreview').innerHTML = `<div class="product-cover" style="margin-bottom:0;"><img src="${p.image}" alt="${escapeHtml(p.name)}" /></div>`;
+          document.getElementById('prodImgPreview').innerHTML = `<div class="product-cover" style="margin-bottom:0;"><img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" /></div>`;
           document.getElementById('prodImgMeta').textContent = 'Imagem atual carregada.';
           document.getElementById('prodImgRemoveBtn').classList.remove('hidden');
         } else {
@@ -7976,7 +7414,6 @@ void main() {
         </div>
       `).join('');
 
-      // Renderizar Solicitações Pendentes & Equipe
       const pendingWrap = document.getElementById('pendingApprovalsWrap');
       const pendingList = document.getElementById('pendingUsersList');
       const teamList = document.getElementById('teamMembersList');
@@ -8074,21 +7511,7 @@ void main() {
       document.getElementById('cfgSplit1').value = s.split1;
       document.getElementById('cfgDailyGoal').value = s.dailyGoal;
       document.getElementById('cfgMonthlyGoal').value = s.monthlyGoal;
-
-      const elLogoL = document.getElementById('cfgLogoLight');
-      const elLogoD = document.getElementById('cfgLogoDark');
-      const elMascot = document.getElementById('cfgMascotUrl');
-      if (elLogoL) elLogoL.value = s.logoLight && !s.logoLight.startsWith('data:') ? s.logoLight : '';
-      if (elLogoD) elLogoD.value = s.logoDark && !s.logoDark.startsWith('data:') ? s.logoDark : '';
-      if (elMascot) elMascot.value = s.mascotUrl && !s.mascotUrl.startsWith('data:') ? s.mascotUrl : 'mascote.png';
-      refreshDynamicLogos();
-      refreshMascot();
-
-      const supa = getSupaConfig();
-      if (supa) {
-        document.getElementById('cfgSupaUrl').value = supa.url;
-        document.getElementById('cfgSupaKey').value = supa.key;
-      }
+      updateInstallButtonsUI();
     }
 
     function saveBusinessSettings(e) {
@@ -8197,7 +7620,7 @@ void main() {
           subEl.textContent = 'Abriremos o cadastro já com esta imagem carregada em 1080×1080.';
         } else if (activeTabId === 'config') {
           titleEl.textContent = 'Solte na área desejada ou aqui';
-          subEl.textContent = 'Arraste direto sobre Perfil, Logos, Mascote ou Backup (.json).';
+          subEl.textContent = 'Arraste direto sobre Foto de Perfil ou Backup (.json).';
         } else {
           titleEl.textContent = 'Solte uma imagem ou arquivo .json';
           subEl.textContent = 'Imagens criam um novo produto no Estoque; arquivos .json restauram um backup.';
@@ -8338,21 +7761,6 @@ void main() {
           await processAvatarFile(file);
         });
 
-        bindDropZone('cfgLogoLightDropZone', async file => {
-          if (!isAdminUser() || !file.type.startsWith('image/')) return;
-          await processBrandAssetFile(file, 'logoLight');
-        });
-
-        bindDropZone('cfgLogoDarkDropZone', async file => {
-          if (!isAdminUser() || !file.type.startsWith('image/')) return;
-          await processBrandAssetFile(file, 'logoDark');
-        });
-
-        bindDropZone('cfgMascotDropZone', async file => {
-          if (!isAdminUser() || !file.type.startsWith('image/')) return;
-          await processBrandAssetFile(file, 'mascotUrl');
-        });
-
         bindDropZone('cfgBackupDropZone', async file => {
           if (isAdminUser()) processBackupJsonFile(file);
         });
@@ -8465,6 +7873,8 @@ void main() {
       try { savedTheme = localStorage.getItem(KEYS.THEME) || 'auto'; } catch (e) {}
       setTheme(savedTheme);
       applyAppearance();
+      CurvedFaviconAndPwaEngine.init();
+      updateInstallButtonsUI();
 
       window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
         refreshDynamicLogos();
