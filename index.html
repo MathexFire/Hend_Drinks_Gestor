@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -12,8 +13,9 @@
   <meta name="apple-mobile-web-app-title" content="Hend Drinks" />
   <title>Gestor da Hend Drinks</title>
   <link id="dynamicFavicon" rel="icon" type="image/png" href="imagens/favicon.png" />
-  <link id="dynamicAppleIcon" rel="apple-touch-icon" href="imagens/favicon.png" />
-  <link id="dynamicPwaManifest" rel="manifest" />
+  <link id="dynamicShortcutIcon" rel="shortcut icon" type="image/png" href="imagens/favicon.png" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" sizes="180x180" href="imagens/favicon.png" />
+  <link id="dynamicPwaManifest" rel="manifest" href="manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -4700,7 +4702,6 @@
         if (!supportsSvgBackdropFilter()) return false;
         if (currentMode === 'subtle') return false;
         if (currentMode === 'high') return true;
-        // 'auto' e 'normal': refração óptica SVG completa no PC, vidro GPU leve no Celular
         return !isMobileViewport();
       }
 
@@ -5267,7 +5268,7 @@
     })();
 
     /* =========================================================================
-       LOGO DINÂMICA, MASCOTE (GITHUB: imagens/) E FAVICON CURVADO + PWA MOBILE
+       LOGO DINÂMICA, MASCOTE (GITHUB: imagens/) E FAVICON CURVADO + PWA NATIVE
        ========================================================================= */
     function isDarkModeActive() {
       const root = document.documentElement;
@@ -5328,7 +5329,7 @@
       tryNext();
     }
 
-    /* Sistema Simples de Favicon com Recorte Curvado (Squircle) + Instalação PWA */
+    /* Sistema de Favicon Curvado (Squircle) + Ícone Apple Touch (Puxa APENAS imagens/favicon.png) */
     let deferredInstallPrompt = null;
 
     const CurvedFaviconAndPwaEngine = (() => {
@@ -5347,47 +5348,37 @@
         ctx.closePath();
       }
 
-      function renderCurvedIconDataUrl(sourceImg, size) {
-        const canvas = document.createElement('canvas');
-        canvas.width = size;
-        canvas.height = size;
-        const ctx = canvas.getContext('2d');
-        ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = 'high';
+      function renderCurvedIconDataUrl(sourceImg, size, fallbackSrc = '') {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
 
-        const cornerRadius = Math.round(size * 0.24);
-        ctx.save();
-        drawRoundedClip(ctx, size, cornerRadius);
-        ctx.clip();
+          const cornerRadius = Math.round(size * 0.24);
+          ctx.save();
+          drawRoundedClip(ctx, size, cornerRadius);
+          ctx.clip();
 
-        ctx.fillStyle = '#141513';
-        ctx.fillRect(0, 0, size, size);
-
-        if (sourceImg && sourceImg.naturalWidth > 0) {
-          const minSide = Math.min(sourceImg.naturalWidth, sourceImg.naturalHeight);
-          const sx = Math.floor((sourceImg.naturalWidth - minSide) / 2);
-          const sy = Math.floor((sourceImg.naturalHeight - minSide) / 2);
-          ctx.drawImage(sourceImg, sx, sy, minSide, minSide, 0, 0, size, size);
-        } else {
-          const grad = ctx.createRadialGradient(size * 0.5, size * 0.45, size * 0.05, size * 0.5, size * 0.5, size * 0.52);
-          grad.addColorStop(0, 'rgba(88, 204, 2, 0.28)');
-          grad.addColorStop(1, '#141513');
-          ctx.fillStyle = grad;
+          ctx.fillStyle = '#141513';
           ctx.fillRect(0, 0, size, size);
 
-          ctx.strokeStyle = '#58cc02';
-          ctx.lineWidth = Math.max(2, size * 0.032);
-          ctx.strokeRect(size * 0.04, size * 0.04, size * 0.92, size * 0.92);
+          if (sourceImg && sourceImg.naturalWidth > 0) {
+            const minSide = Math.min(sourceImg.naturalWidth, sourceImg.naturalHeight);
+            const sx = Math.floor((sourceImg.naturalWidth - minSide) / 2);
+            const sy = Math.floor((sourceImg.naturalHeight - minSide) / 2);
+            ctx.drawImage(sourceImg, sx, sy, minSide, minSide, 0, 0, size, size);
+          } else {
+            return fallbackSrc || '';
+          }
+          ctx.restore();
 
-          ctx.fillStyle = '#58cc02';
-          ctx.font = `900 ${Math.round(size * 0.52)}px Inter, sans-serif`;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText('H', size * 0.5, size * 0.54);
+          return canvas.toDataURL('image/png');
+        } catch (e) {
+          return fallbackSrc || '';
         }
-        ctx.restore();
-
-        return canvas.toDataURL('image/png');
       }
 
       function loadFirstAvailableImage(paths) {
@@ -5398,63 +5389,56 @@
               resolve(null);
               return;
             }
+            const src = paths[i++];
             const img = new Image();
-            img.crossOrigin = 'anonymous';
-            img.onload = () => resolve(img);
+            img.onload = () => resolve({ img, src });
             img.onerror = next;
-            img.src = paths[i++];
+            img.src = src;
           };
           next();
         });
       }
 
-      function injectManifest(icon192, icon512) {
-        if (window.location.protocol === 'file:') return;
-        const startUrl = window.location.href.split('#')[0];
-        const scopeUrl = startUrl.substring(0, startUrl.lastIndexOf('/') + 1) || './';
-        const manifest = {
-          name: 'Gestor da Hend Drinks',
-          short_name: 'Hend Drinks',
-          description: 'Gestão de Vendas, Estoque e Financeiro da Hend Drinks',
-          start_url: startUrl,
-          scope: scopeUrl,
-          display: 'standalone',
-          orientation: 'portrait',
-          background_color: '#141513',
-          theme_color: '#141513',
-          icons: [
-            { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-            { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-          ]
-        };
-
-        try {
-          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-          const manifestUrl = URL.createObjectURL(blob);
-          const link = document.getElementById('dynamicPwaManifest');
-          if (link) link.href = manifestUrl;
-        } catch (e) {}
-      }
-
       async function init() {
-        const img = await loadFirstAvailableImage([
+        const faviconCandidates = [
           APP_CONFIG.assets.favicon,
-          APP_CONFIG.assets.mascot,
+          'imagens/favicon.png',
+          'imagens/favicon.webp',
+          'imagens/favicon.jpg',
+          'imagens/favicon.jpeg',
+          'imagens/favicon.ico',
+          'imagens/favicon.svg',
+          'imagens/icone.png',
+          'imagens/icon.png',
           'favicon.png',
-          'mascote.png'
-        ]);
+          'favicon.ico',
+          'favicon.jpg',
+          'favicon.webp'
+        ].filter((v, idx, arr) => v && arr.indexOf(v) === idx);
 
-        const fav64 = renderCurvedIconDataUrl(img, 64);
-        const apple180 = renderCurvedIconDataUrl(img, 180);
-        const pwa192 = renderCurvedIconDataUrl(img, 192);
-        const pwa512 = renderCurvedIconDataUrl(img, 512);
+        const found = await loadFirstAvailableImage(faviconCandidates);
+        if (!found) return;
+
+        const sourceImg = found.img;
+        const resolvedUrl = new URL(found.src, window.location.href).href;
+
+        const fav64 = renderCurvedIconDataUrl(sourceImg, 64, resolvedUrl);
+        const apple180 = renderCurvedIconDataUrl(sourceImg, 180, resolvedUrl);
 
         const favEl = document.getElementById('dynamicFavicon');
+        const shortcutEl = document.getElementById('dynamicShortcutIcon');
         const appleEl = document.getElementById('dynamicAppleIcon');
-        if (favEl) favEl.href = fav64;
-        if (appleEl) appleEl.href = apple180;
 
-        injectManifest(pwa192, pwa512);
+        if (favEl && fav64) {
+          if (fav64.startsWith('data:image/png')) favEl.type = 'image/png';
+          favEl.href = fav64;
+        }
+        if (shortcutEl && fav64) {
+          shortcutEl.href = fav64;
+        }
+        if (appleEl && apple180) {
+          appleEl.href = apple180;
+        }
       }
 
       return { init };
@@ -8022,6 +8006,10 @@
     });
 
     window.onload = async function () {
+      if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+      }
+
       GlassSurface.initAll();
       CustomSelectEngine.initAll();
       ElasticScrollEngine.init();
@@ -8093,3 +8081,4 @@
   </script>
 </body>
 </html>
+```
