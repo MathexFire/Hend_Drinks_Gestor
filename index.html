@@ -4434,10 +4434,6 @@
             <label class="form-label" for="prodBrand">Marca / Tipo (opcional — detectado automático)</label>
             <input type="text" id="prodBrand" class="form-input" placeholder="Deixe vazio para detectar pelo nome (ex: Baly, Monster)" oninput="updateProductAutoDetectPreview()" />
           </div>
-          <div class="form-group">
-            <label class="form-label" for="prodBrand">Marca / Tipo (opcional — detectado automático)</label>
-            <input type="text" id="prodBrand" class="form-input" placeholder="Deixe vazio para detectar pelo nome (ex: Bali, Monster)" />
-          </div>
           <div class="grid-2" style="gap:8px;">
             <div class="form-group">
               <label class="form-label" for="prodCost">Valor Compra (R$)</label>
@@ -4987,6 +4983,359 @@
           isZero: attrs.isZero
         };
       });
+    }
+
+    function loadState() {
+      const def = getDefaultState();
+      try {
+        const raw = localStorage.getItem(KEYS.DATA);
+        if (!raw) return def;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return def;
+        return {
+          settings: { ...def.settings, ...(parsed.settings || {}) },
+          products: normalizeProducts(parsed.products),
+          sales: Array.isArray(parsed.sales) ? parsed.sales : [],
+          expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
+          writeoffs: Array.isArray(parsed.writeoffs) ? parsed.writeoffs : []
+        };
+      } catch (e) {
+        return def;
+      }
+    }
+
+    let state = loadState();
+
+    function saveState(skipCloud = false) {
+      lastLocalSaveAt = Date.now();
+      try {
+        localStorage.setItem(KEYS.DATA, JSON.stringify(state));
+      } catch (e) {
+        showToast('Armazenamento local cheio. Exporte um backup ou reduza o tamanho das fotos.', true);
+      }
+      if (!skipCloud && supabaseClient && currentAuthUser) {
+        syncToSupabase(false);
+      }
+    }
+
+    function cropImageSquareToBlob(file, targetSize = 1080, quality = 0.85) {
+      return new Promise((resolve, reject) => {
+        const objectUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const natW = img.naturalWidth || img.width;
+            const natH = img.naturalHeight || img.height;
+            const side = Math.min(natW, natH);
+            const sx = Math.floor((natW - side) / 2);
+            const sy = Math.floor((natH - side) / 2);
+
+            const canvas = document.createElement('canvas');
+            canvas.width = targetSize;
+            canvas.height = targetSize;
+            const ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(img, sx, sy, side, side, 0, 0, targetSize, targetSize);
+
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            canvas.toBlob(
+              blob => {
+                URL.revokeObjectURL(objectUrl);
+                resolve({ blob, dataUrl });
+              },
+              'image/jpeg',
+              quality
+            );
+          } catch (err) {
+            URL.revokeObjectURL(objectUrl);
+            reject(err);
+          }
+        };
+        img.onerror = err => {
+          URL.revokeObjectURL(objectUrl);
+          reject(err);
+        };
+        img.src = objectUrl;
+      });
+    }
+
+    async function uploadBlobToSupabase(blob, folder = 'products') {
+      if (!supabaseClient || !blob) return null;
+      try {
+        const uid = currentAuthUser?.id || 'shared';
+        const fileName = `${folder}/${uid}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+        const { error } = await supabaseClient.storage
+          .from('hend-images')
+          .upload(fileName, blob, {
+            contentType: 'image/jpeg',
+            upsert: true
+          });
+        if (error) return null;
+        const { data } = supabaseClient.storage.from('hend-images').getPublicUrl(fileName);
+        return data?.publicUrl || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function updateCloudBadges(statusText, isOnline = true) {
+      const topBadge = document.getElementById('topCloudBadge');
+      const cfgBadge = document.getElementById('supabaseStatusBadge');
+      if (topBadge) topBadge.textContent = statusText;
+      if (cfgBadge) {
+        cfgBadge.textContent = statusText;
+        cfgBadge.className = `badge ${isOnline ? 'badge-green' : 'badge-yellow'}`;
+      }
+    }
+
+    function initSupabase() {
+      const url = normalizeSupabaseUrl(APP_CONFIG.supabaseUrl);
+      const key = String(APP_CONFIG.supabaseAnonKey || '').trim();
+      if (!url || !key || !window.supabase || typeof window.supabase.createClient !== 'function') {
+        supabaseClient = null;
+        updateCloudBadges('Modo Local', false);
+        return;
+      }
+      try {
+        supabaseClient = window.supabase.createClient(url, key, {
+          auth: {
+            persistSession: true,
+            autoRefreshToken: true,
+            detectSessionInUrl: true
+          }
+        });
+        updateCloudBadges('Nuvem Conectada', true);
+      } catch (e) {
+        supabaseClient = null;
+        updateCloudBadges('Modo Local', false);
+      }
+    }
+
+    async function fetchOrCreateUserProfile(user) {
+      const fallbackName =
+        user?.user_metadata?.full_name ||
+        user?.user_metadata?.name ||
+        (user?.email ? user.email.split('@')[0] : 'Administrador');
+
+      if (!supabaseClient || !user) {
+        return {
+          id: user?.id || 'local-admin',
+          email: user?.email || '',
+          full_name: fallbackName,
+          avatar_url: user?.user_metadata?.avatar_url || '',
+          role: 'admin',
+          approval_status: 'approved',
+          commission_pct: 0
+        };
+      }
+
+      try {
+        const { data: rpcData, error: rpcErr } = await supabaseClient.rpc('ensure_my_profile');
+        if (!rpcErr && rpcData) {
+          return rpcData;
+        }
+      } catch (e) {}
+
+      try {
+        const { data: existing } = await supabaseClient
+          .from('profiles')
+          .select('*')
+          .eq('id', user.id)
+          .maybeSingle();
+
+        if (existing) return existing;
+
+        const { data: inserted } = await supabaseClient
+          .from('profiles')
+          .upsert({
+            id: user.id,
+            email: user.email,
+            full_name: fallbackName,
+            avatar_url: user?.user_metadata?.avatar_url || null
+          })
+          .select()
+          .single();
+
+        if (inserted) return inserted;
+      } catch (e) {}
+
+      return {
+        id: user.id,
+        email: user.email || '',
+        full_name: fallbackName,
+        avatar_url: user?.user_metadata?.avatar_url || '',
+        role: 'seller',
+        approval_status: 'pending',
+        commission_pct: 0
+      };
+    }
+
+    async function pullFromSupabase() {
+      if (!supabaseClient || !currentAuthUser) return;
+      try {
+        const { data, error } = await supabaseClient
+          .from('hend_state')
+          .select('payload')
+          .eq('id', 'main')
+          .maybeSingle();
+
+        if (error) {
+          updateCloudBadges('Offline (Local)', false);
+          return;
+        }
+
+        if (data?.payload && typeof data.payload === 'object') {
+          const def = getDefaultState();
+          const p = data.payload;
+          state = {
+            settings: { ...def.settings, ...(p.settings || {}) },
+            products: normalizeProducts(p.products),
+            sales: Array.isArray(p.sales) ? p.sales : [],
+            expenses: Array.isArray(p.expenses) ? p.expenses : [],
+            writeoffs: Array.isArray(p.writeoffs) ? p.writeoffs : []
+          };
+          saveState(true);
+          applyAppearance();
+          refreshDynamicLogos();
+          renderAll();
+          updateCloudBadges('Sincronizado', true);
+        } else {
+          await syncToSupabase(false);
+        }
+      } catch (e) {
+        updateCloudBadges('Offline (Local)', false);
+      }
+    }
+
+    async function syncToSupabase(showFeedback = false) {
+      if (!supabaseClient || !currentAuthUser) {
+        if (showFeedback) showToast('Modo local ativo.', true);
+        return;
+      }
+
+      if (!navigator.onLine) {
+        hasPendingCloudSync = true;
+        updateCloudBadges('Aguardando Internet', false);
+        if (showFeedback) showToast('Sem conexão com a internet. Sincronizará automaticamente ao reconectar.', true);
+        return;
+      }
+
+      updateCloudBadges('Sincronizando...', true);
+      try {
+        const { error } = await supabaseClient
+          .from('hend_state')
+          .upsert(
+            {
+              id: 'main',
+              owner_id: currentAuthUser.id,
+              payload: state
+            },
+            { onConflict: 'id' }
+          );
+
+        if (error) {
+          hasPendingCloudSync = true;
+          updateCloudBadges('Erro na Nuvem', false);
+          if (showFeedback) showToast('Erro ao sincronizar: ' + error.message, true);
+          return;
+        }
+
+        hasPendingCloudSync = false;
+        updateCloudBadges('Sincronizado', true);
+        if (showFeedback) showToast('Dados sincronizados com a nuvem!');
+      } catch (e) {
+        hasPendingCloudSync = true;
+        updateCloudBadges('Offline (Local)', false);
+        if (showFeedback) showToast('Falha na sincronização com a nuvem.', true);
+      }
+    }
+
+    function subscribeSupabaseRealtime() {
+      if (!supabaseClient || realtimeChannel) return;
+      try {
+        realtimeChannel = supabaseClient
+          .channel('hend-drinks-live')
+          .on(
+            'postgres_changes',
+            { event: '*', schema: 'public', table: 'hend_state', filter: 'id=eq.main' },
+            payload => {
+              if (Date.now() - lastLocalSaveAt < 1800) return;
+              const nextPayload = payload?.new?.payload;
+              if (!nextPayload || typeof nextPayload !== 'object') return;
+              const def = getDefaultState();
+              state = {
+                settings: { ...def.settings, ...(nextPayload.settings || {}) },
+                products: normalizeProducts(nextPayload.products),
+                sales: Array.isArray(nextPayload.sales) ? nextPayload.sales : [],
+                expenses: Array.isArray(nextPayload.expenses) ? nextPayload.expenses : [],
+                writeoffs: Array.isArray(nextPayload.writeoffs) ? nextPayload.writeoffs : []
+              };
+              saveState(true);
+              applyAppearance();
+              renderAll();
+              updateCloudBadges('Sincronizado', true);
+            }
+          )
+          .on(
+            'postgres_changes',
+            { event: '*', schema: 'public', table: 'profiles' },
+            async () => {
+              if (currentAuthUser) {
+                const updatedMe = await fetchOrCreateUserProfile(currentAuthUser);
+                currentUserProfile = updatedMe;
+                if (updatedMe.approval_status !== 'approved') {
+                  showPendingScreen(updatedMe);
+                  return;
+                }
+                applyRolePermissionsUI();
+              }
+              if (isAdminUser()) {
+                await loadTeamProfiles(false);
+              }
+            }
+          )
+          .subscribe();
+      } catch (e) {}
+    }
+
+    async function loadTeamProfiles(showFeedback = false) {
+      if (!supabaseClient || !isAdminUser()) return;
+      try {
+        const { data, error } = await supabaseClient
+          .from('profiles')
+          .select('*')
+          .order('created_at', { ascending: true });
+
+        if (error) {
+          if (showFeedback) showToast('Erro ao carregar equipe: ' + error.message, true);
+          return;
+        }
+        teamProfiles = Array.isArray(data) ? data : [];
+        if (activeTabId === 'socios') renderPartnersTab();
+        if (showFeedback) showToast('Lista da equipe atualizada.');
+      } catch (e) {
+        if (showFeedback) showToast('Não foi possível atualizar a equipe.', true);
+      }
+    }
+
+    async function updateMemberProfile(userId, patch, successMsg = 'Permissão atualizada!') {
+      if (!supabaseClient || !isAdminUser()) return;
+      try {
+        const { error } = await supabaseClient
+          .from('profiles')
+          .update(patch)
+          .eq('id', userId);
+
+        if (error) {
+          showToast('Erro ao atualizar membro: ' + error.message, true);
+          return;
+        }
+        await loadTeamProfiles(false);
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Não foi possível salvar alteração do membro.', true);
+      }
     }
 
     async function processProductImageFile(file) {
@@ -6751,6 +7100,326 @@
     }
 
     /* ==================== 1. VENDAS (PDV + FILTRO DE MARCAS + CARRINHO FLUTUANTE) ==================== */
+    function renderSalesTab() {
+      const fin = calculateFinancials();
+      const dailyGoal = Math.max(1, Number(state.settings.dailyGoal) || 300);
+      const pct = Math.min(100, Math.round((fin.todayRev / dailyGoal) * 100));
+
+      const goalTextEl = document.getElementById('salesGoalText');
+      const goalBarEl = document.getElementById('salesGoalBar');
+      if (goalTextEl) {
+        goalTextEl.textContent = `${formatBRL(fin.todayRev)} / ${formatBRL(dailyGoal)} (${pct}%)`;
+      }
+      if (goalBarEl) {
+        goalBarEl.style.width = `${pct}%`;
+      }
+
+      syncCartWithStock();
+      updateActiveSaleBanner();
+
+      const pdvView = document.getElementById('salesPdvView');
+      if (pdvView && !pdvView.classList.contains('hidden')) {
+        renderPdvBrandFilters();
+        renderPdvProducts();
+        renderCart(false);
+      } else {
+        updateCartBadge(false);
+      }
+      syncFloatingCartVisibility();
+    }
+
+    function syncCartWithStock() {
+      if (!Array.isArray(cart)) {
+        cart = [];
+        return;
+      }
+      const nextCart = [];
+      for (const item of cart) {
+        const prod = state.products.find(p => p.id === item.productId);
+        if (!prod) continue;
+        const maxStock = Math.max(0, Number(prod.stock) || 0);
+        if (maxStock <= 0) continue;
+        const qtyUnits = Math.min(maxStock, Math.max(1, Math.floor(Number(item.qtyUnits) || 1)));
+        nextCart.push({
+          productId: prod.id,
+          name: prod.name,
+          unitPrice: Number(prod.price) || 0,
+          unitCost: Number(prod.cost) || 0,
+          packSize: Math.max(1, Number(prod.packSize) || 12),
+          qtyUnits
+        });
+      }
+      cart = nextCart;
+    }
+
+    function addToCart(productId) {
+      const prod = state.products.find(p => p.id === productId);
+      if (!prod) return;
+
+      const packSize = Math.max(1, Number(prod.packSize) || 12);
+      const qtyStep = pdvUnit === 'fardo' ? packSize : 1;
+      const existing = cart.find(c => c.productId === productId);
+      const currentUnits = existing ? existing.qtyUnits : 0;
+      const maxStock = Math.max(0, Number(prod.stock) || 0);
+
+      if (currentUnits + qtyStep > maxStock) {
+        showToast(`Estoque insuficiente de ${prod.name}. Disponível: ${maxStock} un.`, true);
+        return;
+      }
+
+      if (existing) {
+        existing.qtyUnits += qtyStep;
+        existing.name = prod.name;
+        existing.unitPrice = Number(prod.price) || 0;
+        existing.unitCost = Number(prod.cost) || 0;
+        existing.packSize = packSize;
+      } else {
+        cart.push({
+          productId: prod.id,
+          name: prod.name,
+          unitPrice: Number(prod.price) || 0,
+          unitCost: Number(prod.cost) || 0,
+          packSize,
+          qtyUnits: qtyStep
+        });
+      }
+
+      const cardEl = document.querySelector(`[data-pdv-id="${productId}"]`);
+      if (cardEl) {
+        cardEl.classList.remove('pdv-tap-pop');
+        void cardEl.offsetWidth;
+        cardEl.classList.add('pdv-tap-pop');
+      }
+
+      renderPdvProducts();
+      renderCart(true);
+      saveActiveSaleDraft();
+    }
+
+    function changeCartQty(productId, delta) {
+      const idx = cart.findIndex(c => c.productId === productId);
+      if (idx === -1) return;
+      const prod = state.products.find(p => p.id === productId);
+      const maxStock = prod ? Math.max(0, Number(prod.stock) || 0) : 0;
+      const nextQty = cart[idx].qtyUnits + delta;
+
+      if (nextQty <= 0) {
+        cart.splice(idx, 1);
+      } else if (nextQty > maxStock) {
+        cart[idx].qtyUnits = maxStock;
+        showToast(`Limite máximo de estoque atingido (${maxStock} un).`, true);
+      } else {
+        cart[idx].qtyUnits = nextQty;
+      }
+
+      renderPdvProducts();
+      renderCart(true);
+      saveActiveSaleDraft();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(c => c.productId !== productId);
+      renderPdvProducts();
+      renderCart(true);
+      saveActiveSaleDraft();
+    }
+
+    function clearCart() {
+      cart = [];
+      renderPdvProducts();
+      renderCart(false);
+      saveActiveSaleDraft();
+      closeModal('modalCartDrawer');
+      showToast('Carrinho esvaziado.');
+    }
+
+    function renderCart(bump = false) {
+      syncCartWithStock();
+      updateCartBadge(bump);
+
+      const listEl = document.getElementById('cartItemsList');
+      const totalEl = document.getElementById('cartTotalVal');
+      const profitEl = document.getElementById('cartProfitEst');
+      if (!listEl) return;
+
+      if (!cart.length) {
+        listEl.innerHTML = `<p style="font-size:0.8rem; color:var(--text-secondary); text-align:center; padding:12px 0;">Seu carrinho está vazio. Toque nos produtos para adicionar.</p>`;
+        if (totalEl) setDigits(totalEl, formatBRL(0));
+        if (profitEl) setDigits(profitEl, formatBRL(0));
+        updateInstallmentPreview();
+        return;
+      }
+
+      let totalVal = 0;
+      let totalCost = 0;
+
+      listEl.innerHTML = cart.map(item => {
+        const subTotal = item.qtyUnits * item.unitPrice;
+        totalVal += subTotal;
+        totalCost += item.qtyUnits * item.unitCost;
+
+        const packs = Math.floor(item.qtyUnits / item.packSize);
+        const loose = item.qtyUnits % item.packSize;
+        const breakdown = packs > 0
+          ? `${packs} fardo(s)${loose > 0 ? ` + ${loose} un` : ''} (${item.qtyUnits} un)`
+          : `${item.qtyUnits} un`;
+
+        return `
+          <div class="list-item">
+            <div class="item-left">
+              <span class="item-title">${escapeHtml(item.name)}</span>
+              <span class="item-sub">${breakdown} • ${formatBRL(item.unitPrice)}/un</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div class="cart-qty-ctrl">
+                <button type="button" class="cart-qty-btn" onclick="changeCartQty('${item.productId}', -1)" aria-label="Diminuir">−</button>
+                <span style="font-size:0.78rem; font-weight:800; min-width:20px; text-align:center;">${item.qtyUnits}</span>
+                <button type="button" class="cart-qty-btn" onclick="changeCartQty('${item.productId}', 1)" aria-label="Aumentar">+</button>
+              </div>
+              <div class="item-right" style="min-width:68px;">
+                <div class="item-amount text-accent">${formatBRL(subTotal)}</div>
+                <button type="button" style="font-size:0.66rem; color:var(--danger); font-weight:700;" onclick="removeFromCart('${item.productId}')">Remover</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const estValue = isAdminUser()
+        ? (totalVal - totalCost)
+        : totalVal * (Number(currentUserProfile?.commission_pct || 0) / 100);
+
+      if (totalEl) setDigits(totalEl, formatBRL(totalVal));
+      if (profitEl) setDigits(profitEl, formatBRL(estValue));
+      updateInstallmentPreview();
+    }
+
+    function finalizeCartSale() {
+      if (isFinalizingSale) return;
+      syncCartWithStock();
+
+      if (!cart.length) {
+        showToast('Adicione pelo menos 1 produto ao carrinho.', true);
+        return;
+      }
+
+      for (const item of cart) {
+        const prod = state.products.find(p => p.id === item.productId);
+        if (!prod || (Number(prod.stock) || 0) < item.qtyUnits) {
+          showToast(`Estoque insuficiente para ${item.name}.`, true);
+          renderCart(false);
+          renderPdvProducts();
+          return;
+        }
+      }
+
+      isFinalizingSale = true;
+      const btnText = document.getElementById('finalizeSaleBtnText');
+      swapText(btnText, 'Confirmando...');
+
+      const payment = document.getElementById('cartPayment')?.value || 'Pix';
+      const supportsInstallments = payment === 'Cartão de Crédito' || payment === 'Pix Parcelado';
+      const installments = supportsInstallments
+        ? Math.max(1, parseInt(document.getElementById('cartInstallments')?.value, 10) || 1)
+        : 1;
+      const client = (document.getElementById('cartClient')?.value || '').trim();
+
+      setTimeout(() => {
+        let total = 0;
+        let totalCost = 0;
+        const saleItems = [];
+
+        for (const item of cart) {
+          const prod = state.products.find(p => p.id === item.productId);
+          if (!prod) continue;
+          prod.stock = Math.max(0, (Number(prod.stock) || 0) - item.qtyUnits);
+          total += item.qtyUnits * item.unitPrice;
+          totalCost += item.qtyUnits * item.unitCost;
+          saleItems.push({
+            productId: prod.id,
+            name: prod.name,
+            qtyUnits: item.qtyUnits,
+            unitPrice: item.unitPrice,
+            unitCost: item.unitCost
+          });
+        }
+
+        const admin = isAdminUser();
+        const commissionPct = admin ? 0 : Math.max(0, Number(currentUserProfile?.commission_pct || 0));
+        const commissionAmount = admin ? 0 : Number((total * (commissionPct / 100)).toFixed(2));
+        const profit = Number((total - totalCost - commissionAmount).toFixed(2));
+        const isFiado = payment === 'Fiado';
+        const now = Date.now();
+
+        const newSale = {
+          id: 's' + now,
+          items: saleItems,
+          total: Number(total.toFixed(2)),
+          totalCost: Number(totalCost.toFixed(2)),
+          profit,
+          payment,
+          installments,
+          installmentValue: installments > 1 ? Number((total / installments).toFixed(2)) : Number(total.toFixed(2)),
+          client,
+          status: isFiado ? 'pendente' : 'confirmada',
+          sellerId: currentUserProfile?.id || '',
+          sellerName: currentUserProfile?.full_name || '',
+          commissionPct,
+          commissionAmount,
+          date: now,
+          paidAt: isFiado ? null : now
+        };
+
+        state.sales.unshift(newSale);
+        cart = [];
+        const clientEl = document.getElementById('cartClient');
+        if (clientEl) clientEl.value = '';
+        clearActiveSaleDraft();
+        saveState();
+
+        swapText(btnText, 'Confirmado!');
+        setTimeout(() => {
+          closeModal('modalCartDrawer');
+          closePdvMode();
+          renderAll();
+          showSuccessCheck(
+            isFiado ? 'Fiado Registrado!' : 'Venda Concluída!',
+            `${formatBRL(newSale.total)} • ${payment}${installments > 1 ? ` (${installments}x)` : ''}`
+          );
+          swapText(btnText, 'Finalizar Venda');
+          isFinalizingSale = false;
+        }, 320);
+      }, 420);
+    }
+
+    function confirmFiadoSale(saleId) {
+      const sale = state.sales.find(s => s.id === saleId);
+      if (!sale || (sale.status || 'confirmada') !== 'pendente') return;
+      sale.status = 'confirmada';
+      sale.paidAt = Date.now();
+      saveState();
+      renderAll();
+      showSuccessCheck('Fiado Confirmado!', `${formatBRL(sale.total)} adicionado ao faturamento.`);
+    }
+
+    function cancelFiadoSale(saleId) {
+      const sale = state.sales.find(s => s.id === saleId);
+      if (!sale || (sale.status || 'confirmada') !== 'pendente') return;
+
+      (sale.items || []).forEach(item => {
+        const prod = state.products.find(p => p.id === item.productId);
+        if (prod) {
+          prod.stock = Math.max(0, (Number(prod.stock) || 0) + (Number(item.qtyUnits) || 0));
+        }
+      });
+
+      sale.status = 'cancelada';
+      sale.cancelledAt = Date.now();
+      saveState();
+      renderAll();
+      showToast('Venda fiado cancelada e produtos devolvidos ao estoque.');
+    }
+
     function onPaymentMethodChange() {
       const payment = document.getElementById('cartPayment').value;
       const wrap = document.getElementById('cartInstallmentsWrap');
