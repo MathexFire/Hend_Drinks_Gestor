@@ -216,13 +216,25 @@
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(circle at 14% 18%, rgba(88, 204, 2, 0.16), transparent 42%),
-        radial-gradient(circle at 86% 24%, rgba(56, 189, 248, 0.12), transparent 44%),
-        radial-gradient(circle at 50% 88%, rgba(88, 204, 2, 0.12), transparent 48%);
+        radial-gradient(circle at 14% 18%, rgba(88, 204, 2, 0.17), transparent 42%),
+        radial-gradient(circle at 86% 24%, rgba(56, 189, 248, 0.13), transparent 44%),
+        radial-gradient(circle at 50% 88%, rgba(88, 204, 2, 0.13), transparent 48%);
+    }
+
+    @media (min-width: 900px) {
+      .ambient-bg {
+        animation: ambientDrift 18s ease-in-out infinite alternate;
+      }
+    }
+
+    @keyframes ambientDrift {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      50% { transform: scale(1.04) translate3d(1.5%, -1.5%, 0); }
+      100% { transform: scale(1.02) translate3d(-1.5%, 1%, 0); }
     }
 
     /* =========================================================================
-       3. COMPONENTE LIQUID GLASS (GlassSurface - GPU PROMOTED & ZERO READBACK LAG)
+       3. COMPONENTE LIQUID GLASS (SEPARADO: REFRAÇÃO SVG NO PC vs GPU NO CELULAR)
        ========================================================================= */
     .glass-surface {
       position: relative;
@@ -233,7 +245,7 @@
       border-radius: var(--glass-radius, 22px);
       isolation: isolate;
       transform: translateZ(0);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
     }
 
     .glass-surface__filter {
@@ -257,21 +269,23 @@
       z-index: 1;
     }
 
+    /* Modo PC (Desktop): Refração Óptica SVG com Aberração Cromática nas Bordas */
     .glass-surface--svg {
       background: var(--glass-tint);
-      backdrop-filter: var(--filter-id) blur(12px) saturate(var(--glass-saturation, 1.5));
-      -webkit-backdrop-filter: var(--filter-id) blur(12px) saturate(var(--glass-saturation, 1.5));
+      backdrop-filter: var(--filter-id) saturate(var(--glass-saturation, 1.55));
+      -webkit-backdrop-filter: var(--filter-id) saturate(var(--glass-saturation, 1.55));
       border: 1px solid var(--glass-border);
       box-shadow:
-        inset 0 1px 1px 0 var(--glass-specular),
-        inset 0 -1px 1px 0 rgba(255, 255, 255, 0.08),
+        0 0 2px 1px var(--glass-specular) inset,
+        0 0 14px 2px rgba(255, 255, 255, 0.09) inset,
         var(--shadow-md);
     }
 
+    /* Modo Celular / WebKit / Gecko: Vidro Líquido GPU Leve (60-120fps sem aquecer) */
     .glass-surface--fallback {
       background: var(--glass-tint);
-      backdrop-filter: blur(18px) saturate(1.75);
-      -webkit-backdrop-filter: blur(18px) saturate(1.75);
+      backdrop-filter: blur(15px) saturate(1.68);
+      -webkit-backdrop-filter: blur(15px) saturate(1.68);
       border: 1px solid var(--glass-border);
       box-shadow:
         inset 0 1px 1px 0 var(--glass-specular),
@@ -583,9 +597,9 @@
       --check-dur: 460ms;
       --check-ease: cubic-bezier(0.22, 1, 0.36, 1);
       --check-pop-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
-      --digit-dur: 420ms;
-      --digit-distance: 9px;
-      --digit-stagger: 45ms;
+      --digit-dur: 460ms;
+      --digit-distance: 10px;
+      --digit-stagger: 55ms;
       --digit-blur: 2px;
       --digit-ease: cubic-bezier(0.34, 1.45, 0.64, 1);
       --badge-dur: 280ms;
@@ -1849,14 +1863,19 @@
       .dock-tab {
         padding: 10px 14px;
         font-size: 0.74rem;
+        transition: color 0.22s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
       .dock-tab svg {
         width: 21px;
         height: 21px;
+        transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
       .dock-tab:hover {
         color: var(--text-primary);
-        transform: translateY(-4px) scale(1.06);
+        transform: translateY(-5px) scale(1.08);
+      }
+      .dock-tab:hover svg {
+        transform: scale(1.12);
       }
       .dock-tab.active:hover { color: var(--accent); }
     }
@@ -1891,8 +1910,16 @@
       border-radius: 16px;
       padding: 18px;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.24s ease;
       contain: layout style;
+    }
+
+    @media (min-width: 900px) {
+      .card:hover {
+        transform: translateY(-2px);
+        border-color: var(--border-strong);
+        box-shadow: var(--shadow-md);
+      }
     }
 
     @media (max-width: 899px) {
@@ -2086,7 +2113,14 @@
       border-radius: 12px;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, background-color 0.18s ease;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, background-color 0.18s ease;
+    }
+    @media (min-width: 900px) {
+      .list-item:hover {
+        transform: translateX(3px);
+        border-color: var(--border-strong);
+        background: var(--surface);
+      }
     }
     .list-item.is-cancelled {
       opacity: 0.58;
@@ -3204,22 +3238,22 @@
                 <div class="kpi-grid kpi-grid-4">
                   <div class="card kpi-card">
                     <span class="kpi-label">Valor de Venda</span>
-                    <span class="kpi-value" id="finSalesTotal">R$ 0,00</span>
+                    <span class="kpi-value t-digit-group" id="finSalesTotal">R$ 0,00</span>
                     <span class="kpi-sub">Faturamento confirmado</span>
                   </div>
                   <div class="card kpi-card">
                     <span class="kpi-label">Valor de Compra</span>
-                    <span class="kpi-value text-warning" id="finCostTotal">R$ 0,00</span>
+                    <span class="kpi-value text-warning t-digit-group" id="finCostTotal">R$ 0,00</span>
                     <span class="kpi-sub">Custo dos vendidos</span>
                   </div>
                   <div class="card kpi-card">
                     <span class="kpi-label">Despesas & Comissões</span>
-                    <span class="kpi-value text-danger" id="finExpensesTotal">R$ 0,00</span>
+                    <span class="kpi-value text-danger t-digit-group" id="finExpensesTotal">R$ 0,00</span>
                     <span class="kpi-sub" id="finExpensesSub">Gastos + comissões</span>
                   </div>
                   <div class="card kpi-card">
                     <span class="kpi-label">Lucro Líquido Real</span>
-                    <span class="kpi-value text-accent" id="finNetProfit">R$ 0,00</span>
+                    <span class="kpi-value text-accent t-digit-group" id="finNetProfit">R$ 0,00</span>
                     <span class="kpi-sub" id="finMarginText">Margem líquida: 0%</span>
                   </div>
                 </div>
@@ -3389,7 +3423,7 @@
               <div style="width:100%; padding:18px 20px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
                 <div>
                   <div style="font-size:0.78rem; color:var(--text-secondary); font-weight:600;">Lucro Líquido Disponível (após despesas e comissões)</div>
-                  <div id="partnersTotalProfit" class="text-accent" style="font-size:1.7rem; font-weight:800;">R$ 0,00</div>
+                  <div id="partnersTotalProfit" class="text-accent t-digit-group" style="font-size:1.7rem; font-weight:800;">R$ 0,00</div>
                 </div>
                 <div style="text-align:right;">
                   <div style="font-size:0.78rem; color:var(--text-secondary); font-weight:600;">Regra de Divisão Atual</div>
@@ -4638,29 +4672,95 @@
     }
 
     /* =========================================================================
-       MOTOR LIQUID GLASS (GlassSurface)
+       MOTOR LIQUID GLASS (GlassSurface - SEPARADO: REFRAÇÃO SVG PC vs GPU CELULAR)
        ========================================================================= */
     const GlassSurface = (() => {
       const instances = new Set();
+      let uidCounter = 0;
+      let currentMode = 'auto';
 
-      function isMobileOrFallbackOnly() {
+      function supportsSvgBackdropFilter() {
         const ua = navigator.userAgent || '';
         const isSafari = /Safari/.test(ua) && !/Chrome|Chromium|Edg/.test(ua);
         const isFirefox = /Firefox/.test(ua);
-        const isMobile = window.innerWidth < 900 || /Android|iPhone|iPad|iPod/i.test(ua);
-        return isSafari || isFirefox || isMobile;
+        if (isSafari || isFirefox) return false;
+        try {
+          return CSS.supports('backdrop-filter', 'url(#hend-glass-check)');
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function isMobileViewport() {
+        const ua = navigator.userAgent || '';
+        return window.innerWidth < 900 || /Android|iPhone|iPad|iPod/i.test(ua);
+      }
+
+      function shouldUseSvgRefraction() {
+        if (!supportsSvgBackdropFilter()) return false;
+        if (currentMode === 'subtle') return false;
+        if (currentMode === 'high') return true;
+        // 'auto' e 'normal': refração óptica SVG completa no PC, vidro GPU leve no Celular
+        return !isMobileViewport();
+      }
+
+      function getIntensityMultiplier() {
+        if (currentMode === 'high') return 1.25;
+        if (currentMode === 'subtle') return 0.5;
+        return 1.0;
+      }
+
+      function buildDisplacementDataUri(width, height, radius, borderRatio, brightness, blurPx, idPrefix) {
+        const w = Math.max(40, Math.round(width));
+        const h = Math.max(32, Math.round(height));
+        const edgeSize = Math.min(w, h) * (borderRatio * 0.5);
+        const innerW = Math.max(4, w - edgeSize * 2);
+        const innerH = Math.max(4, h - edgeSize * 2);
+        const innerR = Math.max(2, radius - edgeSize * 0.45);
+
+        const svgMarkup = `
+          <svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="${idPrefix}-r" x1="100%" y1="0%" x2="0%" y2="0%">
+                <stop offset="0%" stop-color="#0000"/>
+                <stop offset="100%" stop-color="red"/>
+              </linearGradient>
+              <linearGradient id="${idPrefix}-b" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#0000"/>
+                <stop offset="100%" stop-color="blue"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="${w}" height="${h}" fill="black"/>
+            <rect x="0" y="0" width="${w}" height="${h}" rx="${radius}" fill="url(#${idPrefix}-r)"/>
+            <rect x="0" y="0" width="${w}" height="${h}" rx="${radius}" fill="url(#${idPrefix}-b)" style="mix-blend-mode:difference"/>
+            <rect x="${edgeSize.toFixed(1)}" y="${edgeSize.toFixed(1)}" width="${innerW.toFixed(1)}" height="${innerH.toFixed(1)}" rx="${innerR.toFixed(1)}" fill="hsl(0 0% ${brightness}% / 0.92)" style="filter:blur(${blurPx}px)"/>
+          </svg>
+        `.replace(/\s+/g, ' ').trim();
+
+        return `data:image/svg+xml,${encodeURIComponent(svgMarkup)}`;
       }
 
       class SurfaceInstance {
         constructor(el) {
           this.el = el;
+          this.uid = ++uidCounter;
+          this.filterId = `hend-glass-filter-${this.uid}`;
           this.radius = Number(el.dataset.borderRadius || 22);
+          this.borderRatio = Number(el.dataset.borderRatio || 0.085);
+          this.brightness = Number(el.dataset.brightness || 52);
+          this.blurPx = Number(el.dataset.blur || 11);
+          this.baseScale = Number(el.dataset.distortionScale || -140);
+          this.lastW = 0;
+          this.lastH = 0;
+          this.resizeTimer = null;
           this.init();
           instances.add(this);
         }
 
         init() {
           this.el.style.setProperty('--glass-radius', `${this.radius}px`);
+          this.el.style.setProperty('--filter-id', `url(#${this.filterId})`);
+
           if (!this.el.querySelector('.glass-surface__content')) {
             const content = document.createElement('div');
             content.className = 'glass-surface__content';
@@ -4669,30 +4769,120 @@
             }
             this.el.appendChild(content);
           }
-          this.update({});
+
+          if (!this.el.querySelector('.glass-surface__filter')) {
+            const svgNs = 'http://www.w3.org/2000/svg';
+            const svg = document.createElementNS(svgNs, 'svg');
+            svg.setAttribute('class', 'glass-surface__filter');
+            svg.setAttribute('aria-hidden', 'true');
+            svg.innerHTML = `
+              <defs>
+                <filter id="${this.filterId}" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+                  <feImage x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"/>
+                  <feDisplacementMap in="SourceGraphic" in2="map" scale="${this.baseScale}" xChannelSelector="R" yChannelSelector="B" result="dispRed"/>
+                  <feColorMatrix in="dispRed" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red"/>
+                  <feDisplacementMap in="SourceGraphic" in2="map" scale="${this.baseScale + 10}" xChannelSelector="R" yChannelSelector="B" result="dispGreen"/>
+                  <feColorMatrix in="dispGreen" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="green"/>
+                  <feDisplacementMap in="SourceGraphic" in2="map" scale="${this.baseScale + 20}" xChannelSelector="R" yChannelSelector="B" result="dispBlue"/>
+                  <feColorMatrix in="dispBlue" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="blue"/>
+                  <feBlend in="red" in2="green" mode="screen" result="rg"/>
+                  <feBlend in="rg" in2="blue" mode="screen" result="output"/>
+                  <feGaussianBlur in="output" stdDeviation="0.65"/>
+                </filter>
+              </defs>
+            `;
+            this.el.insertBefore(svg, this.el.firstChild);
+            this.feImage = svg.querySelector('feImage');
+            this.dispMaps = svg.querySelectorAll('feDisplacementMap');
+          }
+
+          if (typeof ResizeObserver !== 'undefined') {
+            this.ro = new ResizeObserver(entries => {
+              const rect = entries[0]?.contentRect;
+              if (!rect || rect.width <= 0 || rect.height <= 0) return;
+              if (Math.abs(rect.width - this.lastW) > 6 || Math.abs(rect.height - this.lastH) > 6) {
+                clearTimeout(this.resizeTimer);
+                this.resizeTimer = setTimeout(() => this.update({ force: true }), 140);
+              }
+            });
+            this.ro.observe(this.el);
+          }
+
+          this.update({ force: true });
         }
 
-        update() {
-          this.el.classList.remove('glass-surface--svg');
-          this.el.classList.add('glass-surface--fallback');
+        update(opts = {}) {
+          const useSvg = shouldUseSvgRefraction();
+          if (!useSvg) {
+            this.el.classList.remove('glass-surface--svg');
+            this.el.classList.add('glass-surface--fallback');
+            return;
+          }
+
+          const rect = this.el.getBoundingClientRect();
+          const w = Math.round(rect.width);
+          const h = Math.round(rect.height);
+          if (w <= 0 || h <= 0) {
+            this.el.classList.remove('glass-surface--svg');
+            this.el.classList.add('glass-surface--fallback');
+            return;
+          }
+
+          this.el.classList.remove('glass-surface--fallback');
+          this.el.classList.add('glass-surface--svg');
+
+          const mult = getIntensityMultiplier();
+          const scale = this.baseScale * mult;
+          if (this.dispMaps && this.dispMaps.length === 3) {
+            this.dispMaps[0].setAttribute('scale', String(scale));
+            this.dispMaps[1].setAttribute('scale', String(scale + 10 * mult));
+            this.dispMaps[2].setAttribute('scale', String(scale + 22 * mult));
+          }
+
+          if (opts.force || Math.abs(w - this.lastW) > 6 || Math.abs(h - this.lastH) > 6) {
+            this.lastW = w;
+            this.lastH = h;
+            const uri = buildDisplacementDataUri(
+              w,
+              h,
+              this.radius,
+              this.borderRatio,
+              this.brightness,
+              this.blurPx,
+              `hg-${this.uid}`
+            );
+            if (this.feImage) {
+              this.feImage.setAttribute('href', uri);
+              this.feImage.setAttributeNS('http://www.w3.org/1999/xlink', 'href', uri);
+            }
+          }
         }
       }
 
       function setIntensity(mode) {
+        currentMode = mode || 'auto';
         const root = document.documentElement;
-        if (mode === 'subtle') {
+        if (currentMode === 'subtle') {
           root.style.setProperty('--glass-saturation', '1.25');
-        } else if (mode === 'high' && !isMobileOrFallbackOnly()) {
+        } else if (currentMode === 'high') {
           root.style.setProperty('--glass-saturation', '1.95');
         } else {
           root.style.setProperty('--glass-saturation', '1.65');
         }
+        instances.forEach(inst => inst.update({ force: true }));
       }
 
       function initAll() {
         document.querySelectorAll('[data-glass]').forEach(el => {
           if (!el._glass) el._glass = new SurfaceInstance(el);
         });
+        let winResizeTimer = null;
+        window.addEventListener('resize', () => {
+          clearTimeout(winResizeTimer);
+          winResizeTimer = setTimeout(() => {
+            instances.forEach(inst => inst.update({ force: true }));
+          }, 180);
+        }, { passive: true });
       }
 
       return { initAll, setIntensity };
@@ -7227,13 +7417,13 @@
       document.getElementById('finMonthlyGoalCurrent').textContent = `${formatBRL(fin.monthRev)} de ${formatBRL(mGoal)}`;
       document.getElementById('finMonthlyGoalRem').textContent = fin.monthRev >= mGoal ? 'Meta batida' : `Faltam ${formatBRL(mGoal - fin.monthRev)}`;
 
-      document.getElementById('finSalesTotal').textContent = formatBRL(fin.salesTotal);
-      document.getElementById('finCostTotal').textContent = formatBRL(fin.costTotal);
-      document.getElementById('finExpensesTotal').textContent = formatBRL(fin.expTotal + fin.commissionsTotal);
+      setDigits(document.getElementById('finSalesTotal'), formatBRL(fin.salesTotal));
+      setDigits(document.getElementById('finCostTotal'), formatBRL(fin.costTotal));
+      setDigits(document.getElementById('finExpensesTotal'), formatBRL(fin.expTotal + fin.commissionsTotal));
       document.getElementById('finExpensesSub').textContent = fin.commissionsTotal > 0
         ? `Gastos: ${formatBRL(fin.expTotal)} • Comissões: ${formatBRL(fin.commissionsTotal)}`
         : 'Gastos operacionais';
-      document.getElementById('finNetProfit').textContent = formatBRL(fin.netProfit);
+      setDigits(document.getElementById('finNetProfit'), formatBRL(fin.netProfit));
       document.getElementById('finMarginText').textContent = `Margem líquida: ${fin.margin}%`;
 
       document.getElementById('finStockCost').textContent = formatBRL(fin.stockCost);
@@ -7383,7 +7573,7 @@
       const p1Reimb = state.expenses.filter(e => e.payer === 'partner1').reduce((a, b) => a + (Number(b.amount) || 0), 0);
       const p2Reimb = state.expenses.filter(e => e.payer === 'partner2').reduce((a, b) => a + (Number(b.amount) || 0), 0);
 
-      document.getElementById('partnersTotalProfit').textContent = formatBRL(fin.netProfit);
+      setDigits(document.getElementById('partnersTotalProfit'), formatBRL(fin.netProfit));
       document.getElementById('partnersSplitLabel').textContent = `${s1Pct}% / ${s2Pct}%`;
 
       const list = [
