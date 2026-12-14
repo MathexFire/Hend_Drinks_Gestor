@@ -2234,15 +2234,138 @@
       font-weight: 800;
       letter-spacing: 0.03em;
     }
+    .product-cover-tags {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      pointer-events: none;
+    }
+    .product-cover-tag {
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(15, 16, 14, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #f4f4f0;
+      font-size: 0.56rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      width: fit-content;
+    }
+    .product-cover-tag.is-zero {
+      background: rgba(37, 99, 235, 0.85);
+      color: #ffffff;
+    }
 
-    /* Barra de Filtro Inteligente de Marcas/Tipos no PDV */
+    /* Barra de Filtro Inteligente e Ordenação (Vendas & Estoque) */
+    .smart-filter-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .smart-search-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .smart-search-box {
+      position: relative;
+      flex: 1;
+      min-width: 185px;
+    }
+    .smart-search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      color: var(--text-secondary);
+      pointer-events: none;
+    }
+    .smart-search-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 32px 0 34px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--glass-chart-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .smart-search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .smart-search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .smart-filter-toggle-btn {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 12px;
+      background: var(--glass-chart-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-specular), var(--shadow-sm);
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.14s ease;
+    }
+    .smart-filter-toggle-btn:hover {
+      border-color: var(--accent);
+    }
+    .smart-filter-toggle-btn.has-active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .smart-sort-wrap {
+      min-width: 168px;
+    }
+    .smart-sort-wrap .custom-select-trigger {
+      height: 38px;
+      min-height: 38px;
+      border-radius: 12px;
+      font-size: 0.76rem;
+      background: var(--glass-chart-bg);
+    }
     .brand-filter-bar {
       display: flex;
       align-items: center;
       gap: 6px;
       overflow-x: auto;
-      padding: 4px 2px 12px;
-      margin-bottom: 2px;
+      padding: 2px 2px 4px;
       scrollbar-width: none;
     }
     .brand-filter-bar::-webkit-scrollbar { display: none; }
@@ -2257,7 +2380,7 @@
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--glass-border);
       box-shadow: inset 0 1px 0 var(--glass-specular), var(--shadow-sm);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--text-secondary);
       white-space: nowrap;
@@ -2278,7 +2401,7 @@
       box-shadow: 0 6px 16px var(--accent-soft);
     }
     .brand-chip-count {
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       font-weight: 800;
       padding: 1px 5px;
       border-radius: 999px;
@@ -2286,6 +2409,47 @@
     }
     .brand-chip.active .brand-chip-count {
       background: rgba(0, 0, 0, 0.16);
+    }
+    .smart-drawer-panel {
+      padding: 12px;
+      border-radius: 16px;
+      background: var(--glass-chart-bg);
+      backdrop-filter: blur(18px) saturate(1.7);
+      -webkit-backdrop-filter: blur(18px) saturate(1.7);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-specular), var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: tabEnter 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .smart-drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (min-width: 768px) {
+      .smart-drawer-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    .smart-drawer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .detected-attrs-preview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
     }
 
     /* Grid de Produtos do PDV (2 por linha no mobile, 3-4 no PC) */
@@ -3469,7 +3633,61 @@
                 </div>
               </div>
 
-              <div id="pdvBrandFilterBar" class="brand-filter-bar" role="tablist" aria-label="Filtrar por marca de energético"></div>
+              <div class="smart-filter-shell">
+                <div class="smart-search-row">
+                  <div class="smart-search-box">
+                    <svg class="smart-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" id="pdvSearchInput" class="smart-search-input" placeholder="Buscar sabor, marca ou ml..." oninput="setPdvFilterField('search', this.value)" />
+                    <button type="button" id="pdvSearchClearBtn" class="smart-search-clear hidden" onclick="clearPdvSearch()" aria-label="Limpar busca">×</button>
+                  </div>
+                  <button type="button" id="pdvDrawerToggleBtn" class="smart-filter-toggle-btn" onclick="togglePdvFilterDrawer()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                    <span>Filtros</span>
+                    <span id="pdvActiveFiltersCount" class="badge badge-green hidden">0</span>
+                  </button>
+                </div>
+
+                <div id="pdvBrandFilterBar" class="brand-filter-bar" role="tablist" aria-label="Filtrar energéticos por marca, sabor ou tipo"></div>
+
+                <div id="pdvFilterDrawer" class="smart-drawer-panel hidden">
+                  <div class="smart-drawer-grid">
+                    <div class="form-group" style="margin-bottom:0;">
+                      <label class="form-label" for="pdvFilterFlavor">Sabor</label>
+                      <select id="pdvFilterFlavor" class="form-select" onchange="setPdvFilterField('flavor', this.value)"></select>
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                      <label class="form-label" for="pdvFilterMl">Volume (ML)</label>
+                      <select id="pdvFilterMl" class="form-select" onchange="setPdvFilterField('ml', this.value)"></select>
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                      <label class="form-label" for="pdvFilterSugar">Tipo (Açúcar)</label>
+                      <select id="pdvFilterSugar" class="form-select" onchange="setPdvFilterField('sugar', this.value)">
+                        <option value="all">Todos (Zero e Normal)</option>
+                        <option value="zero">Somente Zero Açúcar</option>
+                        <option value="normal">Somente Normal</option>
+                      </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                      <label class="form-label" for="pdvSortSelect">Ordenar por</label>
+                      <select id="pdvSortSelect" class="form-select" onchange="setPdvFilterField('sort', this.value)">
+                        <option value="default">Padrão</option>
+                        <option value="alpha-asc">Alfabética (A → Z)</option>
+                        <option value="alpha-desc">Alfabética (Z → A)</option>
+                        <option value="price-asc">Menor Preço</option>
+                        <option value="price-desc">Maior Preço</option>
+                        <option value="ml-asc">Menor ML → Maior ML</option>
+                        <option value="ml-desc">Maior ML → Menor ML</option>
+                        <option value="stock-desc">Maior Estoque</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="smart-drawer-footer">
+                    <span id="pdvFilterResultCount">Mostrando todos os produtos</span>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="resetPdvFilters()">Limpar Filtros</button>
+                  </div>
+                </div>
+              </div>
+
               <div id="pdvProductsGrid" class="pdv-products-grid"></div>
             </div>
           </section>
@@ -3485,6 +3703,77 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                 Novo Produto
               </button>
+            </div>
+
+            <div class="smart-filter-shell">
+              <div class="smart-search-row">
+                <div class="smart-search-box">
+                  <svg class="smart-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" id="stockSearchInput" class="smart-search-input" placeholder="Buscar por sabor, marca, ml..." oninput="setStockFilterField('search', this.value)" />
+                  <button type="button" id="stockSearchClearBtn" class="smart-search-clear hidden" onclick="clearStockSearch()" aria-label="Limpar busca">×</button>
+                </div>
+
+                <div class="smart-sort-wrap">
+                  <select id="stockSortSelect" class="form-select" onchange="setStockFilterField('sort', this.value)" aria-label="Ordenar estoque">
+                    <option value="default">Ordenar: Padrão</option>
+                    <option value="alpha-asc">Ordem Alfabética (A → Z)</option>
+                    <option value="alpha-desc">Ordem Alfabética (Z → A)</option>
+                    <option value="profit-desc">Mais Lucro (R$/un)</option>
+                    <option value="profit-asc">Menos Lucro (R$/un)</option>
+                    <option value="margin-desc">Maior Margem (%)</option>
+                    <option value="margin-asc">Menor Margem (%)</option>
+                    <option value="ml-asc">Menor ML → Maior ML</option>
+                    <option value="ml-desc">Maior ML → Menor ML</option>
+                    <option value="stock-asc">Menor Estoque</option>
+                    <option value="stock-desc">Maior Estoque</option>
+                  </select>
+                </div>
+
+                <button type="button" id="stockDrawerToggleBtn" class="smart-filter-toggle-btn" onclick="toggleStockFilterDrawer()">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                  <span>Filtros</span>
+                  <span id="stockActiveFiltersCount" class="badge badge-green hidden">0</span>
+                </button>
+              </div>
+
+              <div id="stockQuickFilterBar" class="brand-filter-bar" role="tablist" aria-label="Filtros rápidos do estoque"></div>
+
+              <div id="stockFilterDrawer" class="smart-drawer-panel hidden">
+                <div class="smart-drawer-grid">
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label" for="stockFilterBrand">Marca</label>
+                    <select id="stockFilterBrand" class="form-select" onchange="setStockFilterField('brand', this.value)"></select>
+                  </div>
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label" for="stockFilterFlavor">Sabor</label>
+                    <select id="stockFilterFlavor" class="form-select" onchange="setStockFilterField('flavor', this.value)"></select>
+                  </div>
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label" for="stockFilterMl">Volume (ML)</label>
+                    <select id="stockFilterMl" class="form-select" onchange="setStockFilterField('ml', this.value)"></select>
+                  </div>
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label" for="stockFilterSugar">Zero ou Normal</label>
+                    <select id="stockFilterSugar" class="form-select" onchange="setStockFilterField('sugar', this.value)">
+                      <option value="all">Todos (Zero e Normal)</option>
+                      <option value="zero">Zero Açúcar</option>
+                      <option value="normal">Normal</option>
+                    </select>
+                  </div>
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label" for="stockFilterPhoto">Foto do Produto</label>
+                    <select id="stockFilterPhoto" class="form-select" onchange="setStockFilterField('photo', this.value)">
+                      <option value="all">Todos (Com e Sem Foto)</option>
+                      <option value="with">Com Foto</option>
+                      <option value="without">Sem Foto</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="smart-drawer-footer">
+                  <span id="stockFilterResultCount">Mostrando todos os produtos</span>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="resetStockFilters()">Limpar Filtros</button>
+                </div>
+              </div>
             </div>
 
             <div id="stockListGrid" class="stock-grid"></div>
@@ -4138,7 +4427,12 @@
 
           <div class="form-group">
             <label class="form-label" for="prodName">Nome do Produto / Sabor</label>
-            <input type="text" id="prodName" class="form-input" placeholder="Ex: Monster Mango Loco 473ml, Red Bull, TNT..." required />
+            <input type="text" id="prodName" class="form-input" placeholder="Ex: Monster Mango Loco 473ml, Baly Melancia Zero 2L..." oninput="updateProductAutoDetectPreview()" required />
+            <div id="prodAutoDetectPreview" class="detected-attrs-preview"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="prodBrand">Marca / Tipo (opcional — detectado automático)</label>
+            <input type="text" id="prodBrand" class="form-input" placeholder="Deixe vazio para detectar pelo nome (ex: Baly, Monster)" oninput="updateProductAutoDetectPreview()" />
           </div>
           <div class="form-group">
             <label class="form-label" for="prodBrand">Marca / Tipo (opcional — detectado automático)</label>
@@ -4405,8 +4699,18 @@
     ];
 
     const KNOWN_BRANDS = [
-      'Monster', 'Red Bull', 'Bali', 'TNT', 'Baly', 'Fusion',
-      'Vibe', 'Reign', 'Furioso', 'Flying Horse', 'Hend', 'Gatorade', 'Red Horse'
+      { label: 'Monster', aliases: ['monster'] },
+      { label: 'Red Bull', aliases: ['red bull', 'redbull'] },
+      { label: 'Baly', aliases: ['baly', 'bally', 'bali'] },
+      { label: 'TNT', aliases: ['tnt'] },
+      { label: 'Fusion', aliases: ['fusion'] },
+      { label: 'Vibe', aliases: ['vibe'] },
+      { label: 'Reign', aliases: ['reign'] },
+      { label: 'Furioso', aliases: ['furioso'] },
+      { label: 'Flying Horse', aliases: ['flying horse', 'flyinghorse'] },
+      { label: 'Hend', aliases: ['hend'] },
+      { label: 'Gatorade', aliases: ['gatorade'] },
+      { label: 'Red Horse', aliases: ['red horse', 'redhorse'] }
     ];
 
     const COVER_GRADIENTS = [
@@ -4432,6 +4736,27 @@
     let cart = [];
     let pdvUnit = 'lata';
     let pdvBrandFilter = 'all';
+    let pdvDrawerOpen = false;
+    let pdvFilters = {
+      search: '',
+      brand: 'all',
+      flavor: 'all',
+      ml: 'all',
+      sugar: 'all',
+      sort: 'default'
+    };
+
+    let stockDrawerOpen = false;
+    let stockFilters = {
+      search: '',
+      brand: 'all',
+      flavor: 'all',
+      ml: 'all',
+      sugar: 'all',
+      photo: 'all',
+      sort: 'default'
+    };
+
     let finFilter = 'all';
     let finSubTab = 'overview';
     let chartPeriod = 'mensal';
@@ -4467,10 +4792,24 @@
       return currentUserProfile.role === 'admin' && currentUserProfile.approval_status === 'approved';
     }
 
+    function normalizeSearchText(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim();
+    }
+
     function extractProductBrand(prodOrName) {
       if (prodOrName && typeof prodOrName === 'object') {
         const savedBrand = String(prodOrName.brand || '').trim();
-        if (savedBrand) return savedBrand;
+        if (savedBrand) {
+          const normSaved = normalizeSearchText(savedBrand);
+          for (const entry of KNOWN_BRANDS) {
+            if (entry.aliases.includes(normSaved)) return entry.label;
+          }
+          return savedBrand;
+        }
       }
       const rawName = typeof prodOrName === 'string'
         ? prodOrName
@@ -4478,14 +4817,95 @@
       const clean = rawName.trim();
       if (!clean) return 'Outros';
 
-      const lower = clean.toLowerCase();
-      for (const brand of KNOWN_BRANDS) {
-        if (lower.includes(brand.toLowerCase())) {
-          return brand === 'Baly' ? 'Bali' : brand;
+      const lower = normalizeSearchText(clean);
+      for (const entry of KNOWN_BRANDS) {
+        if (entry.aliases.some(alias => lower.includes(alias))) {
+          return entry.label;
         }
       }
       const firstWord = clean.split(/[\s\-–/]+/)[0] || 'Outros';
       return firstWord.charAt(0).toUpperCase() + firstWord.slice(1);
+    }
+
+    function extractProductVolume(name) {
+      const clean = String(name || '').trim();
+      const match = clean.match(/(?:^|[\s\-–/x(])(\d+(?:[.,]\d+)?)\s*(ml|l|litros?)(?=$|[\s\-–/)])/i);
+      if (!match) return { ml: null, mlLabel: '' };
+
+      const num = parseFloat(match[1].replace(',', '.'));
+      const unit = match[2].toLowerCase();
+      if (!Number.isFinite(num) || num <= 0) return { ml: null, mlLabel: '' };
+
+      if (unit.startsWith('l')) {
+        const ml = Math.round(num * 1000);
+        const litFormatted = Number.isInteger(num) ? `${num}L` : `${String(num).replace('.', ',')}L`;
+        return { ml, mlLabel: litFormatted };
+      }
+
+      const ml = Math.round(num);
+      return { ml, mlLabel: `${ml}ml` };
+    }
+
+    function extractProductSugarStatus(name, brand) {
+      const norm = normalizeSearchText(name);
+      const explicitZero = /\b(zero|sugar\s*free|sem\s*acucar|diet|0%\s*acucar)\b/i.test(norm);
+      const monsterUltraZero = brand === 'Monster' && /\bultra\b/i.test(norm);
+      return explicitZero || monsterUltraZero;
+    }
+
+    function extractProductFlavor(name, brand) {
+      let cleaned = String(name || '').trim();
+      if (!cleaned) return 'Tradicional';
+
+      // Remove a marca e suas variações
+      const brandEntry = KNOWN_BRANDS.find(b => b.label.toLowerCase() === String(brand || '').toLowerCase());
+      const tokensToStrip = brandEntry ? [...brandEntry.aliases, brand] : [brand];
+      tokensToStrip.filter(Boolean).forEach(tok => {
+        const escaped = String(tok).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        cleaned = cleaned.replace(new RegExp(`\\b${escaped}\\b`, 'gi'), ' ');
+      });
+
+      // Remove volume (ex: 473ml, 2L, 250 ml)
+      cleaned = cleaned.replace(/(?:^|[\s\-–/x(])\d+(?:[.,]\d+)?\s*(?:ml|l|litros?)(?=$|[\s\-–/)])/gi, ' ');
+
+      // Remove descritores genéricos e de açúcar/embalagem
+      cleaned = cleaned.replace(/\b(energy\s*drink|energ[eé]tico|zero\s*a[çc][uú]car|zero|sugar\s*free|sem\s*a[çc][uú]car|diet|lata|garrafa|pet|fardo|un|unidades?)\b/gi, ' ');
+
+      // Limpa separadores sobrando
+      cleaned = cleaned
+        .replace(/^[\s\-–/:|()]+|[\s\-–/:|()]+$/g, '')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+
+      if (!cleaned) return 'Tradicional';
+      return cleaned
+        .split(' ')
+        .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+        .join(' ');
+    }
+
+    function parseProductAttributes(product) {
+      const name = String(product?.name || '');
+      const brand = extractProductBrand(product);
+      const { ml, mlLabel } = extractProductVolume(name);
+      const isZero = extractProductSugarStatus(name, brand);
+      const flavor = extractProductFlavor(name, brand);
+      const hasPhoto = Boolean(product?.image && String(product.image).trim().length > 0);
+      const cost = Number(product?.cost) || 0;
+      const price = Number(product?.price) || 0;
+      const profitUnit = price - cost;
+      const profitMargin = price > 0 ? (profitUnit / price) * 100 : 0;
+
+      return {
+        brand,
+        flavor,
+        ml,
+        mlLabel,
+        isZero,
+        hasPhoto,
+        profitUnit,
+        profitMargin
+      };
     }
 
     function getCoverGradientForName(name) {
@@ -4500,7 +4920,7 @@
 
     function renderProductCoverHTML(product, badgeHtml = '', showBrand = true) {
       const name = String(product?.name || 'Produto');
-      const brand = extractProductBrand(product);
+      const attrs = parseProductAttributes(product);
       const initials = name
         .split(/\s+/)
         .filter(Boolean)
@@ -4512,11 +4932,16 @@
         ? `<img src="${escapeHtml(product.image)}" alt="${escapeHtml(name)}" loading="lazy" />`
         : `<div class="product-cover-generic" style="background:${getCoverGradientForName(name)};"><span class="product-cover-initial">${escapeHtml(initials)}</span></div>`;
 
+      const leftTags = [];
+      if (attrs.mlLabel) leftTags.push(`<span class="product-cover-tag">${escapeHtml(attrs.mlLabel)}</span>`);
+      if (attrs.isZero) leftTags.push(`<span class="product-cover-tag is-zero">Zero</span>`);
+
       return `
         <div class="product-cover">
           ${mediaHtml}
+          ${leftTags.length ? `<div class="product-cover-tags">${leftTags.join('')}</div>` : ''}
           ${badgeHtml ? `<div class="product-cover-badge">${badgeHtml}</div>` : ''}
-          ${showBrand ? `<span class="product-cover-brand">${escapeHtml(brand)}</span>` : ''}
+          ${showBrand ? `<span class="product-cover-brand">${escapeHtml(attrs.brand)}</span>` : ''}
         </div>
       `;
     }
@@ -4548,288 +4973,19 @@
 
     function normalizeProducts(products) {
       if (!Array.isArray(products)) return [];
-      return products.map(p => ({
-        ...p,
-        cost: Math.max(0, Number(p.cost) || 0),
-        price: Math.max(0, Number(p.price) || 0),
-        stock: Math.max(0, Math.floor(Number(p.stock) || 0)),
-        packSize: Math.max(1, Math.floor(Number(p.packSize) || 12)),
-        brand: extractProductBrand(p)
-      }));
-    }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(KEYS.DATA);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (!parsed.settings) parsed.settings = getDefaultState().settings;
-          if (!parsed.writeoffs) parsed.writeoffs = [];
-          if (!Array.isArray(parsed.sales)) parsed.sales = [];
-          if (!Array.isArray(parsed.expenses)) parsed.expenses = [];
-          if (!parsed.settings.glassIntensity) parsed.settings.glassIntensity = 'auto';
-          parsed.products = normalizeProducts(parsed.products);
-          return parsed;
-        }
-      } catch (e) {}
-      return getDefaultState();
-    }
-
-    let state = loadState();
-
-    function saveState() {
-      lastLocalSaveAt = Date.now();
-      try {
-        localStorage.setItem(KEYS.DATA, JSON.stringify(state));
-      } catch (e) {
-        showToast('Memória local cheia. As imagens já estão sendo salvas na nuvem Supabase.', true);
-      }
-      if (supabaseClient && currentAuthUser) {
-        syncToSupabase(false);
-      }
-    }
-
-    /* =========================================================================
-       SUPABASE: CONEXÃO DIRETA PELO CÓDIGO, AUTH, REALTIME E SINCRONIZAÇÃO
-       ========================================================================= */
-    function getSupaConfig() {
-      const url = normalizeSupabaseUrl(APP_CONFIG.supabaseUrl);
-      const key = String(APP_CONFIG.supabaseAnonKey || '').trim();
-      if (url && key && !key.includes('COLE_SUA')) {
-        return { url, key };
-      }
-      return null;
-    }
-
-    function initSupabase() {
-      const cfg = getSupaConfig();
-      const badge = document.getElementById('supabaseStatusBadge');
-      const topBadge = document.getElementById('topCloudBadge');
-
-      if (cfg && window.supabase && typeof window.supabase.createClient === 'function') {
-        try {
-          supabaseClient = window.supabase.createClient(cfg.url, cfg.key);
-          if (badge) { badge.className = 'badge badge-green'; badge.textContent = 'Supabase Conectado'; }
-          if (topBadge) { topBadge.textContent = 'Banco Supabase Ativo'; topBadge.style.color = 'var(--accent)'; }
-          return true;
-        } catch (e) {
-          supabaseClient = null;
-        }
-      }
-      if (badge) { badge.className = 'badge badge-yellow'; badge.textContent = 'Modo Local'; }
-      if (topBadge) { topBadge.textContent = 'Modo Local'; topBadge.style.color = 'var(--text-secondary)'; }
-      return false;
-    }
-
-    async function syncToSupabase(notify = false) {
-      if (!supabaseClient) {
-        if (notify) showToast('Configure a chave do Supabase no arquivo index.html no GitHub.', true);
-        return;
-      }
-      try {
-        const { error } = await supabaseClient
-          .from('hend_state')
-          .upsert({ id: 'main', payload: state, updated_at: new Date().toISOString() });
-        if (error) throw error;
-        hasPendingCloudSync = false;
-        if (notify) showToast('Dados sincronizados com o banco Supabase!');
-      } catch (e) {
-        hasPendingCloudSync = true;
-        if (notify) showToast('Erro ao sincronizar. Verifique a internet ou o SQL do Supabase.', true);
-      }
-    }
-
-    function applyRemotePayload(payload) {
-      if (!payload || !Array.isArray(payload.products)) return;
-      state = {
-        ...getDefaultState(),
-        ...payload,
-        settings: { ...getDefaultState().settings, ...(payload.settings || {}) }
-      };
-      if (!state.writeoffs) state.writeoffs = [];
-      if (!Array.isArray(state.sales)) state.sales = [];
-      if (!Array.isArray(state.expenses)) state.expenses = [];
-      state.products = normalizeProducts(state.products);
-      try { localStorage.setItem(KEYS.DATA, JSON.stringify(state)); } catch (e) {}
-      applyAppearance();
-      renderAll();
-    }
-
-    async function pullFromSupabase() {
-      if (!supabaseClient) return;
-      try {
-        const { data, error } = await supabaseClient
-          .from('hend_state')
-          .select('payload')
-          .eq('id', 'main')
-          .maybeSingle();
-
-        if (!error && data && data.payload && Array.isArray(data.payload.products)) {
-          applyRemotePayload(data.payload);
-        } else if (!error && !data && isAdminUser()) {
-          await syncToSupabase(false);
-        }
-      } catch (e) {}
-    }
-
-    function subscribeSupabaseRealtime() {
-      if (!supabaseClient || realtimeChannel) return;
-      try {
-        realtimeChannel = supabaseClient
-          .channel('hend-drinks-live')
-          .on(
-            'postgres_changes',
-            { event: '*', schema: 'public', table: 'hend_state', filter: 'id=eq.main' },
-            payload => {
-              if (Date.now() - lastLocalSaveAt < 1800) return;
-              if (payload?.new?.payload) {
-                applyRemotePayload(payload.new.payload);
-              }
-            }
-          )
-          .on(
-            'postgres_changes',
-            { event: '*', schema: 'public', table: 'profiles' },
-            async () => {
-              if (currentAuthUser && currentUserProfile?.approval_status !== 'approved') {
-                await recheckApprovalStatus(true);
-              } else if (isAdminUser()) {
-                await loadTeamProfiles(false);
-              }
-            }
-          )
-          .subscribe();
-      } catch (e) {}
-    }
-
-    async function uploadBlobToSupabase(blob, folder) {
-      if (!supabaseClient) return null;
-      try {
-        const fileName = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
-        const { error } = await supabaseClient.storage
-          .from('hend-images')
-          .upload(fileName, blob, { contentType: 'image/jpeg', upsert: true });
-        if (error) return null;
-        const { data } = supabaseClient.storage.from('hend-images').getPublicUrl(fileName);
-        return data?.publicUrl || null;
-      } catch (e) {
-        return null;
-      }
-    }
-
-    async function fetchOrCreateUserProfile(user) {
-      if (!supabaseClient || !user) {
+      return products.map(p => {
+        const attrs = parseProductAttributes(p);
         return {
-          id: 'local-admin',
-          email: 'local@henddrinks.com',
-          full_name: state.settings.partner1 || 'Sócio 1',
-          role: 'admin',
-          approval_status: 'approved',
-          commission_pct: 0
+          ...p,
+          cost: Math.max(0, Number(p.cost) || 0),
+          price: Math.max(0, Number(p.price) || 0),
+          stock: Math.max(0, Math.floor(Number(p.stock) || 0)),
+          packSize: Math.max(1, Math.floor(Number(p.packSize) || 12)),
+          brand: attrs.brand,
+          flavor: attrs.flavor,
+          ml: attrs.ml,
+          isZero: attrs.isZero
         };
-      }
-
-      try {
-        const { data: rpcProfile, error: rpcErr } = await supabaseClient.rpc('ensure_my_profile');
-        if (!rpcErr && rpcProfile) return rpcProfile;
-      } catch (e) {}
-
-      try {
-        let { data: profile } = await supabaseClient
-          .from('profiles')
-          .select('*')
-          .eq('id', user.id)
-          .maybeSingle();
-
-        if (!profile) {
-          const fallbackName = user.user_metadata?.full_name || user.email?.split('@')[0] || 'Usuário';
-          const { data: inserted } = await supabaseClient
-            .from('profiles')
-            .insert({
-              id: user.id,
-              email: user.email,
-              full_name: fallbackName,
-              avatar_url: user.user_metadata?.avatar_url || null
-            })
-            .select('*')
-            .maybeSingle();
-          profile = inserted;
-        }
-
-        if (profile) return profile;
-      } catch (e) {}
-
-      return {
-        id: user.id,
-        email: user.email || '',
-        full_name: user.user_metadata?.full_name || user.email?.split('@')[0] || 'Usuário',
-        role: 'seller',
-        approval_status: 'pending',
-        commission_pct: 0
-      };
-    }
-
-    async function loadTeamProfiles(notify = false) {
-      if (!supabaseClient || !isAdminUser()) return;
-      try {
-        const { data, error } = await supabaseClient
-          .from('profiles')
-          .select('*')
-          .order('created_at', { ascending: true });
-        if (error) throw error;
-        teamProfiles = Array.isArray(data) ? data : [];
-        if (activeTabId === 'socios') renderPartnersTab();
-        if (notify) showToast('Lista da equipe atualizada.');
-      } catch (e) {
-        if (notify) showToast('Não foi possível carregar os usuários do Supabase.', true);
-      }
-    }
-
-    async function updateMemberProfile(userId, patch, successMsg) {
-      if (!supabaseClient || !isAdminUser()) return;
-      try {
-        const { error } = await supabaseClient
-          .from('profiles')
-          .update(patch)
-          .eq('id', userId);
-        if (error) throw error;
-        await loadTeamProfiles(false);
-        showToast(successMsg || 'Permissão atualizada!');
-      } catch (e) {
-        showToast('Erro ao atualizar permissão do usuário.', true);
-      }
-    }
-
-    /* =========================================================================
-       PROCESSAMENTO DE IMAGENS (1080×1080 PRODUTOS + AVATAR DE PERFIL)
-       ========================================================================= */
-    function cropImageSquareToBlob(file, targetSize = 1080, quality = 0.85) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = () => reject(new Error('Falha ao ler arquivo'));
-        reader.onload = ev => {
-          const img = new Image();
-          img.onerror = () => reject(new Error('Imagem inválida'));
-          img.onload = () => {
-            const side = Math.min(img.naturalWidth || img.width, img.naturalHeight || img.height);
-            const sx = Math.floor(((img.naturalWidth || img.width) - side) / 2);
-            const sy = Math.floor(((img.naturalHeight || img.height) - side) / 2);
-            const finalSize = Math.min(targetSize, Math.max(256, side));
-
-            const canvas = document.createElement('canvas');
-            canvas.width = finalSize;
-            canvas.height = finalSize;
-            const ctx = canvas.getContext('2d');
-            ctx.imageSmoothingEnabled = true;
-            ctx.imageSmoothingQuality = 'high';
-            ctx.drawImage(img, sx, sy, side, side, 0, 0, finalSize, finalSize);
-
-            const dataUrl = canvas.toDataURL('image/jpeg', quality);
-            canvas.toBlob(blob => resolve({ blob, dataUrl }), 'image/jpeg', quality);
-          };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
       });
     }
 
@@ -6529,6 +6685,7 @@
       }
       if (draft.pdvBrandFilter) {
         pdvBrandFilter = draft.pdvBrandFilter;
+        pdvFilters.brand = draft.pdvBrandFilter;
       }
 
       const payEl = document.getElementById('cartPayment');
@@ -6560,6 +6717,7 @@
     function cancelOngoingSale() {
       cart = [];
       pdvBrandFilter = 'all';
+      pdvFilters.brand = 'all';
       const clientEl = document.getElementById('cartClient');
       if (clientEl) clientEl.value = '';
       clearActiveSaleDraft();
@@ -6672,11 +6830,96 @@
       saveActiveSaleDraft();
     }
 
-    function setPdvBrandFilter(brand) {
-      pdvBrandFilter = brand;
+    function sortProductList(items, sortMode) {
+      const list = [...items];
+      switch (sortMode) {
+        case 'alpha-asc':
+          return list.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR', { sensitivity: 'base' }));
+        case 'alpha-desc':
+          return list.sort((a, b) => b.name.localeCompare(a.name, 'pt-BR', { sensitivity: 'base' }));
+        case 'price-asc':
+          return list.sort((a, b) => (a.price || 0) - (b.price || 0));
+        case 'price-desc':
+          return list.sort((a, b) => (b.price || 0) - (a.price || 0));
+        case 'profit-desc':
+          return list.sort((a, b) => ((b.price || 0) - (b.cost || 0)) - ((a.price || 0) - (a.cost || 0)));
+        case 'profit-asc':
+          return list.sort((a, b) => ((a.price || 0) - (a.cost || 0)) - ((b.price || 0) - (b.cost || 0)));
+        case 'margin-desc':
+          return list.sort((a, b) => {
+            const mA = a.price > 0 ? (a.price - a.cost) / a.price : 0;
+            const mB = b.price > 0 ? (b.price - b.cost) / b.price : 0;
+            return mB - mA;
+          });
+        case 'margin-asc':
+          return list.sort((a, b) => {
+            const mA = a.price > 0 ? (a.price - a.cost) / a.price : 0;
+            const mB = b.price > 0 ? (b.price - b.cost) / b.price : 0;
+            return mA - mB;
+          });
+        case 'ml-asc':
+          return list.sort((a, b) => {
+            const mlA = parseProductAttributes(a).ml ?? Number.MAX_SAFE_INTEGER;
+            const mlB = parseProductAttributes(b).ml ?? Number.MAX_SAFE_INTEGER;
+            return mlA - mlB;
+          });
+        case 'ml-desc':
+          return list.sort((a, b) => {
+            const mlA = parseProductAttributes(a).ml ?? -1;
+            const mlB = parseProductAttributes(b).ml ?? -1;
+            return mlB - mlA;
+          });
+        case 'stock-asc':
+          return list.sort((a, b) => (a.stock || 0) - (b.stock || 0));
+        case 'stock-desc':
+          return list.sort((a, b) => (b.stock || 0) - (a.stock || 0));
+        default:
+          return list;
+      }
+    }
+
+    function togglePdvFilterDrawer() {
+      pdvDrawerOpen = !pdvDrawerOpen;
+      const drawer = document.getElementById('pdvFilterDrawer');
+      if (drawer) {
+        drawer.classList.toggle('hidden', !pdvDrawerOpen);
+        if (pdvDrawerOpen) {
+          drawer.querySelectorAll('select.form-select').forEach(sel => CustomSelectEngine.sync(sel));
+        }
+      }
+    }
+
+    function setPdvFilterField(field, value) {
+      pdvFilters[field] = value;
+      if (field === 'brand') pdvBrandFilter = value;
+      if (field === 'search') {
+        const clearBtn = document.getElementById('pdvSearchClearBtn');
+        if (clearBtn) clearBtn.classList.toggle('hidden', !String(value || '').trim());
+      }
       renderPdvBrandFilters();
       renderPdvProducts();
       saveActiveSaleDraft();
+    }
+
+    function clearPdvSearch() {
+      const inp = document.getElementById('pdvSearchInput');
+      if (inp) inp.value = '';
+      setPdvFilterField('search', '');
+    }
+
+    function resetPdvFilters() {
+      pdvBrandFilter = 'all';
+      pdvFilters = { search: '', brand: 'all', flavor: 'all', ml: 'all', sugar: 'all', sort: 'default' };
+      const inp = document.getElementById('pdvSearchInput');
+      if (inp) inp.value = '';
+      document.getElementById('pdvSearchClearBtn')?.classList.add('hidden');
+      renderPdvBrandFilters();
+      renderPdvProducts();
+      saveActiveSaleDraft();
+    }
+
+    function setPdvBrandFilter(brand) {
+      setPdvFilterField('brand', brand);
     }
 
     function renderPdvBrandFilters() {
@@ -6684,61 +6927,121 @@
       if (!bar) return;
 
       const brandCounts = new Map();
+      const flavorSet = new Set();
+      const mlMap = new Map();
+      let zeroCount = 0;
+      let normalCount = 0;
+
       state.products.forEach(p => {
-        const b = extractProductBrand(p);
-        brandCounts.set(b, (brandCounts.get(b) || 0) + 1);
+        const attrs = parseProductAttributes(p);
+        brandCounts.set(attrs.brand, (brandCounts.get(attrs.brand) || 0) + 1);
+        if (attrs.flavor) flavorSet.add(attrs.flavor);
+        if (attrs.ml !== null) mlMap.set(String(attrs.ml), attrs.mlLabel);
+        if (attrs.isZero) zeroCount++;
+        else normalCount++;
       });
 
-      const brands = Array.from(brandCounts.keys());
-      if (pdvBrandFilter !== 'all' && !brandCounts.has(pdvBrandFilter)) {
+      if (pdvFilters.brand !== 'all' && !brandCounts.has(pdvFilters.brand)) {
+        pdvFilters.brand = 'all';
         pdvBrandFilter = 'all';
       }
-
-      if (brands.length <= 1) {
-        bar.classList.add('hidden');
-        return;
+      if (pdvFilters.flavor !== 'all' && !flavorSet.has(pdvFilters.flavor)) {
+        pdvFilters.flavor = 'all';
       }
-      bar.classList.remove('hidden');
+      if (pdvFilters.ml !== 'all' && !mlMap.has(pdvFilters.ml)) {
+        pdvFilters.ml = 'all';
+      }
 
-      const allPill = `
-        <button type="button" class="brand-chip ${pdvBrandFilter === 'all' ? 'active' : ''}" onclick="setPdvBrandFilter('all')">
+      // Sincroniza selects da gaveta do PDV
+      const flavorSel = document.getElementById('pdvFilterFlavor');
+      if (flavorSel) {
+        const sortedFlavors = Array.from(flavorSet).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+        flavorSel.innerHTML = `<option value="all">Todos os Sabores</option>` +
+          sortedFlavors.map(f => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join('');
+        flavorSel.value = pdvFilters.flavor;
+        CustomSelectEngine.sync(flavorSel);
+      }
+
+      const mlSel = document.getElementById('pdvFilterMl');
+      if (mlSel) {
+        const sortedMls = Array.from(mlMap.entries()).sort((a, b) => Number(a[0]) - Number(b[0]));
+        mlSel.innerHTML = `<option value="all">Todos os Volumes</option>` +
+          sortedMls.map(([mlVal, lbl]) => `<option value="${mlVal}">${escapeHtml(lbl)}</option>`).join('');
+        mlSel.value = pdvFilters.ml;
+        CustomSelectEngine.sync(mlSel);
+      }
+
+      const sugarSel = document.getElementById('pdvFilterSugar');
+      if (sugarSel) {
+        sugarSel.value = pdvFilters.sugar;
+        CustomSelectEngine.sync(sugarSel);
+      }
+
+      const sortSel = document.getElementById('pdvSortSelect');
+      if (sortSel) {
+        sortSel.value = pdvFilters.sort;
+        CustomSelectEngine.sync(sortSel);
+      }
+
+      // Atualiza contador de filtros ativos no botão
+      const activeCount = [
+        pdvFilters.brand !== 'all',
+        pdvFilters.flavor !== 'all',
+        pdvFilters.ml !== 'all',
+        pdvFilters.sugar !== 'all',
+        pdvFilters.sort !== 'default'
+      ].filter(Boolean).length;
+
+      const countBadge = document.getElementById('pdvActiveFiltersCount');
+      const toggleBtn = document.getElementById('pdvDrawerToggleBtn');
+      if (countBadge) {
+        countBadge.textContent = String(activeCount);
+        countBadge.classList.toggle('hidden', activeCount === 0);
+      }
+      if (toggleBtn) {
+        toggleBtn.classList.toggle('has-active', activeCount > 0 || pdvDrawerOpen);
+      }
+
+      // Barra de chips sempre visível no PDV
+      bar.classList.remove('hidden');
+      const isAllActive = pdvFilters.brand === 'all' && pdvFilters.sugar === 'all';
+      const chips = [
+        `<button type="button" class="brand-chip ${isAllActive ? 'active' : ''}" onclick="resetPdvFilters()">
           <span>Todos</span>
           <span class="brand-chip-count">${state.products.length}</span>
-        </button>
-      `;
+        </button>`
+      ];
 
-      const brandPills = brands.map(b => `
-        <button type="button" class="brand-chip ${pdvBrandFilter === b ? 'active' : ''}" onclick="setPdvBrandFilter(${JSON.stringify(b).replace(/"/g, '&quot;')})">
-          <span>${escapeHtml(b)}</span>
-          <span class="brand-chip-count">${brandCounts.get(b)}</span>
-        </button>
-      `).join('');
+      Array.from(brandCounts.keys()).forEach(b => {
+        chips.push(`
+          <button type="button" class="brand-chip ${pdvFilters.brand === b ? 'active' : ''}" onclick="setPdvBrandFilter(${JSON.stringify(b).replace(/"/g, '&quot;')})">
+            <span>${escapeHtml(b)}</span>
+            <span class="brand-chip-count">${brandCounts.get(b)}</span>
+          </button>
+        `);
+      });
 
-      bar.innerHTML = allPill + brandPills;
-    }
-
-    function renderSalesTab() {
-      const fin = calculateFinancials();
-      const goal = state.settings.dailyGoal || 1;
-      const pct = Math.min(100, Math.round((fin.todayRev / goal) * 100));
-
-      document.getElementById('salesGoalText').textContent = `${formatBRL(fin.todayRev)} / ${formatBRL(goal)} (${pct}%)`;
-      document.getElementById('salesGoalBar').style.width = `${pct}%`;
-      syncCartWithStock();
-      updateActiveSaleBanner();
-
-      if (!document.getElementById('salesPdvView').classList.contains('hidden')) {
-        renderPdvBrandFilters();
-        renderPdvProducts();
-        renderCart(false);
-        syncFloatingCartVisibility();
-      } else {
-        syncFloatingCartVisibility();
-        requestAnimationFrame(() => {
-          const sb = document.getElementById('startSaleSpecularBtn');
-          if (sb && sb._specular) sb._specular.measure();
-        });
+      if (zeroCount > 0) {
+        const nextZero = pdvFilters.sugar === 'zero' ? 'all' : 'zero';
+        chips.push(`
+          <button type="button" class="brand-chip ${pdvFilters.sugar === 'zero' ? 'active' : ''}" onclick="setPdvFilterField('sugar', '${nextZero}')">
+            <span>Zero Açúcar</span>
+            <span class="brand-chip-count">${zeroCount}</span>
+          </button>
+        `);
       }
+
+      if (normalCount > 0 && zeroCount > 0) {
+        const nextNorm = pdvFilters.sugar === 'normal' ? 'all' : 'normal';
+        chips.push(`
+          <button type="button" class="brand-chip ${pdvFilters.sugar === 'normal' ? 'active' : ''}" onclick="setPdvFilterField('sugar', '${nextNorm}')">
+            <span>Normal</span>
+            <span class="brand-chip-count">${normalCount}</span>
+          </button>
+        `);
+      }
+
+      bar.innerHTML = chips.join('');
     }
 
     function renderPdvProducts() {
@@ -6756,12 +7059,36 @@
         return;
       }
 
-      const filteredProducts = pdvBrandFilter === 'all'
-        ? state.products
-        : state.products.filter(p => extractProductBrand(p) === pdvBrandFilter);
+      const searchNorm = normalizeSearchText(pdvFilters.search);
+      let filteredProducts = state.products.filter(p => {
+        const attrs = parseProductAttributes(p);
+        if (pdvFilters.brand !== 'all' && attrs.brand !== pdvFilters.brand) return false;
+        if (pdvFilters.flavor !== 'all' && attrs.flavor !== pdvFilters.flavor) return false;
+        if (pdvFilters.ml !== 'all' && String(attrs.ml) !== pdvFilters.ml) return false;
+        if (pdvFilters.sugar === 'zero' && !attrs.isZero) return false;
+        if (pdvFilters.sugar === 'normal' && attrs.isZero) return false;
+        if (searchNorm) {
+          const hay = normalizeSearchText(`${p.name} ${attrs.brand} ${attrs.flavor} ${attrs.mlLabel} ${attrs.isZero ? 'zero' : 'normal'}`);
+          if (!hay.includes(searchNorm)) return false;
+        }
+        return true;
+      });
+
+      filteredProducts = sortProductList(filteredProducts, pdvFilters.sort);
+
+      const resEl = document.getElementById('pdvFilterResultCount');
+      if (resEl) {
+        resEl.textContent = `Mostrando ${filteredProducts.length} de ${state.products.length} produto(s)`;
+      }
 
       if (!filteredProducts.length) {
-        grid.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; padding:20px;"><p style="font-size:0.82rem; color:var(--text-secondary);">Nenhum energético encontrado nesta categoria.</p></div>`;
+        grid.innerHTML = `
+          <div class="card" style="grid-column:1/-1; text-align:center; padding:20px;">
+            <p style="font-size:0.84rem; font-weight:700; margin-bottom:6px;">Nenhum energético encontrado com esses filtros</p>
+            <p style="font-size:0.74rem; color:var(--text-secondary); margin-bottom:10px;">Tente outro sabor, marca ou limpe os filtros ativos.</p>
+            <button type="button" class="btn btn-outline btn-sm" onclick="resetPdvFilters()">Limpar Filtros</button>
+          </div>
+        `;
         return;
       }
 
@@ -6791,237 +7118,268 @@
         `;
       }).join('');
     }
-
-    function addToCart(productId) {
-      const p = state.products.find(x => x.id === productId);
-      if (!p) return;
-      const step = pdvUnit === 'fardo' ? Math.max(1, Number(p.packSize) || 12) : 1;
-      const existing = cart.find(c => c.productId === productId);
-      const currentQty = existing ? existing.qtyUnits : 0;
-
-      if (currentQty + step > p.stock) {
-        showToast('Estoque insuficiente para esta quantidade.', true);
-        return;
+    /* ==================== 2. ESTOQUE (2 CARDS POR LINHA NO MOBILE + FILTROS INTELIGENTES) ==================== */
+    function toggleStockFilterDrawer() {
+      stockDrawerOpen = !stockDrawerOpen;
+      const drawer = document.getElementById('stockFilterDrawer');
+      if (drawer) {
+        drawer.classList.toggle('hidden', !stockDrawerOpen);
+        if (stockDrawerOpen) {
+          drawer.querySelectorAll('select.form-select').forEach(sel => CustomSelectEngine.sync(sel));
+        }
       }
-
-      if (existing) {
-        existing.qtyUnits += step;
-        existing.unitPrice = p.price;
-        existing.unitCost = p.cost;
-      } else {
-        cart.push({ productId: p.id, name: p.name, qtyUnits: step, unitPrice: p.price, unitCost: p.cost });
-      }
-
-      renderPdvProducts();
-      const refreshedCard = document.querySelector(`[data-pdv-id="${productId}"]`);
-      if (refreshedCard) {
-        refreshedCard.classList.remove('anim-stagger');
-        refreshedCard.classList.add('pdv-tap-pop');
-      }
-      renderCart(true);
-      saveActiveSaleDraft();
+      renderStockFiltersUI();
     }
 
-    function changeCartQty(productId, delta) {
-      const idx = cart.findIndex(c => c.productId === productId);
-      if (idx === -1) return;
-      const p = state.products.find(x => x.id === productId);
-      const next = cart[idx].qtyUnits + delta;
-
-      if (next <= 0) cart.splice(idx, 1);
-      else if (p && next <= p.stock) cart[idx].qtyUnits = next;
-      else showToast('Limite do estoque atingido.', true);
-
-      renderPdvProducts();
-      renderCart(delta > 0);
-      saveActiveSaleDraft();
+    function setStockFilterField(field, value) {
+      stockFilters[field] = value;
+      if (field === 'search') {
+        const clearBtn = document.getElementById('stockSearchClearBtn');
+        if (clearBtn) clearBtn.classList.toggle('hidden', !String(value || '').trim());
+      }
+      renderStockTab();
     }
 
-    function clearCart() {
-      cart = [];
-      renderPdvProducts();
-      renderCart(false);
-      saveActiveSaleDraft();
+    function clearStockSearch() {
+      const inp = document.getElementById('stockSearchInput');
+      if (inp) inp.value = '';
+      setStockFilterField('search', '');
     }
 
-    function syncCartWithStock() {
-      cart = cart.filter(item => {
-        const p = state.products.find(x => x.id === item.productId);
-        if (!p || p.stock <= 0) return false;
-        item.name = p.name;
-        item.unitPrice = p.price;
-        item.unitCost = p.cost;
-        if (item.qtyUnits > p.stock) item.qtyUnits = p.stock;
-        return item.qtyUnits > 0;
+    function resetStockFilters() {
+      stockFilters = {
+        search: '',
+        brand: 'all',
+        flavor: 'all',
+        ml: 'all',
+        sugar: 'all',
+        photo: 'all',
+        sort: 'default'
+      };
+      const inp = document.getElementById('stockSearchInput');
+      if (inp) inp.value = '';
+      document.getElementById('stockSearchClearBtn')?.classList.add('hidden');
+      renderStockTab();
+    }
+
+    function renderStockFiltersUI() {
+      const quickBar = document.getElementById('stockQuickFilterBar');
+      if (!quickBar) return;
+
+      const brandCounts = new Map();
+      const flavorSet = new Set();
+      const mlMap = new Map();
+      let zeroCount = 0;
+      let normalCount = 0;
+      let withPhotoCount = 0;
+      let withoutPhotoCount = 0;
+
+      state.products.forEach(p => {
+        const attrs = parseProductAttributes(p);
+        brandCounts.set(attrs.brand, (brandCounts.get(attrs.brand) || 0) + 1);
+        if (attrs.flavor) flavorSet.add(attrs.flavor);
+        if (attrs.ml !== null) mlMap.set(String(attrs.ml), attrs.mlLabel);
+        if (attrs.isZero) zeroCount++;
+        else normalCount++;
+        if (attrs.hasPhoto) withPhotoCount++;
+        else withoutPhotoCount++;
       });
-    }
 
-    function renderCart(bumpBadge = false) {
-      syncCartWithStock();
-      const list = document.getElementById('cartItemsList');
-      updateCartBadge(bumpBadge);
+      if (stockFilters.brand !== 'all' && !brandCounts.has(stockFilters.brand)) stockFilters.brand = 'all';
+      if (stockFilters.flavor !== 'all' && !flavorSet.has(stockFilters.flavor)) stockFilters.flavor = 'all';
+      if (stockFilters.ml !== 'all' && !mlMap.has(stockFilters.ml)) stockFilters.ml = 'all';
 
-      if (!cart.length) {
-        list.innerHTML = '<p style="font-size:0.8rem; color:var(--text-secondary); text-align:center; padding:16px 0;">Carrinho vazio. Feche esta janela e toque nos produtos para adicionar.</p>';
-        setDigits(document.getElementById('cartTotalVal'), formatBRL(0));
-        setDigits(document.getElementById('cartProfitEst'), formatBRL(0));
-        updateInstallmentPreview();
-        return;
+      const sortSel = document.getElementById('stockSortSelect');
+      if (sortSel) {
+        sortSel.value = stockFilters.sort;
+        CustomSelectEngine.sync(sortSel);
       }
 
-      let total = 0, cost = 0;
-      list.innerHTML = cart.map(item => {
-        const sub = item.qtyUnits * item.unitPrice;
-        total += sub;
-        cost += item.qtyUnits * item.unitCost;
-        return `
-          <div class="list-item">
-            <div class="item-left">
-              <span class="item-title">${escapeHtml(item.name)}</span>
-              <span class="item-sub">${item.qtyUnits} un x ${formatBRL(item.unitPrice)}</span>
-            </div>
-            <div style="display:flex; align-items:center; gap:6px;">
-              <div class="cart-qty-ctrl">
-                <button type="button" class="cart-qty-btn" onclick="changeCartQty('${item.productId}', -1)">-</button>
-                <span style="font-size:0.8rem; font-weight:700; min-width:18px; text-align:center;">${item.qtyUnits}</span>
-                <button type="button" class="cart-qty-btn" onclick="changeCartQty('${item.productId}', 1)">+</button>
-              </div>
-              <button type="button" onclick="changeCartQty('${item.productId}', -${item.qtyUnits})" style="color:var(--danger);" aria-label="Remover">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      const commPct = Number(currentUserProfile?.commission_pct || 0);
-      const estValue = isAdminUser()
-        ? (total - cost)
-        : total * (commPct / 100);
-
-      setDigits(document.getElementById('cartTotalVal'), formatBRL(total));
-      setDigits(document.getElementById('cartProfitEst'), formatBRL(estValue));
-      updateInstallmentPreview();
-      updateActiveSaleBanner();
-    }
-
-    function finalizeCartSale() {
-      if (isFinalizingSale) return;
-      syncCartWithStock();
-      if (!cart.length) {
-        showToast('Adicione pelo menos um produto disponível ao carrinho.', true);
-        return;
+      const brandSel = document.getElementById('stockFilterBrand');
+      if (brandSel) {
+        const sortedBrands = Array.from(brandCounts.keys()).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+        brandSel.innerHTML = `<option value="all">Todas as Marcas</option>` +
+          sortedBrands.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)} (${brandCounts.get(b)})</option>`).join('');
+        brandSel.value = stockFilters.brand;
+        CustomSelectEngine.sync(brandSel);
       }
 
-      isFinalizingSale = true;
-      const btnText = document.getElementById('finalizeSaleBtnText');
-      swapText(btnText, 'Confirmando...');
+      const flavorSel = document.getElementById('stockFilterFlavor');
+      if (flavorSel) {
+        const sortedFlavors = Array.from(flavorSet).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+        flavorSel.innerHTML = `<option value="all">Todos os Sabores</option>` +
+          sortedFlavors.map(f => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join('');
+        flavorSel.value = stockFilters.flavor;
+        CustomSelectEngine.sync(flavorSel);
+      }
 
-      const payment = document.getElementById('cartPayment').value;
-      const supportsInstallments = payment === 'Cartão de Crédito' || payment === 'Pix Parcelado';
-      const installments = supportsInstallments
-        ? Math.max(1, parseInt(document.getElementById('cartInstallments').value, 10) || 1)
-        : 1;
-      const isFiado = payment === 'Fiado';
+      const mlSel = document.getElementById('stockFilterMl');
+      if (mlSel) {
+        const sortedMls = Array.from(mlMap.entries()).sort((a, b) => Number(a[0]) - Number(b[0]));
+        mlSel.innerHTML = `<option value="all">Todos os Volumes</option>` +
+          sortedMls.map(([mlVal, lbl]) => `<option value="${mlVal}">${escapeHtml(lbl)}</option>`).join('');
+        mlSel.value = stockFilters.ml;
+        CustomSelectEngine.sync(mlSel);
+      }
 
-      setTimeout(() => {
-        let total = 0, totalCost = 0;
-        cart.forEach(item => {
-          const p = state.products.find(x => x.id === item.productId);
-          if (p) p.stock = Math.max(0, p.stock - item.qtyUnits);
-          total += item.qtyUnits * item.unitPrice;
-          totalCost += item.qtyUnits * item.unitCost;
-        });
+      const sugarSel = document.getElementById('stockFilterSugar');
+      if (sugarSel) {
+        sugarSel.value = stockFilters.sugar;
+        CustomSelectEngine.sync(sugarSel);
+      }
 
-        const installmentValue = installments > 1 ? total / installments : total;
-        const isSeller = !isAdminUser();
-        const commPct = isSeller ? Number(currentUserProfile?.commission_pct || 0) : 0;
-        const commAmount = isSeller ? Number((total * (commPct / 100)).toFixed(2)) : 0;
+      const photoSel = document.getElementById('stockFilterPhoto');
+      if (photoSel) {
+        photoSel.value = stockFilters.photo;
+        CustomSelectEngine.sync(photoSel);
+      }
 
-        state.sales.unshift({
-          id: 's' + Date.now(),
-          items: JSON.parse(JSON.stringify(cart)),
-          total,
-          totalCost,
-          profit: total - totalCost - commAmount,
-          payment,
-          installments,
-          installmentValue,
-          status: isFiado ? 'pendente' : 'confirmada',
-          client: document.getElementById('cartClient').value.trim(),
-          sellerId: currentUserProfile?.id || '',
-          sellerName: currentUserProfile?.full_name || currentUserProfile?.email || 'Sócio',
-          sellerRole: currentUserProfile?.role || 'admin',
-          commissionPct: commPct,
-          commissionAmount: commAmount,
-          date: Date.now()
-        });
+      const activeCount = [
+        stockFilters.brand !== 'all',
+        stockFilters.flavor !== 'all',
+        stockFilters.ml !== 'all',
+        stockFilters.sugar !== 'all',
+        stockFilters.photo !== 'all',
+        stockFilters.sort !== 'default'
+      ].filter(Boolean).length;
 
-        cart = [];
-        document.getElementById('cartClient').value = '';
-        clearActiveSaleDraft();
-        saveState();
-        swapText(btnText, isFiado ? 'Registrado!' : 'Confirmado!');
+      const countBadge = document.getElementById('stockActiveFiltersCount');
+      const toggleBtn = document.getElementById('stockDrawerToggleBtn');
+      if (countBadge) {
+        countBadge.textContent = String(activeCount);
+        countBadge.classList.toggle('hidden', activeCount === 0);
+      }
+      if (toggleBtn) {
+        toggleBtn.classList.toggle('has-active', activeCount > 0 || stockDrawerOpen);
+      }
 
-        const subtitle = isFiado
-          ? `Fiado pendente: ${formatBRL(total)} (confirme ao receber)`
-          : isSeller && commAmount > 0
-            ? `Venda de ${formatBRL(total)} • Sua comissão: ${formatBRL(commAmount)}`
-            : installments > 1
-              ? `${payment} em ${installments}x de ${formatBRL(installmentValue)}`
-              : `Total registrado: ${formatBRL(total)}`;
+      const isAllClean =
+        stockFilters.brand === 'all' &&
+        stockFilters.flavor === 'all' &&
+        stockFilters.ml === 'all' &&
+        stockFilters.sugar === 'all' &&
+        stockFilters.photo === 'all' &&
+        stockFilters.sort === 'default' &&
+        !stockFilters.search;
 
-        setTimeout(() => {
-          closeModal('modalCartDrawer');
-          closePdvMode();
-          renderAll();
-          showSuccessCheck(isFiado ? 'Fiado Registrado!' : 'Venda Confirmada!', subtitle);
-          swapText(btnText, 'Finalizar Venda');
-          isFinalizingSale = false;
-        }, 380);
-      }, 520);
-    }
+      const chips = [
+        `<button type="button" class="brand-chip ${isAllClean ? 'active' : ''}" onclick="resetStockFilters()">
+          <span>Todos</span>
+          <span class="brand-chip-count">${state.products.length}</span>
+        </button>`
+      ];
 
-    function confirmFiadoSale(saleId) {
-      const sale = state.sales.find(s => s.id === saleId);
-      if (!sale || sale.payment !== 'Fiado' || sale.status !== 'pendente') return;
-      sale.status = 'confirmada';
-      sale.paidAt = Date.now();
-      saveState();
-      renderAll();
-      showSuccessCheck('Pagamento Confirmado!', `Fiado de ${formatBRL(sale.total)} entrou no caixa.`);
-    }
-
-    function cancelFiadoSale(saleId) {
-      const sale = state.sales.find(s => s.id === saleId);
-      if (!sale || sale.payment !== 'Fiado' || sale.status !== 'pendente') return;
-      sale.status = 'cancelada';
-      sale.cancelledAt = Date.now();
-      (sale.items || []).forEach(item => {
-        const p = state.products.find(x => x.id === item.productId);
-        if (p) p.stock += item.qtyUnits;
+      Array.from(brandCounts.keys()).forEach(b => {
+        const nextBrand = stockFilters.brand === b ? 'all' : b;
+        chips.push(`
+          <button type="button" class="brand-chip ${stockFilters.brand === b ? 'active' : ''}" onclick="setStockFilterField('brand', ${JSON.stringify(nextBrand).replace(/"/g, '&quot;')})">
+            <span>${escapeHtml(b)}</span>
+            <span class="brand-chip-count">${brandCounts.get(b)}</span>
+          </button>
+        `);
       });
-      saveState();
-      renderAll();
-      showToast('Venda fiado cancelada e produtos devolvidos ao estoque.');
+
+      if (zeroCount > 0) {
+        const nextZero = stockFilters.sugar === 'zero' ? 'all' : 'zero';
+        chips.push(`
+          <button type="button" class="brand-chip ${stockFilters.sugar === 'zero' ? 'active' : ''}" onclick="setStockFilterField('sugar', '${nextZero}')">
+            <span>Zero</span>
+            <span class="brand-chip-count">${zeroCount}</span>
+          </button>
+        `);
+      }
+
+      if (normalCount > 0) {
+        const nextNorm = stockFilters.sugar === 'normal' ? 'all' : 'normal';
+        chips.push(`
+          <button type="button" class="brand-chip ${stockFilters.sugar === 'normal' ? 'active' : ''}" onclick="setStockFilterField('sugar', '${nextNorm}')">
+            <span>Normal</span>
+            <span class="brand-chip-count">${normalCount}</span>
+          </button>
+        `);
+      }
+
+      if (withPhotoCount > 0) {
+        const nextWith = stockFilters.photo === 'with' ? 'all' : 'with';
+        chips.push(`
+          <button type="button" class="brand-chip ${stockFilters.photo === 'with' ? 'active' : ''}" onclick="setStockFilterField('photo', '${nextWith}')">
+            <span>Com Foto</span>
+            <span class="brand-chip-count">${withPhotoCount}</span>
+          </button>
+        `);
+      }
+
+      if (withoutPhotoCount > 0) {
+        const nextWithout = stockFilters.photo === 'without' ? 'all' : 'without';
+        chips.push(`
+          <button type="button" class="brand-chip ${stockFilters.photo === 'without' ? 'active' : ''}" onclick="setStockFilterField('photo', '${nextWithout}')">
+            <span>Sem Foto</span>
+            <span class="brand-chip-count">${withoutPhotoCount}</span>
+          </button>
+        `);
+      }
+
+      quickBar.innerHTML = chips.join('');
     }
 
-    /* ==================== 2. ESTOQUE (2 CARDS POR LINHA NO MOBILE) ==================== */
     function renderStockTab() {
       const grid = document.getElementById('stockListGrid');
       const admin = isAdminUser();
+
+      renderStockFiltersUI();
 
       if (!state.products.length) {
         grid.innerHTML = `<div class="card anim-stagger" style="grid-column:1/-1;"><p style="font-size:0.84rem; color:var(--text-secondary);">${admin ? 'Nenhum produto cadastrado ainda. Clique em <strong>Novo Produto</strong> para adicionar o primeiro energético.' : 'Nenhum produto disponível no momento.'}</p></div>`;
         return;
       }
 
-      grid.innerHTML = state.products.map((p, idx) => {
-        const profitUnit = p.price - p.cost;
-        const margin = p.price > 0 ? Math.round((profitUnit / p.price) * 100) : 0;
+      const searchNorm = normalizeSearchText(stockFilters.search);
+      let filteredProducts = state.products.filter(p => {
+        const attrs = parseProductAttributes(p);
+        if (stockFilters.brand !== 'all' && attrs.brand !== stockFilters.brand) return false;
+        if (stockFilters.flavor !== 'all' && attrs.flavor !== stockFilters.flavor) return false;
+        if (stockFilters.ml !== 'all' && String(attrs.ml) !== stockFilters.ml) return false;
+        if (stockFilters.sugar === 'zero' && !attrs.isZero) return false;
+        if (stockFilters.sugar === 'normal' && attrs.isZero) return false;
+        if (stockFilters.photo === 'with' && !attrs.hasPhoto) return false;
+        if (stockFilters.photo === 'without' && attrs.hasPhoto) return false;
+        if (searchNorm) {
+          const hay = normalizeSearchText(`${p.name} ${attrs.brand} ${attrs.flavor} ${attrs.mlLabel} ${attrs.isZero ? 'zero' : 'normal'}`);
+          if (!hay.includes(searchNorm)) return false;
+        }
+        return true;
+      });
+
+      filteredProducts = sortProductList(filteredProducts, stockFilters.sort);
+
+      const countEl = document.getElementById('stockFilterResultCount');
+      if (countEl) {
+        countEl.textContent = `Mostrando ${filteredProducts.length} de ${state.products.length} produto(s)`;
+      }
+
+      if (!filteredProducts.length) {
+        grid.innerHTML = `
+          <div class="card anim-stagger" style="grid-column:1/-1; text-align:center; padding:20px;">
+            <p style="font-size:0.86rem; font-weight:700; margin-bottom:5px;">Nenhum produto corresponde aos filtros</p>
+            <p style="font-size:0.74rem; color:var(--text-secondary); margin-bottom:10px;">Altere os filtros selecionados ou limpe a busca para ver todos os itens.</p>
+            <button type="button" class="btn btn-outline btn-sm" onclick="resetStockFilters()">Limpar Filtros</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filteredProducts.map((p, idx) => {
+        const attrs = parseProductAttributes(p);
+        const profitUnit = attrs.profitUnit;
+        const margin = Math.round(attrs.profitMargin);
         const packs = Math.floor(p.stock / p.packSize);
         const loose = p.stock % p.packSize;
         const stockBadge = `<span class="badge ${p.stock < 12 ? 'badge-red' : 'badge-green'}">${p.stock} un</span>`;
+        const metaInfo = [
+          attrs.flavor && attrs.flavor !== 'Tradicional' ? `Sabor: ${escapeHtml(attrs.flavor)}` : '',
+          attrs.mlLabel ? escapeHtml(attrs.mlLabel) : '',
+          attrs.isZero ? 'Zero' : ''
+        ].filter(Boolean).join(' • ');
 
         if (!admin) {
           return `
@@ -7030,7 +7388,7 @@
                 ${renderProductCoverHTML(p, stockBadge, true)}
                 <h3 class="stock-card-title">${escapeHtml(p.name)}</h3>
                 <p class="stock-card-sub">
-                  ${packs} fardo(s) de ${p.packSize} + ${loose} un
+                  ${packs} fardo(s) de ${p.packSize} + ${loose} un${metaInfo ? ` • ${metaInfo}` : ''}
                 </p>
               </div>
               <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
@@ -7047,7 +7405,7 @@
               ${renderProductCoverHTML(p, stockBadge, true)}
               <h3 class="stock-card-title">${escapeHtml(p.name)}</h3>
               <p class="stock-card-sub">
-                ${packs} fardo(s) de ${p.packSize} + ${loose} un
+                ${packs} fardo(s) de ${p.packSize} + ${loose} un${metaInfo ? `<br/>${metaInfo}` : ''}
               </p>
             </div>
 
@@ -7055,7 +7413,7 @@
               <div class="stock-metrics">
                 <div><span>Compra</span><strong>${formatBRL(p.cost)}</strong></div>
                 <div><span>Venda</span><strong>${formatBRL(p.price)}</strong></div>
-                <div><span>Lucro</span><strong class="text-accent">${margin}%</strong></div>
+                <div><span>Lucro</span><strong class="text-accent">+${formatBRL(profitUnit)} (${margin}%)</strong></div>
               </div>
 
               <div class="stock-actions-grid">
@@ -7068,6 +7426,24 @@
           </div>
         `;
       }).join('');
+    }
+
+    function updateProductAutoDetectPreview() {
+      const box = document.getElementById('prodAutoDetectPreview');
+      if (!box) return;
+      const nameVal = document.getElementById('prodName')?.value || '';
+      const brandVal = document.getElementById('prodBrand')?.value || '';
+      if (!nameVal.trim()) {
+        box.innerHTML = '';
+        return;
+      }
+      const attrs = parseProductAttributes({ name: nameVal, brand: brandVal });
+      box.innerHTML = `
+        <span class="badge badge-green">Marca: ${escapeHtml(attrs.brand)}</span>
+        <span class="badge badge-blue">Sabor: ${escapeHtml(attrs.flavor)}</span>
+        ${attrs.mlLabel ? `<span class="badge badge-yellow">${escapeHtml(attrs.mlLabel)}</span>` : ''}
+        <span class="badge ${attrs.isZero ? 'badge-blue' : 'badge-green'}">${attrs.isZero ? 'Zero Açúcar' : 'Normal'}</span>
+      `;
     }
 
     function openProductModal(id = null) {
@@ -7101,6 +7477,7 @@
         document.getElementById('prodPackSize').value = '12';
         clearProductImagePreview();
       }
+      updateProductAutoDetectPreview();
       openModal('modalProduct');
     }
 
@@ -7115,11 +7492,14 @@
       const id = document.getElementById('prodEditId').value;
       const nameVal = document.getElementById('prodName').value.trim();
       const manualBrand = document.getElementById('prodBrand').value.trim();
-      const detectedBrand = manualBrand || extractProductBrand(nameVal);
+      const attrs = parseProductAttributes({ name: nameVal, brand: manualBrand });
 
       const data = {
         name: nameVal,
-        brand: detectedBrand,
+        brand: attrs.brand,
+        flavor: attrs.flavor,
+        ml: attrs.ml,
+        isZero: attrs.isZero,
         cost: Math.max(0, parseFloat(document.getElementById('prodCost').value) || 0),
         price: Math.max(0, parseFloat(document.getElementById('prodPrice').value) || 0),
         stock: Math.max(0, parseInt(document.getElementById('prodStock').value, 10) || 0),
@@ -7143,7 +7523,7 @@
           renderAll();
           showSuccessCheck(
             id ? 'Produto Atualizado!' : 'Produto Criado!',
-            `${data.name} • Categoria: ${detectedBrand}`
+            `${data.name} • ${attrs.brand} (${attrs.flavor})`
           );
           swapText(btnText, 'Salvar');
           isSavingProduct = false;
@@ -8166,7 +8546,8 @@
       state = pendingBackupImportData;
       pendingBackupImportData = null;
       cart = [];
-      pdvBrandFilter = 'all';
+      resetPdvFilters();
+      resetStockFilters();
       clearActiveSaleDraft();
       saveState();
       applyAppearance();
@@ -8373,7 +8754,8 @@
       if (!isAdminUser()) return;
       state = getDefaultState();
       cart = [];
-      pdvBrandFilter = 'all';
+      resetPdvFilters();
+      resetStockFilters();
       clearActiveSaleDraft();
       saveState();
       applyAppearance();
