@@ -7452,7 +7452,7 @@
 
       const expTotal = (state.expenses || []).reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
       const woTotal = (state.writeoffs || []).reduce((sum, w) => sum + (Number(w.costValue) || 0), 0);
-      const netProfit = salesTotal - costTotal - expTotal - commissionsTotal - woTotal;
+      const netProfit = salesTotal - costTotal - expTotal - commissionsTotal;
       const margin = salesTotal > 0 ? Math.round((netProfit / salesTotal) * 100) : 0;
 
       let stockCost = 0;
@@ -9310,11 +9310,10 @@
       return normalizeSearchText(key).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     }
 
-    // Despesas e baixas do período também reduzem o lucro exibido nos gráficos
+    // Somente despesas reduzem o lucro exibido nos gráficos; baixas ficam fora do lucro.
     function applyCostsToBuckets(buckets, period, year, month) {
       const entries = [
-        ...(state.expenses || []).map(e => ({ date: e.date, amount: Number(e.amount) || 0 })),
-        ...(state.writeoffs || []).map(w => ({ date: w.date, amount: Number(w.costValue) || 0 }))
+        ...(state.expenses || []).map(e => ({ date: e.date, amount: Number(e.amount) || 0 }))
       ];
       entries.forEach(({ date, amount }) => {
         if (!amount) return;
