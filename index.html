@@ -2061,13 +2061,16 @@
       gap: 10px;
       margin-bottom: 14px;
     }
-    .kpi-grid-3 > .kpi-card:last-child {
+    .kpi-grid-3 > .kpi-card:last-child,
+    .kpi-grid-5 > .kpi-card:last-child {
       grid-column: 1 / -1;
     }
     @media (min-width: 768px) {
       .kpi-grid-3 { grid-template-columns: repeat(3, 1fr); }
       .kpi-grid-3 > .kpi-card:last-child { grid-column: auto; }
       .kpi-grid-4 { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+      .kpi-grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+      .kpi-grid-5 > .kpi-card:last-child { grid-column: auto; }
     }
     .kpi-card {
       display: flex;
@@ -4110,7 +4113,7 @@
                   </div>
                 </div>
 
-                <div class="kpi-grid kpi-grid-4">
+                <div class="kpi-grid kpi-grid-5">
                   <div class="card kpi-card">
                     <span class="kpi-label">Valor de Venda</span>
                     <span class="kpi-value t-digit-group" id="finSalesTotal">R$ 0,00</span>
@@ -4122,9 +4125,14 @@
                     <span class="kpi-sub">Custo dos vendidos</span>
                   </div>
                   <div class="card kpi-card">
-                    <span class="kpi-label">Despesas, Comissões e Baixas</span>
+                    <span class="kpi-label">Despesas e Comissões</span>
                     <span class="kpi-value text-danger t-digit-group" id="finExpensesTotal">R$ 0,00</span>
-                    <span class="kpi-sub" id="finExpensesSub">Gastos + comissões</span>
+                    <span class="kpi-sub" id="finExpensesSub">Despesas + comissões</span>
+                  </div>
+                  <div class="card kpi-card">
+                    <span class="kpi-label">Baixas do Estoque</span>
+                    <span class="kpi-value text-warning t-digit-group" id="finWriteoffsTotal">R$ 0,00</span>
+                    <span class="kpi-sub">Custo dos produtos baixados</span>
                   </div>
                   <div class="card kpi-card">
                     <span class="kpi-label">Lucro Líquido Real</span>
@@ -9626,9 +9634,10 @@
 
       setDigits(document.getElementById('finSalesTotal'), formatBRL(fin.salesTotal));
       setDigits(document.getElementById('finCostTotal'), formatBRL(fin.costTotal));
-      setDigits(document.getElementById('finExpensesTotal'), formatBRL(fin.expTotal + fin.commissionsTotal + fin.woTotal));
+      setDigits(document.getElementById('finExpensesTotal'), formatBRL(fin.expTotal + fin.commissionsTotal));
       document.getElementById('finExpensesSub').textContent =
-        `Gastos ${formatBRL(fin.expTotal)} • Comiss. ${formatBRL(fin.commissionsTotal)} • Baixas ${formatBRL(fin.woTotal)}`;
+        `Despesas ${formatBRL(fin.expTotal)} • Comissões ${formatBRL(fin.commissionsTotal)}`;
+      setDigits(document.getElementById('finWriteoffsTotal'), formatBRL(fin.woTotal));
       setDigits(document.getElementById('finNetProfit'), formatBRL(fin.netProfit));
       document.getElementById('finMarginText').textContent = `Margem: ${fin.margin}%`;
 
