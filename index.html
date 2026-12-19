@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#141513" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#f8f7f2" media="(prefers-color-scheme: light)" />
   <meta name="application-name" content="Hend Drinks" />
@@ -183,6 +183,7 @@
       transition: background-color 0.25s ease, color 0.25s ease;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      overflow-x: clip;
       overscroll-behavior-y: none;
     }
 
@@ -2995,7 +2996,12 @@
       max-height: 90vh;
       overflow-y: auto;
       animation: modalIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
     }
+    .modal-box > * { flex-shrink: 0; }
     .modal-backdrop.is-closing .modal-box { animation: modalOut 0.18s ease forwards; }
     .modal-inner {
       width: 100%;
@@ -3379,7 +3385,7 @@
        ========================================================================= -->
   <section id="loginScreen">
     <div class="login-theme-wrap">
-      <div class="glass-surface" data-glass data-width="auto" data-height="auto" data-border-radius="999" data-distortion-scale="-110" data-background-opacity="0.14">
+      <div class="glass-surface" data-glass data-width="auto" data-height="auto" data-border-radius="999" data-distortion-scale="-110">
         <button type="button" class="login-theme-toggle" onclick="cycleTheme()" title="Alternar tema">
           <span class="theme-icon-slot"></span>
           <span class="theme-label-slot">Auto</span>
@@ -3481,7 +3487,7 @@
         </div>
 
         <div id="emailLoginWrap" class="email-login-wrap hidden">
-          <div class="glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="16" data-distortion-scale="-130" data-background-opacity="0.1">
+          <div class="glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="16" data-distortion-scale="-130">
             <form id="emailLoginForm" class="email-login-form" onsubmit="submitEmailAuth(event)">
               <div class="auth-mode-tabs">
                 <button type="button" id="authTabLogin" class="auth-mode-btn active" onclick="setAuthMode('login')">Entrar</button>
@@ -3516,7 +3522,7 @@
        ========================================================================= -->
   <section id="pendingApprovalScreen" class="hidden">
     <div class="pending-stage">
-      <div class="glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="24" data-distortion-scale="-140" data-background-opacity="0.16">
+      <div class="glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="24" data-distortion-scale="-140">
         <div class="pending-card-inner">
           <div class="pending-icon-ring">
             <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -3540,7 +3546,7 @@
        ========================================================================= -->
   <div id="appShell" class="app-shell hidden">
     <div class="top-header-wrap">
-      <header class="glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="20" data-distortion-scale="-140" data-background-opacity="0.12">
+      <header class="glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="20" data-distortion-scale="-140">
         <div class="top-header-inner">
           <div class="top-brand-slot">
             <div class="top-logo-slot">
@@ -3580,7 +3586,7 @@
 
           <!-- ==================== ABA: VENDAS (PRINCIPAL / CENTRO) ==================== -->
           <section id="tab-vendas" class="tab-view">
-            <div id="salesDailyGoalCard" class="glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="16" data-distortion-scale="-140" data-background-opacity="0.1" style="margin-bottom:14px;">
+            <div id="salesDailyGoalCard" class="glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="16" data-distortion-scale="-140" style="margin-bottom:14px;">
               <div class="goal-bar-inner">
                 <div class="goal-header">
                   <span style="display:inline-flex; align-items:center; gap:5px;">
@@ -3831,7 +3837,7 @@
               </div>
 
               <div class="fin-subtabs-wrap">
-                <div class="glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="15" data-distortion-scale="-130" data-background-opacity="0.12">
+                <div class="glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="15" data-distortion-scale="-130">
                   <div class="fin-subtabs" id="finSubtabs" data-active="overview">
                     <div class="fin-subtab-pill" aria-hidden="true"></div>
                     <button type="button" class="fin-subtab-btn active" data-fin-sub="overview" onclick="switchFinSubTab('overview')">
@@ -4018,12 +4024,12 @@
                         <div class="donut-box">
                           <svg class="donut-svg" viewBox="0 0 160 160">
                             <circle cx="80" cy="80" r="60" fill="none" stroke="var(--glass-donut-track)" stroke-width="19" />
-                            <circle class="donut-seg" id="donutSeg-Pix" cx="80" cy="80" r="60" stroke="#58cc02" data-pay="Pix" />
-                            <circle class="donut-seg" id="donutSeg-Pix Parcelado" cx="80" cy="80" r="60" stroke="#10b981" data-pay="Pix Parcelado" />
-                            <circle class="donut-seg" id="donutSeg-Cartão de Crédito" cx="80" cy="80" r="60" stroke="#3b82f6" data-pay="Cartão de Crédito" />
-                            <circle class="donut-seg" id="donutSeg-Cartão de Débito" cx="80" cy="80" r="60" stroke="#06b6d4" data-pay="Cartão de Débito" />
-                            <circle class="donut-seg" id="donutSeg-Dinheiro" cx="80" cy="80" r="60" stroke="#f59e0b" data-pay="Dinheiro" />
-                            <circle class="donut-seg" id="donutSeg-Fiado" cx="80" cy="80" r="60" stroke="#a855f7" data-pay="Fiado" />
+                            <circle class="donut-seg" id="donutSeg-pix" cx="80" cy="80" r="60" stroke="#58cc02" data-pay="Pix" />
+                            <circle class="donut-seg" id="donutSeg-pix-parcelado" cx="80" cy="80" r="60" stroke="#10b981" data-pay="Pix Parcelado" />
+                            <circle class="donut-seg" id="donutSeg-cartao-de-credito" cx="80" cy="80" r="60" stroke="#3b82f6" data-pay="Cartão de Crédito" />
+                            <circle class="donut-seg" id="donutSeg-cartao-de-debito" cx="80" cy="80" r="60" stroke="#06b6d4" data-pay="Cartão de Débito" />
+                            <circle class="donut-seg" id="donutSeg-dinheiro" cx="80" cy="80" r="60" stroke="#f59e0b" data-pay="Dinheiro" />
+                            <circle class="donut-seg" id="donutSeg-fiado" cx="80" cy="80" r="60" stroke="#a855f7" data-pay="Fiado" />
                           </svg>
                           <div class="donut-medallion">
                             <div class="donut-pct"><span class="t-digit-group" id="donutCenterPct">0</span>%</div>
@@ -4062,7 +4068,7 @@
               <button type="button" class="btn btn-outline btn-sm" onclick="loadTeamProfiles(true)">Atualizar</button>
             </div>
 
-            <div class="glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="16" data-distortion-scale="-140" data-background-opacity="0.1" style="margin-bottom:10px;">
+            <div class="glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="16" data-distortion-scale="-140" style="margin-bottom:10px;">
               <div style="width:100%; padding:13px 16px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
                 <div>
                   <div style="font-size:0.7rem; color:var(--text-secondary); font-weight:600;">Lucro Líquido Disponível</div>
@@ -4273,7 +4279,7 @@
 
     <!-- Ilha Flutuante Inferior Estilo macOS Dock em Liquid Glass -->
     <div class="dock-wrap">
-      <nav class="glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="26" data-distortion-scale="-160" data-background-opacity="0.14" aria-label="Navegação principal">
+      <nav class="glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="26" data-distortion-scale="-160" aria-label="Navegação principal">
         <div class="dock-grid" id="dockGrid">
           <div class="dock-indicator" id="dockIndicator" aria-hidden="true"></div>
 
@@ -4311,7 +4317,7 @@
        MODAIS
        ========================================================================= -->
   <div id="modalCartDrawer" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('modalCartDrawer')">
-    <div class="modal-box glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="22" data-distortion-scale="-140" data-background-opacity="0.18">
+    <div class="modal-box glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="22" data-distortion-scale="-140">
       <div class="modal-inner">
         <div class="modal-header" style="flex-wrap:wrap;">
           <div style="display:flex; align-items:center; gap:8px;">
@@ -4360,7 +4366,7 @@
         <div id="cartInstallmentsWrap" class="installments-box hidden">
           <div class="form-group" style="margin-bottom:0;">
             <label class="form-label" for="cartInstallments" id="cartInstallmentsLabel">Parcelamento</label>
-            <select id="cartInstallments" class="form-select" onchange="updateInstallmentPreview()">
+            <select id="cartInstallments" class="form-select" onchange="updateInstallmentPreview(); saveActiveSaleDraft();">
               <option value="1">1x (À vista)</option>
               <option value="2">2x</option>
               <option value="3">3x</option>
@@ -4399,7 +4405,7 @@
 
   <!-- Modal: Novo / Editar Produto -->
   <div id="modalProduct" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('modalProduct')">
-    <div class="modal-box glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="20" data-distortion-scale="-130" data-background-opacity="0.16">
+    <div class="modal-box glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="20" data-distortion-scale="-130">
       <div class="modal-inner">
         <div class="modal-header">
           <h3 class="modal-title" id="modalProductTitle">Novo Produto</h3>
@@ -4465,7 +4471,7 @@
 
   <!-- Modal: Repor Estoque Rápido -->
   <div id="modalRestock" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('modalRestock')">
-    <div class="modal-box glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="20" data-distortion-scale="-130" data-background-opacity="0.16">
+    <div class="modal-box glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="20" data-distortion-scale="-130">
       <div class="modal-inner">
         <div class="modal-header">
           <h3 class="modal-title">Repor Estoque</h3>
@@ -4502,7 +4508,7 @@
 
   <!-- Modal: Baixa / Consumo no Estoque -->
   <div id="modalWriteoff" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('modalWriteoff')">
-    <div class="modal-box glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="20" data-distortion-scale="-130" data-background-opacity="0.16">
+    <div class="modal-box glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="20" data-distortion-scale="-130">
       <div class="modal-inner">
         <div class="modal-header">
           <h3 class="modal-title">Registrar Baixa / Consumo</h3>
@@ -4544,7 +4550,7 @@
 
   <!-- Modal: Nova Despesa -->
   <div id="modalExpense" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('modalExpense')">
-    <div class="modal-box glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="20" data-distortion-scale="-130" data-background-opacity="0.16">
+    <div class="modal-box glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="20" data-distortion-scale="-130">
       <div class="modal-inner">
         <div class="modal-header">
           <h3 class="modal-title">Lançar Despesa</h3>
@@ -4578,7 +4584,7 @@
 
   <!-- Modal: Zerar Sistema -->
   <div id="modalReset" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('modalReset')">
-    <div class="modal-box glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="20" data-distortion-scale="-130" data-background-opacity="0.16">
+    <div class="modal-box glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="20" data-distortion-scale="-130">
       <div class="modal-inner">
         <div class="modal-header">
           <h3 class="modal-title">Zerar Dados do Sistema</h3>
@@ -4599,7 +4605,7 @@
 
   <!-- Modal: Confirmar Restauração de Backup (.json) -->
   <div id="modalImportBackup" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('modalImportBackup')">
-    <div class="modal-box glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="20" data-distortion-scale="-130" data-background-opacity="0.16">
+    <div class="modal-box glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="20" data-distortion-scale="-130">
       <div class="modal-inner">
         <div class="modal-header">
           <h3 class="modal-title">Restaurar Backup (.json)</h3>
@@ -4642,7 +4648,7 @@
 
   <!-- Overlay de Confirmação com Animação Success Check -->
   <div id="successCheckOverlay" class="success-overlay hidden" role="status" aria-live="polite">
-    <div class="success-overlay-card glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="22" data-distortion-scale="-140" data-background-opacity="0.18">
+    <div class="success-overlay-card glass-surface" data-glass data-width="100%" data-height="auto" data-border-radius="22" data-distortion-scale="-140">
       <div class="success-overlay-inner">
         <div class="t-check" id="successCheckAnim">
           <svg viewBox="0 0 52 52">
@@ -4679,7 +4685,10 @@
       SESSION: 'hend_drinks_session_v4',
       TAB: 'hend_drinks_active_tab_v4',
       THEME: 'hend_drinks_theme_v4',
-      ACTIVE_SALE: 'hend_drinks_active_sale_v2'
+      ACTIVE_SALE: 'hend_drinks_active_sale_v2',
+      PROFILE_CACHE: 'hend_drinks_profile_cache_v1',
+      APPEARANCE: 'hend_drinks_local_appearance_v1',
+      PENDING_SYNC: 'hend_drinks_pending_sync_v1'
     };
 
     const MAX_IMAGE_BYTES = 30 * 1024 * 1024; // 30 MB
@@ -4726,12 +4735,17 @@
     let authMode = 'login';
     let isHandlingAuth = false;
     let lastLocalSaveAt = 0;
-    let hasPendingCloudSync = false;
+    let hasPendingCloudSync = (() => { try { return localStorage.getItem(KEYS.PENDING_SYNC) === '1'; } catch (e) { return false; } })();
+    let cloudVersion = 0;
+    let specularOptionSets = [];
+    let syncChain = Promise.resolve();
+    let isSavingRestock = false;
+    let isSavingWriteoff = false;
+    let isSavingExpense = false;
     let realtimeChannel = null;
 
     let cart = [];
     let pdvUnit = 'lata';
-    let pdvBrandFilter = 'all';
     let pdvDrawerOpen = false;
     let pdvFilters = {
       search: '',
@@ -4784,7 +4798,7 @@
     }
 
     function isAdminUser() {
-      if (!currentUserProfile) return true;
+      if (!currentUserProfile) return false;
       return currentUserProfile.role === 'admin' && currentUserProfile.approval_status === 'approved';
     }
 
@@ -4794,6 +4808,11 @@
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '')
         .trim();
+    }
+
+    function hasWordAlias(text, alias) {
+      const esc = String(alias).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return new RegExp(`(^|[^a-z0-9])${esc}($|[^a-z0-9])`).test(text);
     }
 
     function extractProductBrand(prodOrName) {
@@ -4815,7 +4834,7 @@
 
       const lower = normalizeSearchText(clean);
       for (const entry of KNOWN_BRANDS) {
-        if (entry.aliases.some(alias => lower.includes(alias))) {
+        if (entry.aliases.some(alias => hasWordAlias(lower, alias))) {
           return entry.label;
         }
       }
@@ -5112,54 +5131,31 @@
       }
     }
 
-    async function fetchOrCreateUserProfile(user) {
-      const fallbackName =
-        user?.user_metadata?.full_name ||
-        user?.user_metadata?.name ||
-        (user?.email ? user.email.split('@')[0] : 'Administrador');
+    function newId(prefix) {
+      const cryptoApi = window.crypto;
+      const unique = cryptoApi && typeof cryptoApi.randomUUID === 'function'
+        ? cryptoApi.randomUUID()
+        : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+      return `${prefix}_${unique}`;
+    }
 
-      if (!supabaseClient || !user) {
-        return {
-          id: user?.id || 'local-admin',
-          email: user?.email || '',
-          full_name: fallbackName,
-          avatar_url: user?.user_metadata?.avatar_url || '',
-          role: 'admin',
-          approval_status: 'approved',
-          commission_pct: 0
-        };
-      }
-
+    function cacheProfile(profile) {
       try {
-        const { data: rpcData, error: rpcErr } = await supabaseClient.rpc('ensure_my_profile');
-        if (!rpcErr && rpcData) {
-          return rpcData;
+        if (profile && profile.approval_status === 'approved') {
+          localStorage.setItem(KEYS.PROFILE_CACHE, JSON.stringify(profile));
         }
       } catch (e) {}
+    }
 
+    function readCachedProfile(userId) {
       try {
-        const { data: existing } = await supabaseClient
-          .from('profiles')
-          .select('*')
-          .eq('id', user.id)
-          .maybeSingle();
-
-        if (existing) return existing;
-
-        const { data: inserted } = await supabaseClient
-          .from('profiles')
-          .upsert({
-            id: user.id,
-            email: user.email,
-            full_name: fallbackName,
-            avatar_url: user?.user_metadata?.avatar_url || null
-          })
-          .select()
-          .single();
-
-        if (inserted) return inserted;
+        const cached = JSON.parse(localStorage.getItem(KEYS.PROFILE_CACHE) || 'null');
+        if (cached && cached.id === userId && cached.approval_status === 'approved') return cached;
       } catch (e) {}
+      return null;
+    }
 
+    function pendingProfileFor(user, fallbackName) {
       return {
         id: user.id,
         email: user.email || '',
@@ -5171,12 +5167,162 @@
       };
     }
 
+    async function fetchOrCreateUserProfile(user) {
+      const fallbackName =
+        user?.user_metadata?.full_name ||
+        user?.user_metadata?.name ||
+        (user?.email ? user.email.split('@')[0] : 'Usuário');
+
+      if (!user) {
+        return { id: '', email: '', full_name: 'Usuário', avatar_url: '', role: 'seller', approval_status: 'pending', commission_pct: 0 };
+      }
+
+      // Sem cliente Supabase não existe login: nunca conceder ADM por falta de dados
+      if (!supabaseClient) return pendingProfileFor(user, fallbackName);
+
+      try {
+        const { data: rpcData, error: rpcErr } = await supabaseClient.rpc('ensure_my_profile');
+        if (!rpcErr && rpcData) {
+          cacheProfile(rpcData);
+          return rpcData;
+        }
+      } catch (e) {}
+
+      try {
+        const { data: existing, error: selErr } = await supabaseClient
+          .from('profiles')
+          .select('*')
+          .eq('id', user.id)
+          .maybeSingle();
+        if (selErr) throw selErr;
+        if (existing) {
+          cacheProfile(existing);
+          return existing;
+        }
+
+        const { data: inserted, error: insErr } = await supabaseClient
+          .from('profiles')
+          .upsert({
+            id: user.id,
+            email: user.email,
+            full_name: fallbackName,
+            avatar_url: user?.user_metadata?.avatar_url || null
+          })
+          .select()
+          .single();
+        if (insErr) throw insErr;
+        if (inserted) {
+          cacheProfile(inserted);
+          return inserted;
+        }
+      } catch (e) {
+        // Falha temporária (rede/servidor): mantém o último perfil aprovado deste usuário,
+        // assim um ADM não é jogado na tela de espera por causa de uma queda de internet
+        const cached = readCachedProfile(user.id);
+        if (cached) return { ...cached, offline: true };
+      }
+
+      return pendingProfileFor(user, fallbackName);
+    }
+
+    function setPendingSync(value) {
+      hasPendingCloudSync = !!value;
+      try {
+        if (hasPendingCloudSync) localStorage.setItem(KEYS.PENDING_SYNC, '1');
+        else localStorage.removeItem(KEYS.PENDING_SYNC);
+      } catch (e) {}
+    }
+
+    function sanitizeRecords(list, isValid) {
+      if (!Array.isArray(list)) return [];
+      return list.filter(item => item && typeof item === 'object' && !Array.isArray(item) && (!isValid || isValid(item)));
+    }
+
+    function buildStateFromPayload(payload) {
+      const def = getDefaultState();
+      const src = payload && typeof payload === 'object' ? payload : {};
+      return {
+        settings: { ...def.settings, ...(src.settings && typeof src.settings === 'object' ? src.settings : {}) },
+        products: normalizeProducts(src.products),
+        sales: sanitizeRecords(src.sales, sale => Array.isArray(sale.items)),
+        expenses: sanitizeRecords(src.expenses),
+        writeoffs: sanitizeRecords(src.writeoffs)
+      };
+    }
+
+    function saleStamp(sale) {
+      return Math.max(Number(sale.date) || 0, Number(sale.paidAt) || 0, Number(sale.cancelledAt) || 0);
+    }
+
+    // Junta o estado da nuvem (remote) com o que este aparelho ainda não salvou (local).
+    // Vendas, despesas e baixas são unidas por ID; o estoque é recalculado para os
+    // movimentos locais que a nuvem ainda não tem.
+    function mergeStates(localInput, remoteInput) {
+      const L = buildStateFromPayload(localInput);
+      const R = buildStateFromPayload(remoteInput);
+      const admin = isAdminUser();
+
+      const products = R.products.map(p => ({ ...p }));
+      const productById = new Map(products.map(p => [p.id, p]));
+      L.products.forEach(lp => {
+        if (!productById.has(lp.id)) {
+          const copy = { ...lp };
+          products.push(copy);
+          productById.set(copy.id, copy);
+        }
+      });
+      const adjustStock = (productId, delta) => {
+        const prod = productById.get(productId);
+        if (prod) prod.stock = Math.max(0, (Number(prod.stock) || 0) + delta);
+      };
+
+      const salesById = new Map(R.sales.map(s => [s.id, s]));
+      L.sales.forEach(ls => {
+        const rs = salesById.get(ls.id);
+        const localCancelled = (ls.status || 'confirmada') === 'cancelada';
+        if (!rs) {
+          salesById.set(ls.id, ls);
+          if (!localCancelled) (ls.items || []).forEach(it => adjustStock(it.productId, -(Number(it.qtyUnits) || 0)));
+          return;
+        }
+        if (saleStamp(ls) > saleStamp(rs)) {
+          salesById.set(ls.id, ls);
+          const remoteWasPending = (rs.status || 'confirmada') === 'pendente';
+          if (localCancelled && remoteWasPending) {
+            (ls.items || []).forEach(it => adjustStock(it.productId, Number(it.qtyUnits) || 0));
+          }
+        }
+      });
+      const sales = Array.from(salesById.values()).sort((a, b) => saleStamp(b) - saleStamp(a));
+
+      const expenseById = new Map(R.expenses.map(e => [e.id, e]));
+      L.expenses.forEach(le => { if (!expenseById.has(le.id)) expenseById.set(le.id, le); });
+      const expenses = Array.from(expenseById.values()).sort((a, b) => (Number(b.date) || 0) - (Number(a.date) || 0));
+
+      const writeoffById = new Map(R.writeoffs.map(w => [w.id, w]));
+      L.writeoffs.forEach(lw => {
+        if (!writeoffById.has(lw.id)) {
+          writeoffById.set(lw.id, lw);
+          adjustStock(lw.productId, -(Number(lw.qty) || 0));
+        }
+      });
+      const writeoffs = Array.from(writeoffById.values()).sort((a, b) => (Number(b.date) || 0) - (Number(a.date) || 0));
+
+      return {
+        settings: admin ? { ...R.settings, ...L.settings } : R.settings,
+        products,
+        sales,
+        expenses,
+        writeoffs
+      };
+    }
+
     async function pullFromSupabase() {
       if (!supabaseClient || !currentAuthUser) return;
       try {
         const { data, error } = await supabaseClient
           .from('hend_state')
-          .select('payload')
+          .select('payload, version')
           .eq('id', 'main')
           .maybeSingle();
 
@@ -5186,20 +5332,18 @@
         }
 
         if (data?.payload && typeof data.payload === 'object') {
-          const def = getDefaultState();
-          const p = data.payload;
-          state = {
-            settings: { ...def.settings, ...(p.settings || {}) },
-            products: normalizeProducts(p.products),
-            sales: Array.isArray(p.sales) ? p.sales : [],
-            expenses: Array.isArray(p.expenses) ? p.expenses : [],
-            writeoffs: Array.isArray(p.writeoffs) ? p.writeoffs : []
-          };
+          const remote = buildStateFromPayload(data.payload);
+          cloudVersion = Number(data.version) || 0;
+          state = hasPendingCloudSync ? mergeStates(state, remote) : remote;
           saveState(true);
           applyAppearance();
           refreshDynamicLogos();
           renderAll();
-          updateCloudBadges('Sincronizado', true);
+          if (hasPendingCloudSync) {
+            syncToSupabase(false);
+          } else {
+            updateCloudBadges('Sincronizado', true);
+          }
         } else {
           await syncToSupabase(false);
         }
@@ -5208,14 +5352,23 @@
       }
     }
 
-    async function syncToSupabase(showFeedback = false) {
+    // Todas as gravações na nuvem passam por uma fila, para nunca rodarem em paralelo
+    function syncToSupabase(showFeedback = false) {
+      syncChain = syncChain.then(() => runCloudSync(showFeedback)).catch(() => {});
+      return syncChain;
+    }
+
+    async function runCloudSync(showFeedback = false) {
       if (!supabaseClient || !currentAuthUser) {
         if (showFeedback) showToast('Modo local ativo.', true);
         return;
       }
 
+      // Marca como pendente ANTES de qualquer chamada de rede: se o app fechar agora,
+      // o próximo início mescla estes dados em vez de sobrescrevê-los
+      setPendingSync(true);
+
       if (!navigator.onLine) {
-        hasPendingCloudSync = true;
         updateCloudBadges('Aguardando Internet', false);
         if (showFeedback) showToast('Sem conexão com a internet. Sincronizará automaticamente ao reconectar.', true);
         return;
@@ -5223,31 +5376,61 @@
 
       updateCloudBadges('Sincronizando...', true);
       try {
-        const { error } = await supabaseClient
-          .from('hend_state')
-          .upsert(
-            {
-              id: 'main',
-              owner_id: currentAuthUser.id,
-              payload: state
-            },
-            { onConflict: 'id' }
-          );
+        for (let attempt = 0; attempt < 4; attempt++) {
+          const expectedVersion = cloudVersion;
+          const nextVersion = expectedVersion + 1;
 
-        if (error) {
-          hasPendingCloudSync = true;
-          updateCloudBadges('Erro na Nuvem', false);
-          if (showFeedback) showToast('Erro ao sincronizar: ' + error.message, true);
-          return;
+          // Só grava se a versão na nuvem ainda for a que este aparelho conhece
+          const { data: updatedRows, error: updateErr } = await supabaseClient
+            .from('hend_state')
+            .update({ owner_id: currentAuthUser.id, payload: state, version: nextVersion })
+            .eq('id', 'main')
+            .eq('version', expectedVersion)
+            .select('version');
+          if (updateErr) throw updateErr;
+
+          if (Array.isArray(updatedRows) && updatedRows.length > 0) {
+            cloudVersion = Math.max(cloudVersion, nextVersion);
+            setPendingSync(false);
+            updateCloudBadges('Sincronizado', true);
+            if (showFeedback) showToast('Dados sincronizados com a nuvem!');
+            return;
+          }
+
+          const { data: remoteRow, error: readErr } = await supabaseClient
+            .from('hend_state')
+            .select('payload, version')
+            .eq('id', 'main')
+            .maybeSingle();
+          if (readErr) throw readErr;
+
+          if (!remoteRow) {
+            const { error: insertErr } = await supabaseClient
+              .from('hend_state')
+              .insert({ id: 'main', owner_id: currentAuthUser.id, payload: state, version: 1 });
+            if (insertErr) continue; // outro aparelho criou a linha ao mesmo tempo: tenta de novo
+            cloudVersion = Math.max(cloudVersion, 1);
+            setPendingSync(false);
+            updateCloudBadges('Sincronizado', true);
+            if (showFeedback) showToast('Dados sincronizados com a nuvem!');
+            return;
+          }
+
+          const remoteVersion = Number(remoteRow.version) || 0;
+          if (remoteVersion === expectedVersion) {
+            // A versão não mudou e mesmo assim nada foi gravado: a nuvem recusou a escrita
+            throw new Error('a nuvem recusou o salvamento (verifique as permissões)');
+          }
+
+          // Conflito real: outro aparelho salvou antes. Mescla e tenta de novo.
+          cloudVersion = remoteVersion;
+          state = mergeStates(state, remoteRow.payload || {});
+          saveState(true);
         }
-
-        hasPendingCloudSync = false;
-        updateCloudBadges('Sincronizado', true);
-        if (showFeedback) showToast('Dados sincronizados com a nuvem!');
+        throw new Error('conflito persistente, tente novamente');
       } catch (e) {
-        hasPendingCloudSync = true;
-        updateCloudBadges('Offline (Local)', false);
-        if (showFeedback) showToast('Falha na sincronização com a nuvem.', true);
+        updateCloudBadges(navigator.onLine ? 'Erro na Nuvem' : 'Offline (Local)', false);
+        if (showFeedback) showToast('Erro ao sincronizar: ' + (e?.message || 'tente novamente'), true);
       }
     }
 
@@ -5260,21 +5443,19 @@
             'postgres_changes',
             { event: '*', schema: 'public', table: 'hend_state', filter: 'id=eq.main' },
             payload => {
-              if (Date.now() - lastLocalSaveAt < 1800) return;
-              const nextPayload = payload?.new?.payload;
-              if (!nextPayload || typeof nextPayload !== 'object') return;
-              const def = getDefaultState();
-              state = {
-                settings: { ...def.settings, ...(nextPayload.settings || {}) },
-                products: normalizeProducts(nextPayload.products),
-                sales: Array.isArray(nextPayload.sales) ? nextPayload.sales : [],
-                expenses: Array.isArray(nextPayload.expenses) ? nextPayload.expenses : [],
-                writeoffs: Array.isArray(nextPayload.writeoffs) ? nextPayload.writeoffs : []
-              };
+              const row = payload?.new;
+              if (!row || !row.payload || typeof row.payload !== 'object') return;
+              const remoteVersion = Number(row.version) || 0;
+              // Versão igual ou menor = eco do nosso próprio salvamento (ou atrasado): ignora
+              if (remoteVersion <= cloudVersion) return;
+              const remote = buildStateFromPayload(row.payload);
+              cloudVersion = remoteVersion;
+              state = hasPendingCloudSync ? mergeStates(state, remote) : remote;
               saveState(true);
               applyAppearance();
               renderAll();
-              updateCloudBadges('Sincronizado', true);
+              if (hasPendingCloudSync) syncToSupabase(false);
+              else updateCloudBadges('Sincronizado', true);
             }
           )
           .on(
@@ -5368,9 +5549,10 @@
       try {
         const { blob, dataUrl } = await cropImageSquareToBlob(file, 1080, 0.85);
         let finalUrl = dataUrl;
-        if (blob && supabaseClient) {
+        if (supabaseClient) {
           const uploadedUrl = await uploadBlobToSupabase(blob, 'products');
-          if (uploadedUrl) finalUrl = uploadedUrl;
+          if (!uploadedUrl) throw new Error('Falha no envio da imagem');
+          finalUrl = uploadedUrl;
         }
         pendingProductImageDataUrl = finalUrl;
         if (previewEl) {
@@ -5407,7 +5589,7 @@
     }
 
     function renderProfileAvatars() {
-      const avatarUrl = currentUserProfile?.avatar_url || state.settings.avatar || '';
+      const avatarUrl = currentUserProfile?.avatar_url || '';
       const displayName = currentUserProfile?.full_name || state.settings.companyName || 'HD';
       const initials = displayName
         .split(/\s+/)
@@ -5446,19 +5628,19 @@
       try {
         const { blob, dataUrl } = await cropImageSquareToBlob(file, 512, 0.86);
         let finalUrl = dataUrl;
-        if (blob && supabaseClient) {
+        // Com nuvem configurada, a foto precisa subir: nunca guarda base64 no estado
+        if (supabaseClient && currentAuthUser) {
           const uploadedUrl = await uploadBlobToSupabase(blob, 'avatars');
-          if (uploadedUrl) finalUrl = uploadedUrl;
+          if (!uploadedUrl) throw new Error('Falha no envio da foto');
+          finalUrl = uploadedUrl;
         }
-
-        state.settings.avatar = finalUrl;
         if (currentUserProfile) {
           currentUserProfile.avatar_url = finalUrl;
-          if (supabaseClient && currentUserProfile.id && currentUserProfile.id !== 'local-admin') {
-            await supabaseClient.from('profiles').update({ avatar_url: finalUrl }).eq('id', currentUserProfile.id);
+          if (supabaseClient && currentUserProfile.id) {
+            const { error: avatarErr } = await supabaseClient.from('profiles').update({ avatar_url: finalUrl }).eq('id', currentUserProfile.id);
+            if (avatarErr) throw avatarErr;
           }
         }
-        if (isAdminUser()) saveState();
         renderProfileAvatars();
         showToast('Foto de perfil atualizada!');
       } catch (err) {
@@ -5474,14 +5656,16 @@
     }
 
     async function removeAvatar() {
-      state.settings.avatar = '';
       if (currentUserProfile) {
         currentUserProfile.avatar_url = '';
-        if (supabaseClient && currentUserProfile.id && currentUserProfile.id !== 'local-admin') {
-          await supabaseClient.from('profiles').update({ avatar_url: null }).eq('id', currentUserProfile.id);
+        if (supabaseClient && currentUserProfile.id) {
+          const { error: removeErr } = await supabaseClient.from('profiles').update({ avatar_url: null }).eq('id', currentUserProfile.id);
+          if (removeErr) {
+            showToast('Não foi possível remover a foto.', true);
+            return;
+          }
         }
       }
-      if (isAdminUser()) saveState();
       renderProfileAvatars();
       showToast('Foto de perfil removida.');
     }
@@ -5492,7 +5676,8 @@
     function swapText(el, newText) {
       if (!el || el.textContent === newText) return;
       el.classList.add('is-exit');
-      setTimeout(() => {
+      clearTimeout(el._swapTimer);
+      el._swapTimer = setTimeout(() => {
         el.textContent = newText;
         el.classList.remove('is-exit');
         el.classList.add('is-enter-start');
@@ -5775,11 +5960,15 @@
         document.querySelectorAll('[data-glass]').forEach(el => {
           if (!el._glass) el._glass = new SurfaceInstance(el);
         });
+        window.addEventListener('orientationchange', () => {
+          requestAnimationFrame(() => updateDockIndicator(activeTabId));
+        }, { passive: true });
         let winResizeTimer = null;
         window.addEventListener('resize', () => {
           clearTimeout(winResizeTimer);
           winResizeTimer = setTimeout(() => {
             instances.forEach(inst => inst.update({ force: true }));
+            updateDockIndicator(activeTabId);
           }, 180);
         }, { passive: true });
       }
@@ -5790,6 +5979,42 @@
     /* =========================================================================
        MOTOR SPECULAR BUTTON (WEBGL2 RIM LIGHT + FALLBACK SEGURO)
        ========================================================================= */
+    function hexToRgbArr(hex) {
+      const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '').trim());
+      if (!m) return null;
+      const n = parseInt(m[1], 16);
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    }
+
+    function mixHex(hex, target, t) {
+      const a = hexToRgbArr(hex);
+      const b = hexToRgbArr(target);
+      if (!a || !b) return hex;
+      const c = a.map((v, i) => Math.round(v + (b[i] - v) * t));
+      return '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
+    }
+
+    function specRgbArr(hex, fallback) {
+      const rgb = hexToRgbArr(hex);
+      return rgb ? rgb.map(v => v / 255) : fallback;
+    }
+
+    function syncSpecularTint(accent) {
+      if (!hexToRgbArr(accent)) return;
+      const lineColor = mixHex(accent, '#ffffff', 0.55);
+      const baseColor = mixHex(accent, '#000000', 0.45);
+      specularOptionSets.forEach(o => { o.lineColor = lineColor; o.baseColor = baseColor; });
+    }
+
+    // Aparência pessoal do vendedor (deste aparelho) sobre as configurações globais da empresa
+    function effectiveSettings() {
+      const base = state.settings;
+      if (isAdminUser()) return base;
+      let local = {};
+      try { local = JSON.parse(localStorage.getItem(KEYS.APPEARANCE) || '{}') || {}; } catch (e) {}
+      return { ...base, ...local };
+    }
+
     const SpecularButtonEngine = (() => {
       const VS = `#version 300 es
         in vec2 aPos;
@@ -5954,8 +6179,8 @@
           gl.uniform2f(uPointer, stateSpec.px, stateSpec.py);
           gl.uniform1f(uHover, stateSpec.hover);
           gl.uniform1f(uTime, now * 0.001 * (opts.speed || 0.45));
-          gl.uniform3f(uLineColor, 0.78, 1.0, 0.55);
-          gl.uniform3f(uBaseColor, 0.25, 0.6, 0.0);
+          gl.uniform3f(uLineColor, ...specRgbArr(opts.lineColor, [0.78, 1.0, 0.55]));
+          gl.uniform3f(uBaseColor, ...specRgbArr(opts.baseColor, [0.25, 0.6, 0.0]));
           gl.uniform1f(uIntensity, opts.intensity || 1.1);
           gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
           stateSpec.rafId = requestAnimationFrame(frame);
@@ -6113,6 +6338,8 @@
         selectEl.parentNode.insertBefore(wrap, selectEl);
         wrap.appendChild(selectEl);
         selectEl.classList.add('custom-select-native');
+        selectEl.setAttribute('tabindex', '-1');
+        selectEl.setAttribute('aria-hidden', 'true');
 
         const trigger = document.createElement('button');
         trigger.type = 'button';
@@ -6184,8 +6411,8 @@
     function refreshDynamicLogos() {
       const dark = isDarkModeActive();
       const candidates = dark
-        ? [APP_CONFIG.assets.logoDark, APP_CONFIG.assets.logoLight, 'logo-escuro.png', 'logo-claro.png', 'logo.png']
-        : [APP_CONFIG.assets.logoLight, 'logo-claro.png', 'logo.png'];
+        ? [APP_CONFIG.assets.logoDark, APP_CONFIG.assets.logoLight, 'logo_escuro.png', 'logo_claro.png', 'logo.png']
+        : [APP_CONFIG.assets.logoLight, 'logo_claro.png', 'logo.png'];
 
       document.querySelectorAll('.logo-dynamic').forEach(img => {
         const fallbackSvg = img.parentElement.querySelector('.logo-fallback-svg');
@@ -6447,14 +6674,15 @@
     }
 
     function applyAppearance() {
-      const s = state.settings;
+      const s = effectiveSettings();
       const root = document.documentElement;
       root.style.setProperty('--app-font', `'${s.font}', -apple-system, BlinkMacSystemFont, sans-serif`);
       root.style.setProperty('--font-scale', s.fontSize);
       root.style.setProperty('--accent', s.accent);
-      root.style.setProperty('--accent-hover', s.accent);
+      root.style.setProperty('--accent-hover', mixHex(s.accent, '#000000', 0.12));
       root.style.setProperty('--accent-soft', hexToRgba(s.accent, 0.14));
       root.style.setProperty('--accent-text', s.accent === '#3b82f6' ? '#ffffff' : '#11180d');
+      syncSpecularTint(s.accent);
 
       const topName = document.getElementById('topCompanyName');
       if (topName) topName.textContent = s.companyName;
@@ -6467,8 +6695,16 @@
     }
 
     function updateAppearanceSetting(key, val) {
-      state.settings[key] = val;
-      if (isAdminUser()) saveState();
+      if (isAdminUser()) {
+        state.settings[key] = val;
+        saveState();
+      } else {
+        // Vendedor: aparência é pessoal deste aparelho e não altera os dados da empresa
+        let local = {};
+        try { local = JSON.parse(localStorage.getItem(KEYS.APPEARANCE) || '{}') || {}; } catch (e) {}
+        local[key] = val;
+        try { localStorage.setItem(KEYS.APPEARANCE, JSON.stringify(local)); } catch (e) {}
+      }
       applyAppearance();
       showToast('Aparência atualizada.');
     }
@@ -6722,18 +6958,51 @@
     }
 
     async function logout() {
-      if (supabaseClient) {
-        try { await supabaseClient.auth.signOut(); } catch (e) {}
+      if (hasPendingCloudSync && supabaseClient && currentAuthUser && navigator.onLine) {
+        await syncToSupabase(false);
       }
+      if (hasPendingCloudSync) {
+        showToast('Há alterações que ainda não foram salvas na nuvem. Conecte-se à internet antes de sair.', true);
+        return;
+      }
+      await performLocalSignOut({ remote: true, message: 'Você saiu da conta.' });
+    }
+
+    async function performLocalSignOut({ remote = true, message = '' } = {}) {
+      // Zera a identidade primeiro: o evento SIGNED_OUT do Supabase não repete este fluxo
       currentAuthUser = null;
       currentUserProfile = null;
+      teamProfiles = [];
       isHandlingAuth = false;
-      try { localStorage.removeItem(KEYS.SESSION); } catch (e) {}
+      cart = [];
+      cloudVersion = 0;
+
+      if (realtimeChannel && supabaseClient) {
+        try { await supabaseClient.removeChannel(realtimeChannel); } catch (e) {}
+      }
+      realtimeChannel = null;
+
+      if (remote && supabaseClient) {
+        try { await supabaseClient.auth.signOut(); } catch (e) {}
+      }
+
+      // Só apaga os dados locais se não houver nada pendente de envio à nuvem
+      if (!hasPendingCloudSync) {
+        state = getDefaultState();
+        try { localStorage.removeItem(KEYS.DATA); } catch (e) {}
+      }
+      try { clearActiveSaleDraft(); } catch (e) {}
+      try {
+        localStorage.removeItem(KEYS.SESSION);
+        localStorage.removeItem(KEYS.PROFILE_CACHE);
+      } catch (e) {}
+      try { renderAll(); } catch (e) {}
+
       document.getElementById('appShell').classList.add('hidden');
       document.getElementById('pendingApprovalScreen').classList.add('hidden');
       document.getElementById('loginScreen').classList.remove('hidden');
       document.getElementById('emailLoginWrap').classList.add('hidden');
-      showToast('Você saiu da conta.');
+      if (message) showToast(message);
     }
 
     function updateDockIndicator(tabId) {
@@ -6930,7 +7199,8 @@
       });
 
       const expTotal = (state.expenses || []).reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
-      const netProfit = salesTotal - costTotal - expTotal - commissionsTotal;
+      const woTotal = (state.writeoffs || []).reduce((sum, w) => sum + (Number(w.costValue) || 0), 0);
+      const netProfit = salesTotal - costTotal - expTotal - commissionsTotal - woTotal;
       const margin = salesTotal > 0 ? Math.round((netProfit / salesTotal) * 100) : 0;
 
       let stockCost = 0;
@@ -6975,7 +7245,6 @@
         isPdvOpen,
         cart: JSON.parse(JSON.stringify(cart)),
         pdvUnit,
-        pdvBrandFilter,
         cartPayment: document.getElementById('cartPayment')?.value || 'Pix',
         cartInstallments: document.getElementById('cartInstallments')?.value || '1',
         cartClient: document.getElementById('cartClient')?.value || '',
@@ -7033,7 +7302,6 @@
         document.getElementById('unitBtnFardo')?.classList.toggle('active', pdvUnit === 'fardo');
       }
       if (draft.pdvBrandFilter) {
-        pdvBrandFilter = draft.pdvBrandFilter;
         pdvFilters.brand = draft.pdvBrandFilter;
       }
 
@@ -7065,7 +7333,6 @@
 
     function cancelOngoingSale() {
       cart = [];
-      pdvBrandFilter = 'all';
       pdvFilters.brand = 'all';
       const clientEl = document.getElementById('cartClient');
       if (clientEl) clientEl.value = '';
@@ -7324,7 +7591,7 @@
         : 1;
       const client = (document.getElementById('cartClient')?.value || '').trim();
 
-      setTimeout(() => {
+      {
         let total = 0;
         let totalCost = 0;
         const saleItems = [];
@@ -7352,7 +7619,7 @@
         const now = Date.now();
 
         const newSale = {
-          id: 's' + now,
+          id: newId('s'),
           items: saleItems,
           total: Number(total.toFixed(2)),
           totalCost: Number(totalCost.toFixed(2)),
@@ -7389,12 +7656,16 @@
           swapText(btnText, 'Finalizar Venda');
           isFinalizingSale = false;
         }, 320);
-      }, 420);
+      }
     }
 
     function confirmFiadoSale(saleId) {
       const sale = state.sales.find(s => s.id === saleId);
       if (!sale || (sale.status || 'confirmada') !== 'pendente') return;
+      if (!canManageSale(sale)) {
+        showToast('Você não tem permissão para confirmar este fiado.', true);
+        return;
+      }
       sale.status = 'confirmada';
       sale.paidAt = Date.now();
       saveState();
@@ -7405,6 +7676,10 @@
     function cancelFiadoSale(saleId) {
       const sale = state.sales.find(s => s.id === saleId);
       if (!sale || (sale.status || 'confirmada') !== 'pendente') return;
+      if (!canManageSale(sale)) {
+        showToast('Você não tem permissão para cancelar este fiado.', true);
+        return;
+      }
 
       (sale.items || []).forEach(item => {
         const prod = state.products.find(p => p.id === item.productId);
@@ -7451,7 +7726,6 @@
       const count = Math.max(1, parseInt(sel.value, 10) || 1);
       const perParcel = count > 0 ? total / count : total;
       setDigits(preview, `${count}x de ${formatBRL(perParcel)}`);
-      saveActiveSaleDraft();
     }
 
     function openPdvMode() {
@@ -7560,7 +7834,6 @@
 
     function setPdvFilterField(field, value) {
       pdvFilters[field] = value;
-      if (field === 'brand') pdvBrandFilter = value;
       if (field === 'search') {
         const clearBtn = document.getElementById('pdvSearchClearBtn');
         if (clearBtn) clearBtn.classList.toggle('hidden', !String(value || '').trim());
@@ -7577,7 +7850,6 @@
     }
 
     function resetPdvFilters() {
-      pdvBrandFilter = 'all';
       pdvFilters = { search: '', brand: 'all', flavor: 'all', ml: 'all', sugar: 'all', sort: 'default' };
       const inp = document.getElementById('pdvSearchInput');
       if (inp) inp.value = '';
@@ -7594,6 +7866,13 @@
     function renderPdvBrandFilters() {
       const bar = document.getElementById('pdvBrandFilterBar');
       if (!bar) return;
+      if (!bar._brandBound) {
+        bar.addEventListener('click', e => {
+          const btn = e.target.closest('[data-brand]');
+          if (btn) setPdvBrandFilter(btn.dataset.brand);
+        });
+        bar._brandBound = true;
+      }
 
       const brandCounts = new Map();
       const flavorSet = new Set();
@@ -7612,7 +7891,6 @@
 
       if (pdvFilters.brand !== 'all' && !brandCounts.has(pdvFilters.brand)) {
         pdvFilters.brand = 'all';
-        pdvBrandFilter = 'all';
       }
       if (pdvFilters.flavor !== 'all' && !flavorSet.has(pdvFilters.flavor)) {
         pdvFilters.flavor = 'all';
@@ -7673,7 +7951,7 @@
 
       // Barra de chips sempre visível no PDV
       bar.classList.remove('hidden');
-      const isAllActive = pdvFilters.brand === 'all' && pdvFilters.sugar === 'all';
+      const isAllActive = pdvFilters.brand === 'all' && pdvFilters.sugar === 'all' && pdvFilters.flavor === 'all' && pdvFilters.ml === 'all' && !String(pdvFilters.search || '').trim();
       const chips = [
         `<button type="button" class="brand-chip ${isAllActive ? 'active' : ''}" onclick="resetPdvFilters()">
           <span>Todos</span>
@@ -7683,7 +7961,7 @@
 
       Array.from(brandCounts.keys()).forEach(b => {
         chips.push(`
-          <button type="button" class="brand-chip ${pdvFilters.brand === b ? 'active' : ''}" onclick="setPdvBrandFilter(${JSON.stringify(b).replace(/"/g, '&quot;')})">
+          <button type="button" class="brand-chip ${pdvFilters.brand === b ? 'active' : ''}" data-brand="${escapeHtml(b)}">
             <span>${escapeHtml(b)}</span>
             <span class="brand-chip-count">${brandCounts.get(b)}</span>
           </button>
@@ -8166,6 +8444,7 @@
       const data = {
         name: nameVal,
         brand: attrs.brand,
+        brandManual: !!manualBrand,
         flavor: attrs.flavor,
         ml: attrs.ml,
         isZero: attrs.isZero,
@@ -8176,28 +8455,26 @@
         image: pendingProductImageDataUrl || ''
       };
 
+      // Grava antes da animação: se a aba fechar agora, o cadastro não se perde
+      if (id) {
+        const p = state.products.find(x => x.id === id);
+        if (p) Object.assign(p, data);
+      } else {
+        state.products.push({ id: newId('p'), ...data });
+      }
+      saveState();
+      swapText(btnText, 'Confirmado!');
+
       setTimeout(() => {
-        if (id) {
-          const p = state.products.find(x => x.id === id);
-          if (p) Object.assign(p, data);
-        } else {
-          state.products.push({ id: 'p' + Date.now(), ...data });
-        }
-
-        saveState();
-        swapText(btnText, 'Confirmado!');
-
-        setTimeout(() => {
-          closeModal('modalProduct');
-          renderAll();
-          showSuccessCheck(
-            id ? 'Produto Atualizado!' : 'Produto Criado!',
-            `${data.name} • ${attrs.brand} (${attrs.flavor})`
-          );
-          swapText(btnText, 'Salvar');
-          isSavingProduct = false;
-        }, 360);
-      }, 520);
+        closeModal('modalProduct');
+        renderAll();
+        showSuccessCheck(
+          id ? 'Produto Atualizado!' : 'Produto Criado!',
+          `${data.name} • ${attrs.brand} (${attrs.flavor})`
+        );
+        swapText(btnText, 'Salvar');
+        isSavingProduct = false;
+      }, 360);
     }
 
     function openRestockModal(id) {
@@ -8212,28 +8489,29 @@
 
     function submitRestock(e) {
       e.preventDefault();
-      if (!isAdminUser()) return;
+      if (!isAdminUser() || isSavingRestock) return;
       const id = document.getElementById('restockProdId').value;
       const type = document.getElementById('restockType').value;
       const qty = Math.max(1, parseInt(document.getElementById('restockQty').value, 10) || 1);
       const p = state.products.find(x => x.id === id);
       if (!p) return;
 
+      isSavingRestock = true;
       const btnText = document.getElementById('restockSaveBtnText');
       swapText(btnText, 'Confirmando...');
 
       const addedUnits = type === 'fardo' ? qty * p.packSize : qty;
+      p.stock = (Number(p.stock) || 0) + addedUnits;
+      saveState();
+      swapText(btnText, 'Confirmado!');
+
       setTimeout(() => {
-        p.stock += addedUnits;
-        saveState();
-        swapText(btnText, 'Confirmado!');
-        setTimeout(() => {
-          closeModal('modalRestock');
-          renderAll();
-          showSuccessCheck('Estoque Reposto!', `+${addedUnits} un em ${p.name}`);
-          swapText(btnText, 'Adicionar ao Estoque');
-        }, 280);
-      }, 360);
+        closeModal('modalRestock');
+        renderAll();
+        showSuccessCheck('Estoque Reposto!', `+${addedUnits} un em ${p.name}`);
+        swapText(btnText, 'Adicionar ao Estoque');
+        isSavingRestock = false;
+      }, 640);
     }
 
     function openWriteoffModal(id) {
@@ -8254,7 +8532,7 @@
 
     function submitWriteoff(e) {
       e.preventDefault();
-      if (!isAdminUser()) return;
+      if (!isAdminUser() || isSavingWriteoff) return;
       const id = document.getElementById('writeoffProdId').value;
       const qty = Math.max(1, parseInt(document.getElementById('writeoffQty').value, 10) || 1);
       const reason = document.getElementById('writeoffReason').value;
@@ -8267,32 +8545,32 @@
         return;
       }
 
+      isSavingWriteoff = true;
       const btnText = document.getElementById('writeoffSaveBtnText');
       swapText(btnText, 'Registrando...');
 
-      setTimeout(() => {
-        p.stock -= qty;
-        if (!state.writeoffs) state.writeoffs = [];
-        state.writeoffs.unshift({
-          id: 'w' + Date.now(),
-          productId: p.id,
-          productName: p.name,
-          qty,
-          reason,
-          note,
-          costValue: qty * p.cost,
-          date: Date.now()
-        });
+      p.stock -= qty;
+      if (!state.writeoffs) state.writeoffs = [];
+      state.writeoffs.unshift({
+        id: newId('w'),
+        productId: p.id,
+        productName: p.name,
+        qty,
+        reason,
+        note,
+        costValue: qty * p.cost,
+        date: Date.now()
+      });
+      saveState();
+      swapText(btnText, 'Confirmado!');
 
-        saveState();
-        swapText(btnText, 'Confirmado!');
-        setTimeout(() => {
-          closeModal('modalWriteoff');
-          renderAll();
-          showSuccessCheck('Baixa Registrada!', `-${qty} un (${reason})`);
-          swapText(btnText, 'Confirmar Baixa');
-        }, 280);
-      }, 360);
+      setTimeout(() => {
+        closeModal('modalWriteoff');
+        renderAll();
+        showSuccessCheck('Baixa Registrada!', `-${qty} un (${reason})`);
+        swapText(btnText, 'Confirmar Baixa');
+        isSavingWriteoff = false;
+      }, 640);
     }
 
     function deleteProduct(id) {
@@ -8332,7 +8610,7 @@
 
     function submitExpense(e) {
       e.preventDefault();
-      if (!isAdminUser()) return;
+      if (!isAdminUser() || isSavingExpense) return;
       const desc = document.getElementById('expDesc').value.trim();
       const amount = parseFloat(document.getElementById('expAmount').value) || 0;
       const payer = document.getElementById('expPayer').value;
@@ -8341,28 +8619,29 @@
         return;
       }
 
+      isSavingExpense = true;
       const btnText = document.getElementById('expSaveBtnText');
       swapText(btnText, 'Confirmando...');
 
+      state.expenses.unshift({
+        id: newId('e'),
+        desc,
+        amount,
+        payer,
+        date: Date.now()
+      });
+      saveState();
+      swapText(btnText, 'Confirmado!');
+
       setTimeout(() => {
-        state.expenses.unshift({
-          id: 'e' + Date.now(),
-          desc,
-          amount,
-          payer,
-          date: Date.now()
-        });
-        saveState();
-        swapText(btnText, 'Confirmado!');
-        setTimeout(() => {
-          document.getElementById('expDesc').value = '';
-          document.getElementById('expAmount').value = '';
-          closeModal('modalExpense');
-          renderAll();
-          showSuccessCheck('Despesa Registrada!', `${desc} (-${formatBRL(amount)})`);
-          swapText(btnText, 'Salvar Despesa');
-        }, 280);
-      }, 360);
+        document.getElementById('expDesc').value = '';
+        document.getElementById('expAmount').value = '';
+        closeModal('modalExpense');
+        renderAll();
+        showSuccessCheck('Despesa Registrada!', `${desc} (-${formatBRL(amount)})`);
+        swapText(btnText, 'Salvar Despesa');
+        isSavingExpense = false;
+      }, 640);
     }
 
     function deleteExpense(expenseId) {
@@ -8562,13 +8841,48 @@
       swapText(document.getElementById('donutCenterName'), meta.label);
 
       PAYMENT_METHODS_META.forEach(m => {
-        const seg = document.getElementById(`donutSeg-${m.key}`);
+        const seg = document.getElementById(`donutSeg-${donutSegSlug(m.key)}`);
         if (seg) seg.classList.toggle('is-active', m.key === payKey);
       });
 
       document.querySelectorAll('#donutPaymentLegend .legend-row').forEach(row => {
         row.classList.toggle('is-active', row.dataset.pay === payKey);
       });
+    }
+
+    function donutSegSlug(key) {
+      return normalizeSearchText(key).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    }
+
+    // Despesas e baixas do período também reduzem o lucro exibido nos gráficos
+    function applyCostsToBuckets(buckets, period, year, month) {
+      const entries = [
+        ...(state.expenses || []).map(e => ({ date: e.date, amount: Number(e.amount) || 0 })),
+        ...(state.writeoffs || []).map(w => ({ date: w.date, amount: Number(w.costValue) || 0 }))
+      ];
+      entries.forEach(({ date, amount }) => {
+        if (!amount) return;
+        const dt = new Date(date || 0);
+        if (!Number.isFinite(dt.getTime())) return;
+        if (period === 'mensal') {
+          if (dt.getFullYear() === year && dt.getMonth() === month) {
+            const b = buckets[dt.getDate() - 1];
+            if (b) b.profit -= amount;
+          }
+        } else if (dt.getFullYear() === year) {
+          const b = buckets[dt.getMonth()];
+          if (b) b.profit -= amount;
+        }
+      });
+    }
+
+    function hasStoredCommission(sale) {
+      return sale.commissionAmount !== undefined && sale.commissionAmount !== null && sale.commissionAmount !== '';
+    }
+
+    function canManageSale(sale) {
+      if (isAdminUser()) return true;
+      return !!currentUserProfile?.id && sale.sellerId === currentUserProfile.id;
     }
 
     function renderFinanceCharts() {
@@ -8650,6 +8964,7 @@
         });
       }
 
+      applyCostsToBuckets(buckets, chartPeriod, year, month);
       const periodRev = buckets.reduce((a, b) => a + b.rev, 0);
       const periodProfit = buckets.reduce((a, b) => a + b.profit, 0);
       const bestBucket = buckets.reduce((best, b) => (b.rev > best.rev ? b : best), { tooltipTitle: '—', rev: 0 });
@@ -8691,7 +9006,7 @@
       let accOffset = 0;
 
       PAYMENT_METHODS_META.forEach(m => {
-        const seg = document.getElementById(`donutSeg-${m.key}`);
+        const seg = document.getElementById(`donutSeg-${donutSegSlug(m.key)}`);
         if (!seg) return;
         const val = payStats.get(m.key)?.rev || 0;
         const len = periodRev > 0 ? (val / periodRev) * C : 0;
@@ -8741,10 +9056,11 @@
       const prodMap = new Map();
       filteredSales.forEach(s => {
         (s.items || []).forEach(item => {
-          const cur = prodMap.get(item.name) || { name: item.name, qty: 0, rev: 0 };
+          const prodKey = item.productId || item.name;
+          const cur = prodMap.get(prodKey) || { name: item.name, qty: 0, rev: 0 };
           cur.qty += item.qtyUnits;
           cur.rev += item.qtyUnits * item.unitPrice;
-          prodMap.set(item.name, cur);
+          prodMap.set(prodKey, cur);
         });
       });
       const topProds = Array.from(prodMap.values()).sort((a, b) => b.rev - a.rev).slice(0, 6);
@@ -8785,7 +9101,7 @@
         if (st === 'confirmada') {
           confirmedTotal += Number(s.total) || 0;
           confirmedCount += 1;
-          commissionEarned += Number(s.commissionAmount) || ((Number(s.total) || 0) * (commRate / 100));
+          commissionEarned += hasStoredCommission(s) ? Number(s.commissionAmount) : ((Number(s.total) || 0) * (commRate / 100));
         } else if (s.payment === 'Fiado' && st === 'pendente') {
           pendingFiado += Number(s.total) || 0;
         }
@@ -8806,7 +9122,7 @@
       listEl.innerHTML = mySales.map((s, idx) => {
         const st = s.status || 'confirmada';
         const isFiadoPending = s.payment === 'Fiado' && st === 'pendente';
-        const comm = Number(s.commissionAmount) || ((Number(s.total) || 0) * (commRate / 100));
+        const comm = hasStoredCommission(s) ? Number(s.commissionAmount) : ((Number(s.total) || 0) * (commRate / 100));
         const badge = st === 'cancelada'
           ? '<span class="badge badge-red">Cancelada</span>'
           : isFiadoPending
@@ -9152,7 +9468,8 @@
       state.settings.companyName = document.getElementById('cfgCompany').value.trim() || 'Hend Drinks';
       state.settings.partner1 = document.getElementById('cfgPartner1').value.trim() || 'Sócio 1';
       state.settings.partner2 = document.getElementById('cfgPartner2').value.trim() || 'Sócio 2';
-      state.settings.split1 = Math.min(100, Math.max(0, parseInt(document.getElementById('cfgSplit1').value, 10) || 50));
+      const splitRaw = parseInt(document.getElementById('cfgSplit1').value, 10);
+      state.settings.split1 = Math.min(100, Math.max(0, Number.isFinite(splitRaw) ? splitRaw : 50));
       state.settings.dailyGoal = Math.max(1, parseFloat(document.getElementById('cfgDailyGoal').value) || 300);
       state.settings.monthlyGoal = Math.max(1, parseFloat(document.getElementById('cfgMonthlyGoal').value) || 6000);
       saveState();
@@ -9183,13 +9500,7 @@
             showToast('Arquivo .json inválido. Selecione um backup gerado pelo Gestor Hend Drinks.', true);
             return;
           }
-          pendingBackupImportData = {
-            settings: { ...getDefaultState().settings, ...(parsed.settings || {}) },
-            products: normalizeProducts(parsed.products),
-            sales: Array.isArray(parsed.sales) ? parsed.sales : [],
-            expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
-            writeoffs: Array.isArray(parsed.writeoffs) ? parsed.writeoffs : []
-          };
+          pendingBackupImportData = buildStateFromPayload(parsed);
 
           const summaryEl = document.getElementById('importBackupSummary');
           if (summaryEl) {
@@ -9256,7 +9567,9 @@
           subEl.textContent = 'Arraste direto sobre Foto de Perfil ou Backup (.json).';
         } else {
           titleEl.textContent = 'Solte uma imagem ou arquivo .json';
-          subEl.textContent = 'Imagens criam um novo produto no Estoque; arquivos .json restauram um backup.';
+          subEl.textContent = isAdminUser()
+            ? 'Imagens criam um novo produto no Estoque; arquivos .json restauram um backup.'
+            : 'Vendedores: envie sua foto de perfil na aba Configurações.';
         }
       }
 
@@ -9324,8 +9637,12 @@
             return;
           }
 
-          if (activeTabId === 'config' || !isAdminUser()) {
+          if (activeTabId === 'config') {
             await processAvatarFile(file);
+            return;
+          }
+          if (!isAdminUser()) {
+            showToast('Vendedores podem trocar a foto apenas na aba Configurações.', true);
             return;
           }
 
@@ -9421,7 +9738,9 @@
 
     function resetZeroData() {
       if (!isAdminUser()) return;
+      const keptSettings = state.settings;
       state = getDefaultState();
+      state.settings = keptSettings;
       cart = [];
       resetPdvFilters();
       resetStockFilters();
@@ -9461,6 +9780,12 @@
       }
     });
 
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      const open = Array.from(document.querySelectorAll('.modal-backdrop:not(.hidden)'));
+      const top = open[open.length - 1];
+      if (top && top.id) closeModal(top.id);
+    });
     window.addEventListener('pagehide', saveActiveSaleDraft);
     window.addEventListener('beforeunload', saveActiveSaleDraft);
     window.addEventListener('pageshow', () => {
@@ -9505,15 +9830,20 @@
       };
 
       const startSaleBtn = document.getElementById('startSaleSpecularBtn');
-      if (startSaleBtn) SpecularButtonEngine.mount(startSaleBtn, specularOpts);
+      if (startSaleBtn) {
+        SpecularButtonEngine.mount(startSaleBtn, specularOpts);
+        specularOptionSets.push(specularOpts);
+      }
 
       const floatingCartBtn = document.getElementById('floatingCartBtn');
       if (floatingCartBtn) {
-        SpecularButtonEngine.mount(floatingCartBtn, {
+        const floatingOpts = {
           ...specularOpts,
           radius: 24,
           proximity: 200
-        });
+        };
+        SpecularButtonEngine.mount(floatingCartBtn, floatingOpts);
+        specularOptionSets.push(floatingOpts);
       }
 
       let savedTheme = 'auto';
@@ -9529,6 +9859,14 @@
 
       if (supabaseClient) {
         supabaseClient.auth.onAuthStateChange(async (event, session) => {
+          if (event === 'SIGNED_OUT') {
+            if (currentAuthUser) await performLocalSignOut({ remote: false, message: 'Sua sessão foi encerrada.' });
+            return;
+          }
+          if (event === 'TOKEN_REFRESHED') {
+            if (session?.user && currentAuthUser) currentAuthUser = session.user;
+            return;
+          }
           if (event === 'SIGNED_IN' && session?.user && !currentAuthUser) {
             await handleAuthenticatedUser(session.user);
           }
